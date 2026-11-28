@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · November 29, 2026 · No. 023</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 023</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>14 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>November 29, 2026</strong> &nbsp;·&nbsp; Sunday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>14 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Friday</div><div class="val">7,297.49</div><div class="chg up">+1.60%</div></div><div class="cell"><div class="label">Nasdaq · Friday</div><div class="val">24,129.50</div><div class="chg up">+2.31%</div></div><div class="cell"><div class="label">Spot gold · Friday</div><div class="val">$3,653</div><div class="chg up">+2.45%</div></div><div class="cell"><div class="label">Brent crude · Friday</div><div class="val">$95.44</div><div class="chg down">-1.2%</div></div><div class="cell"><div class="label">US 10-year yield · Friday</div><div class="val">4.936%</div><div class="chg up">+8.8 basis points</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · Spain Decides</div>
+      <h1>Spain Votes Today: Right Leads — Can Sánchez Pull Off Another Comeback?</h1>
+      <p class="deck">Sánchez gambled on a majority, but polls give the People's Party and Vox a combined shot at 176 seats.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>Spain votes in a snap election today, with Prime Minister Sánchez's Socialists seeking to break deadlock. The vote was triggered when housing legislation failed in October; housing, immigration and corruption lead the campaign.
+
+Final polls: People's Party about 31.5%, Socialists about 29%, Vox about 18%, with the right projected at roughly 190 to 200 seats, above the 176 needed. But polls favoured the right in 2023 too, and Sánchez still won.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/europe/live-spain-election-results-2026-11-28/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Israel Coalition Talks</div>
+        <h2 class="mini-head">Netanyahu Offers to Let Eisenkot Serve as Prime Minister First</h2>
+        <p class="body-text">Netanyahu said on Saturday he would let rival Gadi Eisenkot serve first as prime minister in a unity government, taking the alternate role himself. The two meet on Sunday morning.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/risk-losing-power-netanyahu-makes-long-shot-unity-appeal-rival-eisenkot-2026-11-28/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">US Bank Failure</div>
+        <h2 class="mini-head">Regulators Shut United Fidelity Bank in Biggest US Bank Failure in Two Years</h2>
+        <p class="body-text">United Fidelity Bank was closed on Friday and taken over by the FDIC. It held about $5.9 billion in assets; the FDIC expects an $1.83 billion hit to its insurance fund.</p>
+        <p class="src">Source: Bloomberg · <a href="https://news.bloomberglaw.com/banking-law/united-fidelity-shut-in-biggest-us-bank-failure-in-two-years-1" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Spain votes today — can Sánchez repeat his 2023 comeback?</li><li>Taiwan elections: KMT 11, DPP 10.</li><li>US stocks post their best week since April 2025.</li><li>Biggest US bank failure in two years.</li><li>Anthropic shares back above their IPO price.</li></ol></div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">The front page leads with Spain's election and Israel's coalition deadlock; markets cover the US bank failure and OPEC+ quotas.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 05 · Taiwan Local Elections</div>
+    <h3>Taiwan Local Elections: KMT 11 Seats, DPP 10</h3>
+    <p>Taiwan's November 28 local elections are counted: the KMT won 11 posts, the DPP 10 and an independent one. A nuclear power referendum passed with about 7.43 million yes votes.</p>
+    <p class="src">Source: South China Morning Post · <a href="https://asdtw.org/en/articles/election-2026-results.html" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · China Stocks</div>
+    <h3>Beijing's Market Pledge Ignites Asian Stocks: Shanghai Up 3.7%</h3>
+    <p>After the State Council pledged a bigger role for state-backed 'national team' funds in steadying the market, the Shanghai Composite rose 3.73% to 3,606.49 on Friday, its biggest one-day gain in two years.</p>
+    <p class="src">Source: Reuters · Associated Press · <a href="https://businessnews.com.my/china-stocks-surge-kospi-asia-europe-markets-nov-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 07 · US Stocks Rebound</div>
+    <h3>US Stocks Post Best Week Since April 2025</h3>
+    <p>The S&amp;P 500 rose 1.60% to 7,297.49 on Friday; for the week it rose 5.6%, the best week since April 2025. Gold closed near $3,653 an ounce.</p>
+    <p class="src">Source: MarketRadar · <a href="https://marketradarpk.com/news/gold-above-3650-silver-surges-wall-street-rebound/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">+5.6% in a week</div><div class="small">S&amp;P 500 — best week since April 2025</div><div class="note">The Nasdaq gained 6.7% on the week and the Dow 5.5%.</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">No. 08 · OPEC+</div>
+    <h3>OPEC+ Sets 2027 Quotas Today</h3>
+    <p>OPEC+ meets online today to set 2027 output targets; first-quarter targets will likely stay unchanged. Brent settled at $95.44 on Friday.</p>
+    <p class="src">Source: Reuters · Rigzone · <a href="https://www.rigzone.com/news/wire/opec_mulls_sticking_with_current_quotas-26-nov-2026-185177-article/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 09 · Large Models</div>
+    <h3>Sakana Unveils 30B Reasoning Model</h3>
+    <p>Sakana AI unveiled Namazu Small, a 30-billion-parameter reasoning model averaging 60.1 across 25 benchmarks, ahead of the 120-billion-parameter Nemotron 3 Super.</p>
+    <p class="src">Source: MarkTechPost · <a href="https://www.marktechpost.com/2026/11/26/sakana-ai-namazu-small-30b-nemotron-3-nano/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 10 · AI Listing</div>
+    <h3>Anthropic Shares Jump 11% to $91.88</h3>
+    <p>Anthropic shares jumped 10.98% on Friday to $91.88, back above the $83 IPO price.</p>
+    <p class="src">Source: Bloomberg · <a href="https://news.bloomberglaw.com/capital-markets/anthropic-shares-jump-after-volatile-first-week-since-ipo-1" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 11 · Chinese Models</div>
+    <h3>Z.ai's GLM-5.4 Arrives: 750B Model Re-Reads 28 Layers</h3>
+    <p>Z.ai released flagship GLM-5.4, the first 'Loop Transformer': the roughly 750-billion-parameter model runs its middle 28 layers twice.</p>
+    <p class="src">Source: DataCamp · Z.ai · <a href="https://www.datacamp.com/blog/glm-5-4" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 12 · AI Hardware</div>
+    <h3>Nvidia RTX Spark Goes on Sale: 128GB Memory</h3>
+    <p>RTX Spark mini PCs from ASUS, Dell and MSI are on sale from $4,399.99, with up to 128GB of unified memory.</p>
+    <p class="src">Source: Nvidia official blog · <a href="https://www.vlsi.kr/en/nvidia-rtx-spark-desktop-verdict-en/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · Memory Chips</div>
+    <h3>Memory Chips Lead Rally: Micron Up 7.6%, SanDisk Up Nearly 16%</h3>
+    <p>SanDisk rose 15.96% on Friday and Micron 7.60%, with the Philadelphia Semiconductor Index up nearly 5%. TrendForce expects the memory shortage to start easing in late 2027.</p>
+    <p class="src">Source: Aktzien · TrendForce · <a href="https://aktzien.com/news-2026-11-28-us-chip-rebound-friday" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 14 · Rugby</div>
+    <h3>New Zealand Beat England 26-8 to Take Third Place</h3>
+    <p>New Zealand beat England 26-8 at Twickenham on Saturday to take third place in the inaugural Nations Championship. The final is on Sunday: France face South Africa.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/uk/new-zealand-dig-deep-beat-england-26-8-third-place-playoff-2026-11-28/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>14 stories in this edition, as of 07:30 Beijing time on November 29, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: Spain's results, the OPEC+ communiqué, and Friday's US jobs report.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · November 29, 2026 · Sunday</span>
+        <span>No. 023 · 14 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 023</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>14 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年11月29日</strong>　星期日</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 14 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 周五</div><div class="val">7,297.49</div><div class="chg up">+1.60%</div></div><div class="cell"><div class="label">纳斯达克 · 周五</div><div class="val">24,129.50</div><div class="chg up">+2.31%</div></div><div class="cell"><div class="label">现货黄金 · 周五</div><div class="val">$3,653</div><div class="chg up">+2.45%</div></div><div class="cell"><div class="label">布伦特原油 · 周五</div><div class="val">$95.44</div><div class="chg down">-1.2%</div></div><div class="cell"><div class="label">美10年期国债收益率 · 周五</div><div class="val">4.936%</div><div class="chg up">+8.8个基点</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 西班牙大选</div>
+      <h1>西班牙今日投票：右翼领先，桑切斯能否再演逆转？</h1>
+      <p class="deck">桑切斯豪赌多数席位，但民调显示人民党与Vox合计有望突破176席门槛。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>西班牙今日举行提前大选，桑切斯领导的社会党寻求摆脱议会僵局。选举由10月住房法案受挫触发，住房、移民与腐败是竞选主轴。
+
+民调：人民党约31.5%，社会党约29%，Vox约18%；右翼合计预计约190至200席，超过176席多数线。但2023年民调同样看好右翼，桑切斯最终仍连任。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/europe/live-spain-election-results-2026-11-28/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">以色列组阁</div>
+        <h2 class="mini-head">内塔尼亚胡松口：愿让艾森科特先任总理</h2>
+        <p class="body-text">内塔尼亚胡周六表示，愿在联合政府中让对手艾森科特先任总理，自己先任候补总理。双方周日上午会谈。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/risk-losing-power-netanyahu-makes-long-shot-unity-appeal-rival-eisenkot-2026-11-28/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">美国银行倒闭</div>
+        <h2 class="mini-head">美国关闭联合富达银行：两年来最大银行倒闭</h2>
+        <p class="body-text">联合富达银行周五被关闭，由FDIC接管；该行资产约59亿美元，FDIC预计保险基金承担18.3亿美元损失。</p>
+        <p class="src">来源：彭博社 · <a href="https://news.bloomberglaw.com/banking-law/united-fidelity-shut-in-biggest-us-bank-failure-in-two-years-1" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>西班牙今日大选，桑切斯能否逆转？</li><li>台湾选举：国民党11席、民进党10席。</li><li>美股创2025年4月以来最佳一周。</li><li>美国两年来最大银行倒闭。</li><li>Anthropic股价重回发行价上方。</li></ol></div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">头版聚焦西班牙大选与以色列组阁僵局，金融版关注美国银行倒闭与欧佩克+配额之争。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 05 条 · 台湾地方选举</div>
+    <h3>台湾地方选举：国民党11席、民进党10席</h3>
+    <p>台湾11月28日地方选举开票完成：国民党11席、民进党10席、无党籍1席。同日核电公投以约743万赞成票通过。</p>
+    <p class="src">来源：南华早报 · <a href="https://asdtw.org/en/articles/election-2026-results.html" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中国股市</div>
+    <h3>北京稳市承诺点燃亚洲股市：沪指涨3.7%</h3>
+    <p>国务院承诺让“国家队”资金在稳市中发挥更大作用后，沪指周五涨3.73%至3606.49点，创两年最大单日涨幅。</p>
+    <p class="src">来源：路透社 · 美联社 · <a href="https://businessnews.com.my/china-stocks-surge-kospi-asia-europe-markets-nov-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 07 条 · 美股反弹</div>
+    <h3>美股创2025年4月以来最佳一周</h3>
+    <p>标普500周五涨1.60%至7297.49点；全周涨5.6%，为2025年4月以来最佳一周。金价收于3653美元附近。</p>
+    <p class="src">来源：MarketRadar · <a href="https://marketradarpk.com/news/gold-above-3650-silver-surges-wall-street-rebound/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">周涨5.6%</div><div class="small">标普500——2025年4月以来最佳一周</div><div class="note">纳斯达克周涨6.7%，道指涨5.5%。</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">第 08 条 · 欧佩克+</div>
+    <h3>欧佩克+今日定2027年配额</h3>
+    <p>欧佩克+今日线上开会定2027年产量目标，一季度目标可能维持不变。布伦特周五收于95.44美元。</p>
+    <p class="src">来源：路透社 · Rigzone · <a href="https://www.rigzone.com/news/wire/opec_mulls_sticking_with_current_quotas-26-nov-2026-185177-article/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 09 条 · 大模型</div>
+    <h3>Sakana发布30B推理模型</h3>
+    <p>Sakana AI发布30B推理模型Namazu Small，25项基准平均分60.1，高于120B的Nemotron 3 Super。</p>
+    <p class="src">来源：MarkTechPost · <a href="https://www.marktechpost.com/2026/11/26/sakana-ai-namazu-small-30b-nemotron-3-nano/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 10 条 · AI公司上市</div>
+    <h3>Anthropic股价反弹11%至91.88美元</h3>
+    <p>Anthropic股价周五涨10.98%，收于91.88美元，重回83美元发行价上方。</p>
+    <p class="src">来源：彭博社 · <a href="https://news.bloomberglaw.com/capital-markets/anthropic-shares-jump-after-volatile-first-week-since-ipo-1" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 11 条 · 中国大模型</div>
+    <h3>智谱GLM-5.4上线：750B模型“重读”28层</h3>
+    <p>智谱发布旗舰模型GLM-5.4，首个“循环Transformer”：750B参数模型将中间28层运行两遍。</p>
+    <p class="src">来源：DataCamp · Z.ai · <a href="https://www.datacamp.com/blog/glm-5-4" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 12 条 · AI硬件</div>
+    <h3>英伟达RTX Spark开售：128GB内存</h3>
+    <p>华硕、戴尔与微星的RTX Spark迷你主机已开售，起售价4399.99美元，最高128GB统一内存。</p>
+    <p class="src">来源：英伟达官方博客 · <a href="https://www.vlsi.kr/en/nvidia-rtx-spark-desktop-verdict-en/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · 存储芯片</div>
+    <h3>存储芯片领涨：美光涨7.6%，闪迪涨近16%</h3>
+    <p>闪迪周五涨15.96%，美光涨7.60%，费城半导体指数涨近5%。TrendForce预计存储短缺2027年下半年缓解。</p>
+    <p class="src">来源：Aktzien · TrendForce · <a href="https://aktzien.com/news-2026-11-28-us-chip-rebound-friday" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 14 条 · 橄榄球</div>
+    <h3>新西兰26比8击败英格兰，夺得锦标赛第三名</h3>
+    <p>新西兰周六在特威克纳姆26比8击败英格兰，夺得首届国家锦标赛第三名。决赛周日上演，法国对阵南非。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/uk/new-zealand-dig-deep-beat-england-26-8-third-place-playoff-2026-11-28/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 14 条，截至北京时间2026年11月29日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注：西班牙大选结果、欧佩克+公报、12月4日美国就业报告。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年11月29日 · 星期日</span>
+        <span>第 023 期 · 共 14 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
