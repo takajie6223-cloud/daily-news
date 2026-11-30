@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月1日 · 第 025 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 025</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>15 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 1, 2026</strong> &nbsp;·&nbsp; Tuesday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>15 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Nov 30 close</div><div class="val">7,344.73</div><div class="chg up">up 0.65%</div></div><div class="cell"><div class="label">Nasdaq · Nov 30 close</div><div class="val">24,479.21</div><div class="chg up">up 1.45%</div></div><div class="cell"><div class="label">Dow Jones · Nov 30 close</div><div class="val">50,823.73</div><div class="chg up">up 0.10%</div></div><div class="cell"><div class="label">Spot gold · Nov 30</div><div class="val">$3,625.80/oz</div><div class="chg down">down 0.74%</div></div><div class="cell"><div class="label">Brent crude Jan contract · Nov 30</div><div class="val">$95.66/bbl</div><div class="chg up">up 0.23%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · Spain Election</div>
+      <h1>Spain's Right Wins Election as Sánchez Quits as Socialist Leader</h1>
+      <p class="deck">Spain voted on November 29 in a parliamentary election that ended eight years of Socialist rule. The center-right People's Party won 132 seats, the largest share in the lower house, and together with the far-right Vox party, which won 52 seats, the two hold 184 seats, comfortably above the 176 needed for an absolute majority in the 350-seat Congress of Deputies. Prime Minister Pedro Sánchez's Socialist Party finished second with 116 seats. On November 30, Sánchez announced that he was resigning as leader of the Socialist Party and giving up his seat in parliament, clearing the way for People's Party leader Alberto Núñez Feijóo to form a government. The result puts the far right in line for a role in Spain's national government for the first time since the end of Francisco Franco's rule, adding a landmark moment to the rightward shift under way across European politics.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>The result marks a major turning point in Spanish politics. The People's Party and Vox together hold 184 seats, comfortably above the 176 required to support the formation of a government, and the two parties already cooperate in a number of regional and local governments and assemblies. Feijóo is expected to open coalition talks with Vox leader Santiago Abascal, and the policy direction on migration, housing and other issues will be closely watched once the far right enters national government; Vox has reiterated its call to deport immigrants ahead of coalition talks, a policy that could slow Spain's rapid growth of recent years.
+
+For Sánchez, the vote ends eight years as prime minister. On November 30 he announced his resignation as leader of the Socialist Party and as a member of parliament, although he will remain as caretaker prime minister until a new government is installed. Markets reacted positively: as of 1015 GMT on November 30, Spain's IBEX 35 stock index was up 1.3% relative to November 27's close. Analysts expect a right-wing government to adjust Spain's positions on migration, growth and European Union defence, and the outcome is likely to embolden the hard right in France and Italy ahead of their general elections next year.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/commentary/breakingviews/spain-will-pivot-migrants-stall-growth-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">North Korea–China</div>
+        <h2 class="mini-head">Kim Jong Un Leaves for China by Private Train</h2>
+        <p class="body-text">North Korean leader Kim Jong Un departed Pyongyang by private train on Monday evening for a visit to China at the invitation of Chinese President Xi Jinping, state news agency KCNA reported on Tuesday. Foreign Minister Choe Son Hui and other senior party and government officials are accompanying him. Attention will focus on how the Chinese and North Korean leaders discuss bilateral relations and regional issues of mutual interest.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/north-koreas-kim-jong-un-leaves-china-visit-kcna-reports-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">US–China</div>
+        <h2 class="mini-head">US Warns Doing Business in China Has Become Riskier</h2>
+        <p class="body-text">The United States on Monday issued a new advisory to its companies warning that the Chinese government is making it riskier to do business in the country, just two weeks before President Donald Trump is set to host Chinese President Xi Jinping in Miami for another summit. The advisory cited six decrees issued by China since April, saying that in aggregate they mark a significant deterioration in China's investment climate, present a threat to foreign ownership of physical and intellectual property, and create elevated risks to US company executives and employees. Risks cited include criminal prosecution, asset seizures and entry and exit bans. The move included no sanctions against China.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Spain's right wins the election, Sánchez resigns, and the far right is set to enter national government for the first time.</li><li>Kim Jong Un leaves for China by private train, as the US warns that doing business in China has become riskier.</li><li>After five months of declines in Chinese stocks, Beijing orders state investors to buy, with the CSI 300 about 20% below its June high.</li><li>The Bank of Japan governor signals a December rate rise, sending the yen and bond yields higher.</li><li>Nvidia's Jensen Huang heads to Congress this week, as the Nasdaq ends a bruising November lower.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">US Outbreak</div>
+        <h4>Pennsylvania Measles Cases Rise to 1,707</h4>
+        <p class="body-text">The Pennsylvania health department reported 1,707 measles cases on Monday, 28 more than in the last update, as the outbreak continues to spread in the state. Measles-related hospitalizations this year were 349, and the state health department has reported nine measles-related deaths so far in 2026. The US has recorded 6,039 measles cases this year, as of November 24, according to CDC data. The country lost its measles elimination status earlier in November as cases surged to a 35-year high, fueled by declining vaccination rates.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/pennsylvania-reports-1707-measles-cases-outbreak-spreads-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">Spain's right-wing victory redraws Europe's political map, while Kim Jong Un heads to China and Duterte stands trial in The Hague, as the world's attention turns to changes of power and great-power rivalry.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 06 · China Stocks</div>
+    <h3>Beijing Moves to Shore Up Stocks After Five-Month Slide</h3>
+    <p>China's order for state investors to boost stock purchases shows the depth of Beijing's anxiety that a market slide could spill into the rest of the economy. The cabinet's signal set off the sharpest rally in stocks for two years on Friday, but the burst slowed on Monday. The blue-chip CSI300 benchmark stands about 20% below June highs and the STAR50 tech index is down nearly 40%, after a five-month selloff. Nomura cited the slide as part of the reason for cutting its fourth-quarter forecast for China's economic growth to 4.4% from 4.6%, while the share of wealth products falling below face value has hit a four-year high of 13%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/why-beijing-is-starting-worry-about-sliding-stocks-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Bank of Japan</div>
+    <h3>Ueda Signals Bank of Japan May Raise Rates in December</h3>
+    <p>Bank of Japan Governor Kazuo Ueda said on Monday that the central bank remained on guard against inflation risks and would make appropriate policy decisions including at next month's meeting, cementing the likelihood of an interest rate hike in mid-December. With underlying inflation having roughly achieved its 2% target, Ueda said in a speech to business leaders in Nagoya that the bank must focus on keeping inflation from overshooting that level. Markets expect the policy rate to rise to 1.5% from 1.25% at the next meeting on December 17 and 18. The yield on the benchmark 10-year Japanese government bond jumped and the yen rose against the dollar after his comments.</p>
+    <p class="src">Source: Reuters (via WTBX) · <a href="https://wtbx.com/2026/11/29/boj-will-make-appropriate-rate-decision-including-at-next-meeting-ueda-says/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · US Markets</div>
+    <h3>AI Stocks Rebound to End the Month, but Nasdaq Still Ends November Lower</h3>
+    <p>US stocks ended a bruising month on a high note on Monday, as confidence in the AI trade lifted the Nasdaq 1.4%, while the dollar hit a 19-month high. The S&amp;P 500 rose 0.6% and the Dow added 0.1%. Alphabet rose 7%, while Seagate Technology, Palo Alto Networks and Western Digital all gained about 10%. The dollar index rose 0.4% to its highest since March last year. But for the month, oil ended down 18% to 20%, gold fell 0.7% to post its third monthly fall, and Bitcoin dropped to $58k to end the month down 24%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">Nasdaq +1.4% in a day</div><div class="small">AI stocks rebound on the last day of November</div><div class="note">But the Nasdaq still fell 3.8% in November.</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">No. 09 · Asian Markets</div>
+    <h3>Thailand Tightens Short-Selling Rules to Calm AI Selloff</h3>
+    <p>Thailand's main stock exchange on Monday rolled out temporary tighter short-selling rules that will apply until the end of the year, joining other Asian authorities that have stepped in to calm markets rattled by a global selloff in AI-related stocks. The Stock Exchange of Thailand said short-sell orders for all eligible securities must be priced above the last traded price from November 30 to December 30, with market-maker orders exempt. Short selling as a percentage of total trading value jumped to around 12.9% in the last two weeks of the month from 3.47% in the first two weeks, stock exchange data showed. Taiwan has loosened margin call rules, and South Korea will increase the size of its stock stabilisation fund.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/europe/thailand-tightens-short-selling-rules-asia-moves-calm-ai-driven-selloff-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · Nvidia Hearings</div>
+    <h3>Huang Faces Congress This Week Over China Chip Exports</h3>
+    <p>Nvidia CEO Jensen Huang will face congressional scrutiny this week over whether his actions jeopardized US national security, after years of clashes over China policy that have strained the company's relations on Capitol Hill. The chairs and ranking members of the House Foreign Affairs Committee and the House Select Committee on China will interview Huang behind closed doors on Tuesday. He will publicly testify on Thursday before the Senate Banking Committee, in what would be his first public testimony since stepping down as Nvidia's chief executive. Lawmakers are examining his affair with an alleged Chinese spy, what Nvidia knew about the mass smuggling of its products, their diversion for Chinese military purposes and how they have contributed to Beijing's AI capabilities.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/nvidias-rough-and-tumble-reputation-washington-wont-help-it-with-lawmakers-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · Nvidia Compliance</div>
+    <h3>Nvidia Seeks a Compliance Chief Willing to Stand Up to the Boss</h3>
+    <p>Nvidia needs a professional clean-up executive for a big mess, but finding one willing and able to police its powerful CEO Jensen Huang will be no easy task. Huang resigned from the company on November 12 amid revelations of affairs including one with a suspected Chinese intelligence asset, only to be reinstated days later by the company's board under pressure from US President Donald Trump. The board announced the new chief compliance officer role last week, saying the person would oversee compliance across Nvidia and report to the Nominating and Corporate Governance Committee. On Wednesday, S&amp;P Global Ratings placed Nvidia's credit rating on watch for a possible downgrade, saying the departure and subsequent reinstatement of its CEO had exposed weaknesses in management and board oversight. One estimate puts the pay needed to attract a qualified candidate at about $9 million a year.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/wanted-nvidia-compliance-officer-willing-stand-up-boss-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · Golden Dome</div>
+    <h3>SpaceX Cut From Golden Dome Software Competition</h3>
+    <p>SpaceX is among the companies eliminated from the software portion of a US military competition to develop space-based missile interceptors for President Donald Trump's Golden Dome defense system, Bloomberg News reported on Monday, while the firm still remains in the running for the hardware component. SpaceX, startup Turion Space and General Dynamics Mission Systems were eliminated from the group developing software to control the network of weaponized satellites. Booz Allen Hamilton and Firefly Aerospace were removed from the group building the technology needed to fire an interceptor from a spacecraft. Golden Dome is expected to cost $185 billion.</p>
+    <p class="src">Source: Reuters · Bloomberg · <a href="https://www.reuters.com/business/media-telecom/spacex-others-cut-golden-dome-software-contracts-bloomberg-news-reports-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · AI Selloff</div>
+    <h3>AI Stocks' Wild November Batters Nasdaq</h3>
+    <p>AI stocks tumbled this month as worries mounted over the uncertain payoff from the massive infrastructure spending, putting the tech-heavy Nasdaq on course for its worst November performance in 18 years. Nvidia's shares are down 27% this month, while the fall from their October peak has wiped out more than $2 trillion in market value. The index confirmed a correction this month, falling as much as 19% from its record highs. Anthropic hauled in a record $93.5 billion in its IPO, but its shares fell below the offer price of $83 less than a week after the debut.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/transactional/ai-trades-wild-november-ride-batters-nasdaq-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Cloud Conference</div>
+    <h3>AWS re:Invent Opens With More Than 2,200 Sessions Focused on AI</h3>
+    <p>Amazon Web Services' annual conference, re:Invent, opened on November 30 in Las Vegas and runs through December 4, billed as cloud and AI's biggest week. The event offers over 2,200 sessions, 70% of them interactive, across AI, security, migration, developer productivity and more. The Developer Keynote takes place tonight at 7:30 PM PDT, streamed live with a commentator desk previewing it from 7:00 PM PDT. Attendees can work through architecture decisions, migration tradeoffs and token spend with AWS engineers, in sessions and hands-on labs streaming from 8:00 AM to 5:30 PM PDT.</p>
+    <p class="src">Source: Amazon AWS · <a href="https://aws.amazon.com/jp/events/reinvent/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 15 · NBA</div>
+    <h3>Wembanyama Scores 40 as Spurs Rout Celtics 126–105</h3>
+    <p>Victor Wembanyama led the way with 40 points, 10 rebounds and seven blocked shots as the San Antonio Spurs recorded a 126–105 home win over the Boston Celtics on Sunday. It was the second win in a row for the Spurs and the fifth in the past six contests; after starting the season 0–2, the Spurs are on a 17–2 run. Wembanyama is off to an MVP-level start to his season, averaging 30.9 points, 12.6 rebounds and 3.9 blocks per game, ranking among the league leaders in all three categories. Dylan Harper added 21 points and Stephon Castle scored 17 for San Antonio.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/basketball/bucks-face-uphill-battle-against-victor-wembanyama-spurs--flm-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>15 stories in this edition, as of 07:30 Beijing time on December 1, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: Nvidia's Jensen Huang faces closed-door congressional questioning on Tuesday, the AWS re:Invent CEO keynote takes place, and US November manufacturing data and euro-zone inflation figures are due.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 1, 2026 · Tuesday</span>
+        <span>No. 025 · 15 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 025</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>15 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月1日</strong>　星期二</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 15 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 11月30日收盘</div><div class="val">7,344.73</div><div class="chg up">上涨0.65%</div></div><div class="cell"><div class="label">纳斯达克 · 11月30日收盘</div><div class="val">24,479.21</div><div class="chg up">上涨1.45%</div></div><div class="cell"><div class="label">道琼斯 · 11月30日收盘</div><div class="val">50,823.73</div><div class="chg up">上涨0.10%</div></div><div class="cell"><div class="label">现货黄金 · 11月30日</div><div class="val">3,625.80美元/盎司</div><div class="chg down">下跌0.74%</div></div><div class="cell"><div class="label">布伦特原油1月合约 · 11月30日</div><div class="val">95.66美元/桶</div><div class="chg up">上涨0.23%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 西班牙大选</div>
+      <h1>西班牙右翼赢得大选，桑切斯辞去社会党领袖职务</h1>
+      <p class="deck">西班牙11月29日举行议会选举，中右翼人民党赢得132席成为第一大党，与赢得52席的极右翼呼声党合计184席，超过350席议会中176席的绝对多数门槛。执政八年的首相佩德罗·桑切斯领导的社会党仅获116席，屈居第二。桑切斯11月30日宣布辞去社会党领袖职务并放弃议员席位，人民党领袖阿尔韦托·努涅斯·费霍将着手组阁。这意味着极右翼政党自佛朗哥独裁统治结束、西班牙恢复民主以来首次有望进入西班牙中央政府，欧洲政坛右转趋势再添标志性一幕。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>选举结果标志着西班牙政治格局的重大转折。人民党与呼声党合计184席，已越过组阁所需的176席门槛，两党在多个地方和地区政府中已有合作基础。费霍预计将与呼声党领袖圣地亚哥·阿瓦斯卡尔展开组阁谈判，极右翼首次进入中央政府后，移民与住房等议题的政策走向将成为关注焦点，呼声党已重申在谈判前驱逐移民的呼吁。
+
+对桑切斯而言，这是其八年首相生涯的终点。他在11月30日宣布辞去党领袖和议员职务，但将以看守首相身份留任至新政府成立。市场对选举结果反应积极，截至11月30日格林尼治时间10时15分，西班牙IBEX 35指数较11月27日收盘上涨1.3%。分析认为，右翼政府上台后，西班牙在移民、增长与欧盟防务等问题上的立场可能出现调整，法国和意大利等国明年的选举也将受到这一结果的鼓舞。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/commentary/breakingviews/spain-will-pivot-migrants-stall-growth-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">朝鲜访华</div>
+        <h2 class="mini-head">金正恩乘专列启程访华</h2>
+        <p class="body-text">朝鲜领导人金正恩11月30日晚乘专列离开平壤，应中国国家主席习近平邀请对中国进行国事访问，朝中社12月1日报道了这一消息。朝鲜外务相崔善姬等党政高级官员随行。外界关注朝中领导人会谈将如何讨论双边关系与共同关心的地区问题。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/north-koreas-kim-jong-un-leaves-china-visit-kcna-reports-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">中美关系</div>
+        <h2 class="mini-head">美国警告在华经商风险上升</h2>
+        <p class="body-text">美国11月30日发布新的商业警示，警告中国政府正让在华经商变得更危险，距特朗普在迈阿密与习近平举行峰会仅两周。警示援引中国自4月以来发布的六项法令，称其显著恶化投资环境，并给美国企业高管及员工带来刑事起诉、资产扣押与出入境禁令等风险。此次警告未附带制裁措施。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us-issues-advisory-saying-china-is-riskier-business-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>西班牙右翼赢得大选，桑切斯辞职，极右翼有望首入中央政府。</li><li>金正恩乘专列启程访华，美国同日警告在华经商风险上升。</li><li>中国股市五个月连跌后官方出手护盘，沪深300较6月高点跌约两成。</li><li>日本央行行长暗示12月加息，日元与日债收益率应声走高。</li><li>英伟达黄仁勋本周赴国会作证，纳指11月仍收跌。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">美国疫情</div>
+        <h4>宾州麻疹病例升至1707例</h4>
+        <p class="body-text">宾夕法尼亚州卫生部门11月30日报告麻疹病例1707例，较上次更新增加28例，疫情仍在扩散。今年该州麻疹相关住院已达349例，州数据显示已有9例死亡。全美今年截至11月24日已记录6039例麻疹病例。美国11月初已失去麻疹消除地位，病例数升至35年来最高，背后是疫苗接种率下滑。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/pennsylvania-reports-1707-measles-cases-outbreak-spreads-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">西班牙右翼胜选改写欧洲政治版图，金正恩启程访华、杜特尔特在海牙受审，全球焦点集中在政权更迭与大国博弈。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 06 条 · 中国股市</div>
+    <h3>北京出手护盘，中国股市五个月跌势引发担忧</h3>
+    <p>中国政府下令国有投资者加大股票买入力度，显示北京担心股市下跌蔓延至实体经济。这一指令在上周五发出，触发两年来最强劲反弹，但周一涨势放缓。蓝筹股沪深300指数较6月高点低约20%，科创50指数跌近40%。野村已将中国四季度增长预期从4.6%下调至4.4%，跌破面值的理财产品占比升至13%的四年高点。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/why-beijing-is-starting-worry-about-sliding-stocks-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 日本央行</div>
+    <h3>植田和男暗示日本央行12月可能加息</h3>
+    <p>日本央行行长植田和男11月30日在名古屋表示，央行将警惕通胀风险，并在包括下次会议在内的每次政策会议上作出适当决定，令12月中旬加息可能性上升。基础通胀已大致达到2%目标，市场预期政策利率将从1.25%上调至1.5%，会议定于12月17日至18日举行。讲话后，10年期日债收益率跳升，日元兑美元走强。</p>
+    <p class="src">来源：路透社（WTBX转载） · <a href="https://wtbx.com/2026/11/29/boj-will-make-appropriate-rate-decision-including-at-next-meeting-ueda-says/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股收官</div>
+    <h3>AI股反弹收官，纳指11月仍收跌</h3>
+    <p>美国股市11月30日高收：纳斯达克上涨1.4%，标普500涨0.6%，道指涨0.1%，Alphabet大涨7%，希捷、帕洛阿尔托与西部数据均涨约10%。美元指数上涨0.4%，创19个月新高。但整个11月油价下跌18%至20%，黄金跌0.7%连跌三个月，比特币跌至5.8万美元，月内下跌24%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">纳斯达克单日 +1.4%</div><div class="small">11月收官日 AI 股反弹</div><div class="note">但纳指11月仍跌3.8%。</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">第 09 条 · 亚洲市场</div>
+    <h3>泰国收紧做空规则，为AI抛售降温</h3>
+    <p>泰国证券交易所11月30日推出临时收紧的做空规则，以安抚被AI股抛售搅动的市场。11月30日至12月30日，所有合资格证券的做空指令必须高于最新成交价。交易所数据显示，做空占总成交额的比重已从本月初两周的3.47%跃升至后两周的约12.9%。台湾已放宽追缴保证金规则，韩国也将扩大股市稳定基金规模。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/europe/thailand-tightens-short-selling-rules-asia-moves-calm-ai-driven-selloff-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · 英伟达听证</div>
+    <h3>黄仁勋本周赴国会作证，面临芯片对华出口质询</h3>
+    <p>英伟达首席执行官黄仁勋本周将接受国会审查，议员要弄清他的行为是否危及美国国家安全。众议院外交事务委员会与对华特别委员会的正副主席将于周二闭门约谈他，他将于周四在参议院银行委员会公开作证。议员将追问他与一名被指为中国间谍的女子的关系，以及英伟达芯片大规模走私与转用于中国军事用途等问题。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/nvidias-rough-and-tumble-reputation-washington-wont-help-it-with-lawmakers-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · 英伟达合规</div>
+    <h3>英伟达寻觅敢于挑战老板的合规官</h3>
+    <p>英伟达董事会新设首席合规官一职，但要找到愿意且能够约束强势首席执行官黄仁勋的人选并不容易。黄仁勋11月12日因婚外情丑闻辞职，几天后在特朗普总统施压下复职。上周三标普全球将英伟达信用评级列入下调观察名单，称这场风波暴露了管理与董事会监督的弱点。有估计称，胜任者年薪或需约900万美元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/wanted-nvidia-compliance-officer-willing-stand-up-boss-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · 金穹计划</div>
+    <h3>SpaceX被踢出金穹导弹防御软件竞标</h3>
+    <p>据彭博社报道，SpaceX已被排除在美国军方金穹天基导弹拦截器项目软件部分的竞标之外，但仍在硬件部分的竞争中。SpaceX、初创公司Turion Space与通用动力任务系统公司被踢出负责控制武器化卫星网络软件的团队，博思艾伦与萤火虫航天则被移出负责从航天器发射拦截器的技术团队。金穹项目预计耗资1850亿美元。</p>
+    <p class="src">来源：路透社 · 彭博社 · <a href="https://www.reuters.com/business/media-telecom/spacex-others-cut-golden-dome-software-contracts-bloomberg-news-reports-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · AI股暴跌</div>
+    <h3>AI股11月剧烈震荡，纳指创18年来最差11月</h3>
+    <p>AI股11月大幅下挫，投资者担忧巨额基建投入回报不明，纳指创下18年来最差11月表现。英伟达本月下跌27%，自10月高点以来市值蒸发逾2万亿美元。纳指月内一度从纪录高点下跌19%。Anthropic上市募资创纪录的935亿美元，股价却一度跌破83美元的发行价。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/transactional/ai-trades-wild-november-ride-batters-nasdaq-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 云计算大会</div>
+    <h3>亚马逊云科技re:Invent开幕，2200多场会议聚焦AI</h3>
+    <p>亚马逊云科技年度大会re:Invent于11月30日在拉斯维加斯开幕，持续至12月4日，号称云与AI领域最大规模的一周。大会安排2200多场会议，其中70%为互动形式，涵盖AI、安全、迁移与开发者生产力等主题。开幕当晚将举行开发者主题演讲，参会者可就架构决策、迁移取舍与算力成本等问题与AWS工程师直接交流。</p>
+    <p class="src">来源：亚马逊AWS官网 · <a href="https://aws.amazon.com/jp/events/reinvent/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 15 条 · NBA</div>
+    <h3>文班亚马砍下40分，马刺126比105大胜凯尔特人</h3>
+    <p>维克托·文班亚马11月29日主场砍下40分、10个篮板与7次盖帽，率领圣安东尼奥马刺126比105战胜波士顿凯尔特人。这是马刺连胜第二场，也是近六场中的第五胜；开季0胜2负后，球队已打出17胜2负的强势表现。文班亚马本赛季场均30.9分、12.6个篮板与3.9次盖帽，MVP级别的开局仍在继续。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/basketball/bucks-face-uphill-battle-against-victor-wembanyama-spurs--flm-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 15 条，截至北京时间2026年12月1日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明天关注：英伟达黄仁勋周二闭门接受国会质询、亚马逊云科技 re:Invent 首席执行官主题演讲，以及美国11月制造业数据与欧元区通胀初值。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月1日 · 星期二</span>
+        <span>第 025 期 · 共 15 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
