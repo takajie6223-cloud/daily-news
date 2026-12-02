@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 3, 2026 · No. 027</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 027</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>16 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 3, 2026</strong> &nbsp;·&nbsp; Thursday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>16 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">Dow Jones · Dec 2</div><div class="val">+0.6%</div><div class="chg up">Rose despite weak tech shares</div></div><div class="cell"><div class="label">Nasdaq · Dec 2</div><div class="val">-0.4%</div><div class="chg down">Dragged down by Nvidia's 3% fall</div></div><div class="cell"><div class="label">S&amp;P 500 · Dec 2</div><div class="val">Flat</div><div class="chg flat">Seven sectors rose, four fell</div></div><div class="cell"><div class="label">Brent crude · Dec 2, 0810 GMT</div><div class="val">$96.13/bbl</div><div class="chg up">Up 1.48% as Hormuz attacks lifted oil</div></div><div class="cell"><div class="label">USD/JPY · Dec 2</div><div class="val">161.47</div><div class="chg up">Yen beyond 160; intervention watch intensifies</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · The Death of Warren Buffett</div>
+      <h1>Warren Buffett, the ‘Oracle of Omaha,’ Dies at 96</h1>
+      <p class="deck">Berkshire Hathaway announced on Tuesday that Warren Buffett, its chairman emeritus, had died at the age of 96. The investor known as the “Oracle of Omaha” spent more than 70 years turning a tattered New England textile manufacturer into one of the biggest companies in the United States by market value, personally bailed out much of Wall Street during the 2008-09 financial crisis, and helped persuade more than 200 of the world’s richest people to pledge most of their wealth to charity. His death came only months after he completed his handover: he ceded the chief executive position to Greg Abel at year-end 2025 and stepped down as chairman in September 2026, when his son Howard succeeded him. The question now facing markets is whether a Berkshire without Buffett can preserve the patience, discipline and cash-deployment rhythm he left behind.</p>
+      <div class="byline"><span>Source <b>The Wall Street Journal</b></span></div>
+      <div class="lead-cols"><p>Howard Buffett, his son and the chairman of Berkshire’s board, said in a statement: “Today, our family lost a father, grandfather, and great-grandfather whose guidance, humor, and steady presence shaped our lives in ways that extend far beyond his public accomplishments.” Buffett’s most famous reinvention was his move away from the bargain-basement style of his mentor Benjamin Graham toward buying great companies at good prices under Charlie Munger’s growing influence: American Express, Walt Disney and the Washington Post were among his targets. By the end of 1968, he had generated an average return of 25.3% annually, compared with 10.5% for the S&amp;P 500.
+
+He also repeatedly unlearned his own convictions. After once insisting Apple was a stock to bet against, Berkshire later sank $1 billion into Apple, and as of late 2023 the total value of Berkshire’s Apple stake had surpassed $175 billion. In 2009 he bought Burlington Northern for $34 billion, and it became one of the biggest contributors to Berkshire’s earnings. The succession is already settled, with Abel running operations and Howard chairing the board, but investors will watch Berkshire’s cash deployment and its next major deal for the first verdict on the post-Buffett era.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.wsj.com/finance/investing/warren-buffett-the-oracle-of-omaha-dies-at-96-16de725d" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Chips &amp; Security</div>
+        <h2 class="mini-head">Rubio: Nvidia pledges full cooperation with chip-diversion investigations</h2>
+        <p class="body-text">US Secretary of State Marco Rubio said in Brussels on Wednesday that Nvidia has told the US government it will fully cooperate with any investigation into possible diversion of its chips to China. Rubio declined to comment on Jensen Huang’s closed-door testimony on Tuesday but said the focus should be on the “national security issue” of whether US export restrictions were violated. “If restricted chips wound up in the hands of companies that shouldn't have had it, or countries that shouldn't have had it, we need to know how that happened so it can never happen again,” Rubio said.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/nvidia-has-told-us-government-it-will-cooperate-with-investigations-rubio-says-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Middle East</div>
+        <h2 class="mini-head">Iran warns it will destroy regional energy infrastructure if its own facilities are attacked</h2>
+        <p class="body-text">Iran's armed forces chief of staff Ali Abdollahi said on Wednesday that Tehran would target energy infrastructure across the region, including oil terminals, if Iran's energy infrastructure was attacked. “If they want to hit our energy infrastructure, our power plants, our gas plants or our refineries, then we will not leave any infrastructure in the region,” Abdollahi told state TV. “We will even hit their oil terminals, so that there will be no need to close the Strait of Hormuz, as there will be nothing left to pass through it,” he said.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/iran-threatens-destroy-regional-energy-infrastructure-if-its-own-facilities-are-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Warren Buffett dies at 96 as Berkshire enters the post-Buffett era</li><li>Nvidia pledges cooperation on chip diversion as lawmakers remain skeptical of Huang</li><li>All 93 economists expect the Fed to hike on December 9 to 4.00%–4.25%</li><li>Kim Jong Un makes his first state visit to China as Beijing stresses practical cooperation</li><li>Amazon unveils open-weight model Ergo as AI chip competition intensifies</li></ol></div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: the Nvidia chip-diversion investigation escalates, Iran threatens regional energy infrastructure, and Spain’s right wins an absolute majority — security and geopolitics heat up on three fronts at once.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China–North Korea</div>
+    <h3>Kim’s first state visit to China: Xi calls for unlocking cooperation potential</h3>
+    <p>North Korean leader Kim Jong Un received a welcome from Chinese President Xi Jinping this week on his first state visit to Beijing, where the leaders talked about strengthening ties and friendship at a meeting on Tuesday. China treated Kim to a 21-gun salute, military band and honour guard, and children singing “North Korea-China Friendship is Everlasting” in Korean and Chinese on the first state visit for a North Korean leader in four decades. After the welcome ceremony at the Great Hall of the People, the leaders began a meeting that lasted about two hours before adjourning to a state banquet. Xi called for both countries to unlock the potential for “practical cooperation” and advancing cross-border infrastructure. The readouts did not mention the issue of North Korea’s nuclear weapons programme.</p>
+    <p class="src">Source: Reuters (via SRN News) · <a href="https://srnnews.com/takeaways-from-north-korean-leader-kims-first-state-visit-in-china/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · China Economy</div>
+    <h3>Li Qiang: confident of hitting annual economic targets, with stronger counter-cyclical adjustment</h3>
+    <p>China's Premier Li Qiang on Wednesday expressed confidence that the country's economy would hit its annual targets, state media Xinhua reported. In meetings in Xiamen with World Bank President Ajay Banga, IMF Managing Director Kristalina Georgieva and WTO Director-General Ngozi Okonjo-Iweala, Li said China will maintain the strength of its macro policies and step up counter-cyclical adjustment as needed. “We remain confident in and capable of achieving our economic and social development goals for the year,” he was quoted as saying. Li also said China would resolutely expand domestic demand and stimulate the vitality of private investment.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/asia/china-confident-achieving-2026-economic-targets-premier-says-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Yen Watch</div>
+    <h3>Yen weakens to 161.47 as Katayama prepares Thursday-night talks with Bessent</h3>
+    <p>Japan's Finance Minister Satsuki Katayama will hold an online meeting with US Treasury Secretary Scott Bessent on Thursday to discuss the yen's recent weakness, broadcaster TV Asahi reported on Wednesday; Katayama is scheduled to meet Bessent online from 11 p.m. Japan time. The Japanese currency weakened as far as 161.47 per dollar on Wednesday, extending losses beyond the 160 level that is regarded as a threshold that could prompt Tokyo to act. Katayama told reporters on Wednesday that there was no change to Japan's stance that it stood ready to take “decisive action” in the foreign exchange market, if needed. Japan and the United States intervened at the end of July when the yen reached near 164 per dollar.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/japans-katayama-hold-online-talks-with-us-treasurys-bessent-tv-asahi-says-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Jobs &amp; the Fed</div>
+    <h3>Reuters poll: all 93 economists expect the Fed to hike on December 9</h3>
+    <p>The Federal Reserve will raise its key interest rate on December 9 and again in the first quarter of next year, according to a majority of economists polled by Reuters. All 93 economists in the November 30 to December 2 Reuters poll predicted the Federal Open Market Committee would lift the federal funds rate for the second time this year to a 4.00% to 4.25% range next week. Nearly 60% of economists, 52 of 93, expect an additional rate increase after December, with most saying by the end of March. Inflation is nearly twice the Fed's 2% target and core price pressures are at their highest in around three years.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">4.00%–4.25%</div><div class="small">All 93 economists expect the Fed to hike on December 9</div><div class="note">Nearly 60% expect another hike in the first quarter; inflation remains nearly twice the 2% target.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · US Close</div>
+    <h3>Wall Street ends mixed: Dow +0.6%, Nasdaq -0.4%, Nvidia -3%</h3>
+    <p>Wall Street ended mixed on Wednesday, with tech and software stocks pushing the Nasdaq lower, while the dollar's rise to a fresh 19-month high against a basket of major currencies put currency traders on alert for possible intervention from Japanese authorities to support the yen. Seven sectors in the S&amp;P 500 rose and four fell: comms services -1.5%, healthcare +1.7%; Nvidia -3%, Alphabet -2.8%. US yields rose 2-4 bps across the curve, oil gained 0.7% and gold +1.5%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · US Jobs</div>
+    <h3>ADP: US private payrolls rose by 76,000 in November, below forecasts</h3>
+    <p>US private payrolls increased moderately in November, the ADP National Employment Report showed on Wednesday. Private employment increased by 76,000 jobs last month after a downwardly revised 67,000 rise in October; economists polled by Reuters had forecast private employment increasing by 80,000. The report was published ahead of the Bureau of Labor Statistics' employment report for November on Friday. A Reuters survey expects the BLS to report private payrolls up 86,000 and nonfarm payrolls up 90,000 in November, with the unemployment rate unchanged at 4.1%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/us-private-payrolls-increase-moderately-november-adp-says-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · Model Launch</div>
+    <h3>Amazon unveils open-weight model Ergo and inference chip Trainium3SR</h3>
+    <p>Amazon Web Services on Tuesday said it was rolling out a package that pairs its Trainium3 semiconductor with a new chip that specializes in quickly spitting out responses. The new package — called Trainium3SR — generates tokens, the foundational units of AI work, five times faster than conventional chip configurations for one Amazon model. Chips that handle a user’s input and output “really need to be built together, engineered from the beginning so they work closely together,” AWS Chief Executive Officer Matt Garman said in an interview on Bloomberg Television. Amazon also announced Ergo, an open-weight model designed for software engineering and to power agents for corporate customers, which other companies can download and run on their own hardware. Cerebras shares closed with a gain of 17 per cent to $116.77, while Amazon shares rose 1.5 per cent to close at $262.48.</p>
+    <p class="src">Source: Bloomberg (via The Hindu BusinessLine) · <a href="https://www.thehindubusinessline.com/info-tech/amazon-to-deploy-faster-ai-chip-that-competes-with-cerebras/article71767680.ece" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · AI &amp; Cryptography</div>
+    <h3>Anthropic says AI found a theoretical crack in quantum-safe encryption</h3>
+    <p>According to a paper from AI company Anthropic, researchers have found an algorithm that solves a 14-year-old problem that underpins encryption schemes designed to withstand powerful quantum computers, to which bodies like the National Institute of Standards and Technology are trying to migrate existing schemes. The problem concerns lattices, high-dimensional grids of points that cryptographers hope even quantum computers can’t easily untangle; Anthropic found that this hope may be misplaced in some circumstances by solving a type of lattice problem called module learning with errors faster than expected. The algorithm could only be run on a quantum computer, and at the problem sizes used in cryptography it is still much slower than simply guessing the secret by brute force, so it broke a mathematical assumption without necessarily compromising the security of the schemes built on it.</p>
+    <p class="src">Source: Scientific American · <a href="https://www.scientificamerican.com/article/anthropic-ai-challenges-the-math-behind-quantum-safe-encryption/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Copyright</div>
+    <h3>US appeals court declines to rehear Thomson Reuters AI training case</h3>
+    <p>A US appeals court on Wednesday declined to rehear a landmark dispute between information services company Thomson Reuters and former legal-research rival Ross Intelligence over Ross' use of Thomson Reuters material to train an AI-powered legal search engine. The 3rd US Circuit Court of Appeals' order upholds a win for Thomson Reuters and sets up the first potential US Supreme Court appeal in a copyright case over AI training. Thomson Reuters' 2020 lawsuit accused Ross of copying thousands of headnotes, which summarize points of law in court opinions, to train its competing search engine. The courts rejected Ross' argument that it made fair use of the headnotes.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/us-appeals-court-declines-rehear-thomson-reuters-ai-training-case-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI &amp; Media</div>
+    <h3>Business Insider to cut about 25% of staff as AI reshapes web traffic</h3>
+    <p>Business Insider said on Wednesday it would cut about 25% of its staff as part of a broad restructuring, as the digital publisher grapples with declining audience traffic amid the rise of AI. The Axel Springer-owned outlet said in a staff memo it would shift to a “franchise” model centered on prominent journalists and specialized topics. The restructuring comes as publishers face declining traffic from search engines, with AI-generated answers from services such as Google increasingly displaying information above traditional website links.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/world-at-work/business-insider-cut-25-staff-ai-reshapes-web-traffic-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · AI Earnings</div>
+    <h3>Salesforce slides on weaker-than-expected revenue forecast, down about 11% after hours</h3>
+    <p>Salesforce forecast fourth-quarter revenue below analysts' estimates on Wednesday, sending its shares down about 11% in extended trading. The company expects fourth-quarter revenue to be between $12.14 billion and $12.29 billion, compared with analysts' average estimate of $12.34 billion. Salesforce shares have fallen about 28% so far this year. Third-quarter revenue rose 13% to $11.63 billion and quarterly adjusted profit per share was $4.14, both above estimates.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/salesforce-shares-slide-weaker-than-expected-revenue-forecast-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 16 · Baseball Lockout</div>
+    <h3>MLB lockout begins, casting a shadow over the 2027 season</h3>
+    <p>Major League Baseball owners locked out the players at 12:01 a.m. ET Dec. 2, two minutes after the collective bargaining agreement expired. It's the sport's 10th work stoppage since 1972 and its second lockout in five years. The owners want a salary cap, and the players have said for months they won't accept one. MLB has proposed a cap of $258.2 million and a floor of $180.2 million starting in 2028, with baseball revenue split 50-50 between owners and players; by MLB's own math, eight teams would have to cut a combined $528 million in payroll and 12 would have to add a combined $636 million. Spring training camps are scheduled to open Feb. 9 and Opening Day is March 24, and nobody can say yet whether it will happen on time.</p>
+    <p class="src">Source: USA TODAY · <a href="https://www.usatoday.com/story/sports/mlb/mlb/2026/12/02/what-is-mlb-lockout-why-when/93058293007/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>16 stories in this edition, as of 07:30 Beijing time on December 3, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow (Friday) the US Bureau of Labor Statistics releases the November employment report, with nonfarm payrolls expected to rise by 90,000 and unemployment to hold at 4.1%; reaction to Jensen Huang’s public Senate testimony on Thursday and Spain’s coalition talks are also worth tracking.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 3, 2026 · Thursday</span>
+        <span>No. 027 · 16 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 027</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>16 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月3日</strong>　星期四</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 16 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">道琼斯指数 · 12月2日</div><div class="val">+0.6%</div><div class="chg up">科技股走弱下仍收涨</div></div><div class="cell"><div class="label">纳斯达克指数 · 12月2日</div><div class="val">-0.4%</div><div class="chg down">英伟达跌3%拖累</div></div><div class="cell"><div class="label">标普500指数 · 12月2日</div><div class="val">持平</div><div class="chg flat">七板块涨、四板块跌</div></div><div class="cell"><div class="label">布伦特原油 · 12月2日0810 GMT</div><div class="val">$96.13/桶</div><div class="chg up">涨1.48%，霍尔木兹袭击推高油价</div></div><div class="cell"><div class="label">美元兑日元 · 12月2日</div><div class="val">161.47</div><div class="chg up">日元跌破160关口，干预预警升温</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 巴菲特逝世</div>
+      <h1>“奥马哈先知”巴菲特逝世，享年96岁</h1>
+      <p class="deck">伯克希尔·哈撒韦周二宣布，董事长名誉主席沃伦·巴菲特去世，享年96岁。这位被称作“奥马哈先知”的投资者用70多年把一家衰败的新英格兰纺织厂打造成美国市值最大的公司之一，并在2008—09年金融危机中亲自出手救助华尔街大半机构，还说服全球200多位最富有的人承诺捐出大部分财富。他的离世距离交棒仅数月：2025年底他把首席执行官职位交给格雷格·阿贝尔，今年9月又卸任董事长，由儿子霍华德接任。市场最关心的，是一个没有巴菲特的伯克希尔能否守住他留下的耐心、纪律与现金部署节奏。</p>
+      <div class="byline"><span>来源 <b>华尔街日报</b></span></div>
+      <div class="lead-cols"><p>巴菲特的儿子、伯克希尔董事会主席霍华德·巴菲特在声明中说：“今天，我们家失去了一位父亲、祖父和曾祖父，他的指引、幽默与沉稳的存在塑造了我们的生活，远远超出了他公开成就的范围。”巴菲特一生最著名的转身，是从导师本杰明·格雷厄姆的“捡烟蒂”式便宜股，转向在查理·芒格影响下以合理价格买入伟大公司：美国运通、迪士尼、《华盛顿邮报》都曾是他的猎物。1968年底，他的合伙企业平均年回报达25.3%，远高于标普500指数的10.5%。
+
+他也屡次推翻自己：曾断言苹果是做空对象，后来却让伯克希尔投入10亿美元买入苹果，到2023年底这笔持仓价值已超过1750亿美元；2009年他以340亿美元收购伯灵顿北方铁路，使其成为伯克希尔盈利的最大贡献者之一。接班安排早已落定，阿贝尔执掌经营、霍华德主持董事会，但投资者仍将紧盯伯克希尔的现金部署与下一笔大交易，检验“后巴菲特时代”的成色。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.wsj.com/finance/investing/warren-buffett-the-oracle-of-omaha-dies-at-96-16de725d" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">芯片与国安</div>
+        <h2 class="mini-head">卢比奥：英伟达承诺全面配合芯片流向调查</h2>
+        <p class="body-text">美国国务卿卢比奥周三在布鲁塞尔表示，英伟达已告知美国政府，将全面配合任何关于其芯片可能被转运至中国的调查。他拒绝评论黄仁勋周二的闭门证词，强调焦点应是出口限制是否被违反的“国家安全问题”，并说：“如果受限芯片落入不该拥有它的公司或国家之手，我们需要知道这是如何发生的，这样它就永远不会再发生。”</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/nvidia-has-told-us-government-it-will-cooperate-with-investigations-rubio-says-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">中东局势</div>
+        <h2 class="mini-head">伊朗警告：若能源设施遭袭，将摧毁地区全部能源基础设施</h2>
+        <p class="body-text">伊朗武装部队总参谋长阿卜杜拉希周三表示，若伊朗能源设施遭袭，德黑兰将打击地区能源基础设施，包括石油码头。他说：“如果他们想打击我们的能源基础设施、发电厂、天然气厂或炼油厂，那么我们将不会在该地区留下任何基础设施。”他还称：“我们甚至会打击他们的石油码头，这样就没有必要关闭霍尔木兹海峡了，因为将无物可通过它。”</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/iran-threatens-destroy-regional-energy-infrastructure-if-its-own-facilities-are-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>巴菲特96岁逝世，伯克希尔进入“后巴菲特时代”</li><li>英伟达承诺配合芯片流向调查，黄仁勋证词仍遭议员质疑</li><li>93位经济学家一致预计美联储12月9日加息至4.00%—4.25%</li><li>金正恩首次对华国事访问，中朝强调务实合作</li><li>亚马逊发布开放权重模型Ergo，AI芯片竞争再升级</li></ol></div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：英伟达芯片流向调查升级、伊朗以摧毁地区能源基础设施相威胁、西班牙右翼赢得绝对多数——国安与地缘议程在三条战线同时升温。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中朝关系</div>
+    <h3>金正恩首次对华国事访问，习近平呼吁挖掘合作潜力</h3>
+    <p>朝鲜领导人金正恩本周对北京进行首次国事访问，周二与中国国家主席习近平会谈，讨论加强双边关系与友谊。中方以21响礼炮、军乐队和仪仗队迎接，儿童以韩语和中文演唱《朝中友谊万古长青》；这是四十年来朝鲜领导人的首次对华国事访问。欢迎仪式后，两位领导人会谈约两小时，随后出席国宴与文艺演出。习近平呼吁挖掘“务实合作”潜力，推进跨境基础设施。两份会谈纪要均未提及朝鲜核武器计划。</p>
+    <p class="src">来源：路透社（SRN News转载） · <a href="https://srnnews.com/takeaways-from-north-korean-leader-kims-first-state-visit-in-china/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中国经济</div>
+    <h3>李强：有信心实现全年经济目标，将加大逆周期调节</h3>
+    <p>中国国务院总理李强周三表示，有信心实现今年经济目标。据新华社报道，李强在厦门会见世界银行行长班加、国际货币基金组织总裁格奥尔基耶娃和世贸组织总干事奥孔乔-伊韦阿拉时说，中国将保持宏观政策力度，根据需要加大逆周期调节，并称“我们仍然有信心、有能力实现全年的经济社会发展目标”。他还表示将扩大内需、激发民间投资活力。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/asia/china-confident-achieving-2026-economic-targets-premier-says-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 日元干预</div>
+    <h3>日元跌至161.47，片山皋月周四晚与贝森特线上会谈</h3>
+    <p>日本财务大臣片山皋月将于周四晚11时与美国财政部长贝森特线上会谈日元走弱，朝日电视台报道。日元周三一度贬值至161.47兑1美元，跌破被视为可能促使东京出手的160关口。片山皋月表示，日本“准备好在外汇市场采取果断行动”的立场没有改变。日美曾在7月底日元跌至近164、创40年最弱水平时联手买入日元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/japans-katayama-hold-online-talks-with-us-treasurys-bessent-tv-asahi-says-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 就业与央行</div>
+    <h3>路透调查：93位经济学家一致预计美联储12月9日加息</h3>
+    <p>路透社调查显示，多数经济学家预计美联储将于12月9日上调关键利率，并在明年一季度再次加息。11月30日至12月2日的调查中，全部93位经济学家都预计联邦公开市场委员会下周将把联邦基金利率上调至4.00%—4.25%区间，这是今年第二次加息。近60%的经济学家、即93人中的52人预计12月后还会再加息一次，多数认为在3月底前。通胀率接近美联储2%目标的两倍，核心价格压力处于约三年高位。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">4.00%—4.25%</div><div class="small">93位经济学家一致预计美联储12月9日加息</div><div class="note">近60%预计明年一季度再加息一次；通胀仍接近2%目标两倍。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 美股收盘</div>
+    <h3>美股涨跌互现：道指涨0.6%，纳指跌0.4%，英伟达跌3%</h3>
+    <p>华尔街周三涨跌互现，科技与软件股拖累纳指走低，美元兑一篮子主要货币升至19个月新高，令交易员警惕日本当局可能出手支撑日元。标普500指数七个板块上涨、四个下跌：通信服务跌1.5%，医疗保健涨1.7%；英伟达跌3%，Alphabet跌2.8%。美债收益率上升2—4个基点，油价涨0.7%，金价涨1.5%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 美国就业</div>
+    <h3>ADP：11月美国私营部门新增就业7.6万人，低于预期</h3>
+    <p>ADP全国就业报告周三显示，美国私营部门就业11月新增7.6万人，此前10月数据下修为新增6.7万人；经济学家原预计增加8.0万人。该报告在劳工统计局周五发布11月就业报告之前公布。路透社调查预计，劳工统计局将报告11月私营就业增加8.6万人、非农就业增加9.0万人，失业率保持在4.1%不变。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/us-private-payrolls-increase-moderately-november-adp-says-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · 大模型发布</div>
+    <h3>亚马逊发布开放权重模型Ergo与推理芯片Trainium3SR</h3>
+    <p>亚马逊网络服务周二推出新一代人工智能芯片方案，将Trainium3与一颗专长于快速生成回答的新芯片配对。这一名为Trainium3SR的方案对一款亚马逊模型生成词元的速度比传统配置快五倍。AWS首席执行官加曼在彭博电视采访中说，处理用户输入与输出的芯片“真的需要从一开始就一起建造、一起设计，才能紧密配合”。亚马逊还发布了面向软件工程与企业智能体的开放权重模型Ergo，允许其他公司下载并在自有硬件上运行。Cerebras股价收涨17%至116.77美元，亚马逊股价涨1.5%至262.48美元。</p>
+    <p class="src">来源：彭博社（印度《商业线》转载） · <a href="https://www.thehindubusinessline.com/info-tech/amazon-to-deploy-faster-ai-chip-that-competes-with-cerebras/article71767680.ece" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · AI与密码学</div>
+    <h3>Anthropic称AI找到抗量子加密的理论裂缝</h3>
+    <p>Anthropic发布论文称，研究人员借助AI找到了一种算法，解决了支撑抗量子计算机加密方案的一个14年历史的难题，这类方案正是美国国家标准与技术研究院等机构试图迁移的目标。该问题涉及格——高维点阵，密码学家希望连量子计算机也难以解开；Anthropic发现，通过比预期更快地求解“模学习带误差”格问题，这一希望在某些情况下可能落空。不过该算法只能在量子计算机上运行，且在实际规模下仍比暴力猜测慢得多，未必危及现有方案。</p>
+    <p class="src">来源：《科学美国人》 · <a href="https://www.scientificamerican.com/article/anthropic-ai-challenges-the-math-behind-quantum-safe-encryption/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI版权诉讼</div>
+    <h3>美国上诉法院拒绝重审汤森路透AI训练案</h3>
+    <p>美国上诉法院周三拒绝重审汤森路透与Ross Intelligence纠纷，该案涉及Ross用汤森路透材料训练AI法律搜索引擎。第三巡回上诉法院维持了汤森路透的胜诉，为AI训练版权案的首次潜在最高法院上诉铺平道路。汤森路透2020年指控Ross复制数千条“判例摘要”训练搜索引擎，法院驳回了Ross的合理使用主张。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/us-appeals-court-declines-rehear-thomson-reuters-ai-training-case-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI与媒体</div>
+    <h3>Business Insider将裁员约25%，AI改变网络流量格局</h3>
+    <p>Business Insider周三表示将裁减约25%的员工，作为大范围重组的一部分；这家数字出版商正应对AI崛起下受众流量下滑的困境。这家Axel Springer旗下的媒体称，将转向以知名记者与专业话题为核心的“特许经营”模式。重组背景是搜索引擎流量下降，谷歌等服务的AI生成答案越来越多地显示在传统网站链接之上。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/world-at-work/business-insider-cut-25-staff-ai-reshapes-web-traffic-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · AI财报</div>
+    <h3>Salesforce四季度营收指引低于预期，盘后跌约11%</h3>
+    <p>Salesforce周三预计第四季度营收低于分析师预期，其股价盘后下跌约11%。公司预计第四季度营收为121.4亿至122.9亿美元，低于分析师平均预期123.4亿美元；该股今年以来已跌约28%。三季度营收增长13%至116.3亿美元，调整后每股利润4.14美元，均高于预期。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/salesforce-shares-slide-weaker-than-expected-revenue-forecast-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 16 条 · 棒球停摆</div>
+    <h3>MLB停摆正式开始，2027赛季蒙阴影</h3>
+    <p>美国职业棒球大联盟老板们于12月2日东部时间凌晨12:01将球员停摆，在集体谈判协议到期两分钟后生效；这是该运动自1972年以来的第10次停工，也是五年内的第二次停摆。老板们想要工资帽，球员们数月来表示不会接受。联盟提议自2028年起工资帽为2.582亿美元、工资下限为1.802亿美元，收入由老板与球员五五分成；按联盟计算，八支球队需合计削减5.28亿美元薪资，十二支球队需合计增加6.36亿美元。春训营定于2月9日开启，开幕日为3月24日。</p>
+    <p class="src">来源：《今日美国》 · <a href="https://www.usatoday.com/story/sports/mlb/mlb/2026/12/02/what-is-mlb-lockout-why-when/93058293007/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 16 条，截至北京时间2026年12月3日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日（周五）美国劳工统计局将发布11月就业报告，市场预计非农新增9.0万人、失业率维持4.1%；黄仁勋周四参议院公开证词的后续反应与西班牙组阁谈判也值得跟踪。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月3日 · 星期四</span>
+        <span>第 027 期 · 共 16 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
