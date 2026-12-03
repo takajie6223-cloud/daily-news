@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月4日 · 第 028 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 028</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>17 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 4, 2026</strong> &nbsp;·&nbsp; Friday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>17 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">Nasdaq (Thursday close)</div><div class="val">+0.3%</div><div class="chg up">Higher</div></div><div class="cell"><div class="label">S&amp;P 500 (Thursday close)</div><div class="val">Flat</div><div class="chg flat">Flat</div></div><div class="cell"><div class="label">Dow Jones (Thursday close)</div><div class="val">-0.2%</div><div class="chg down">Lower</div></div><div class="cell"><div class="label">Bitcoin (Thursday)</div><div class="val">-10%</div><div class="chg down">Lower</div></div><div class="cell"><div class="label">Spot gold (Thursday)</div><div class="val">+3%</div><div class="chg up">Higher</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · The Nvidia Hearing</div>
+      <h1>Huang Concedes Chips Smuggled Into China as Senators of Both Parties Turn on Him</h1>
+      <p class="deck">Nvidia chief executive Jensen Huang testified publicly on Thursday before the Senate Banking Committee for the first time since the scandal erupted, conceding that he believed computers were being smuggled into China with Nvidia chips inside them. Senators from both parties united in attack: committee chairman Tim Scott said national security had been jeopardized, while ranking Democrat Elizabeth Warren said Huang had lied to the public and investors and called the affair a huge corruption and national security scandal. The hearing came after Huang's resignation and rehiring at President Trump's urging, two days after his closed-door House interview. Nvidia shares were down 1.3% on Thursday afternoon, with the company's value still down more than a trillion dollars from its high this year. The hearing turned one company's governance crisis into a public interrogation of whether American export controls on China have failed.</p>
+      <div class="byline"><span>Source <b>Reuters · The Wall Street Journal</b></span></div>
+      <div class="lead-cols"><p>The public testimony before the Senate Banking Committee came two days after a marathon interview with two House committees and in the aftermath of Huang's resignation and rehiring, at the urging of President Donald Trump, by the Nvidia board. Republican and Democratic senators both leveled harsh accusations and questions at Huang. Tim Scott of South Carolina, chair of the committee, said he did not care how important Huang thought he was and that national security had been jeopardized. Elizabeth Warren, the ranking Democrat from Massachusetts, said Huang had lied to the public and investors. She called the affair a huge corruption and national security scandal.
+
+A key question was whether Huang was aware that Nvidia chips had gone to China. Huang said on Thursday he believed that computers were being smuggled into China with Nvidia chips, while insisting Nvidia had not sold restricted chips to any customer it believed was diverting or would divert chips to China. He also said President Trump had called him twice after he resigned as CEO to ask about his family, that he did not believe Trump had expected anything in return for getting him reinstated, and that he was not aware Trump had a stake in Nvidia.
+
+Huang testified that his sexual relationship with Alice Huang, a former executive at Megaspeed, a Singapore cloud company and Nvidia customer, lasted from late 2024 to early 2026. He also said he had a sexual affair with a senior executive at Nvidia and did not volunteer his affairs to the board of directors, while saying he did not believe he had provided sensitive information to Alice Huang. Nvidia shares rose and fell during the hearing and were down 1.3% on Thursday afternoon; the value of the company remains down more than a trillion dollars from its high this year.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/china/takeaways-nvidia-ceo-jensen-huangs-grilling-by-us-senators-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original →</a> · <a class="readmore" href="https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4" target="_blank" rel="noopener noreferrer">Wall Street Journal report →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Ukraine Talks</div>
+        <h2 class="mini-head">Rubio Privately Says Russia Is Not Serious About a Deal, at Odds With Trump</h2>
+        <p class="body-text">US Secretary of State Marco Rubio told his NATO counterparts in Brussels on Wednesday that Russia has not been serious about negotiating a settlement to its war against Ukraine, according to four people familiar with the matter. That contrasts with assertions by President Trump and his negotiators Jared Kushner and Steve Witkoff that Moscow wants a deal. Rubio said it would be "hard" to reach a settlement and called President Putin's decision to launch the invasion a major mistake. A Russian strike on a Kyiv shopping mall on Thursday killed four people, and 37 Democrats and one Republican in the House demanded Witkoff be removed.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/europe/rubio-says-russia-not-serious-about-ukraine-peace-deal-sources-say-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Israel Coalition</div>
+        <h2 class="mini-head">Eisenkot Back on Track to Oust Netanyahu as Bennett's Six Partners Break Away</h2>
+        <p class="body-text">Gadi Eisenkot appeared back on track on Thursday in his bid to unseat Prime Minister Benjamin Netanyahu. Naftali Bennett announced on Wednesday night he would not join a minority government relying on Arab factions, but on Thursday morning all of Bennett's six faction partners broke with him to negotiate directly with Eisenkot. After the October 27 vote, Eisenkot's Change Bloc of four parties controls 48 of parliament's 120 seats, against 46 for Netanyahu's partners and 19 for Arab-led parties. Facing a December 6 deadline, he plans a confidence vote needing only a simple majority.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/israels-eisenkot-back-track-bid-oust-netanyahu-after-brief-coalition-snag-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Huang concedes chips were smuggled into China as senators of both parties turn on him</li><li>Rubio says Russia is not serious about talks, at odds with Trump's account</li><li>US jobless claims fall to 181,000, the lowest in more than 57 years</li><li>An AI encryption warning hits bitcoin as the world races to upgrade to post-quantum standards</li><li>Kim Jong Un ends his China visit, saying ties have advanced to a new stage</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Gun Rights</div>
+        <h4>Supreme Court Appears Poised to Expand Gun Rights as AR-15 Bans Face Challenge</h4>
+        <p class="body-text">The US Supreme Court heard arguments on Wednesday over AR-15 bans in Connecticut and Cook County, Illinois, with the conservative majority signaling skepticism that the bans were permissible as the court appears poised to further expand gun rights. Such rifles have been banned by 11 states, and lower courts upheld the laws. Justice Amy Coney Barrett noted that the 2008 Heller decision rejected restrictions on semiautomatic handguns, challenging the case for treating AR-15s differently. Connecticut's law followed the 2012 Sandy Hook shooting, in which 20 children and 6 adults were killed.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/us-supreme-court-assault-weapons-case-justice-scalias-legacy-endures-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: Huang's hearing puts chip controls on China centre stage, Rubio privately plays down the Ukraine talks, and Israel's coalition drama turns at the last moment.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China–North Korea</div>
+    <h3>Kim Jong Un Returns Home After China Visit, Says Ties Advanced to a New Stage</h3>
+    <p>North Korean leader Kim Jong Un returned home on Friday after concluding his first state visit to China, saying the trip had advanced relations to a new higher stage, KCNA reported. He crossed the border at dawn aboard his private train after leaving Tianjin on Thursday, in the first state visit to China by a North Korean leader in more than four decades. In Beijing on Tuesday, Kim and President Xi Jinping pledged to deepen ties, with Xi calling for greater practical cooperation, cross-border infrastructure and trade. Kim toured Tianjin's Haihe Dairy Smart Factory and Tianjin Port and was seen off by Wang Huning.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/north-koreas-kim-says-china-visit-advanced-ties-new-stage-returns-home-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · India Reform</div>
+    <h3>India's Upper House Approves Landmark Bill to Expand Legislatures</h3>
+    <p>The upper house of India's parliament approved legislation on Thursday to increase the strength of parliament and state legislatures, clearing a key hurdle for Prime Minister Narendra Modi's sweeping electoral overhaul. The legislation would allow India to raise the number of members in the lower house to nearly 850 from 543, which Modi's government says is essential to reflect population changes since 1971. The upper house's approval is a key step that would substantially reshape India's legislatures.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/india/indias-parliament-approves-landmark-bill-expand-legislatures-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · US–China</div>
+    <h3>China Moves US Scholar Min Zin to Criminal Detention Facility, State Department Says</h3>
+    <p>The US State Department and his wife said China has transferred Myanmar-born US scholar Min Zin to a criminal detention facility in Yunnan, ahead of a meeting between President Trump and President Xi Jinping later this month. Min Zin was detained in June after traveling to Yunnan on suspicion of engaging in espionage and endangering China's national security, China's foreign ministry has said. Advocates believe he had been held under residential surveillance at a designated location; the transfer appears to signal formal prosecution, though the charges remain unclear. The State Department called on China to immediately release Min Zin and Youlin Chen.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/china-moves-us-scholar-min-zin-criminal-detention-facility-state-dept-says-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Jobs and the Fed</div>
+    <h3>US Weekly Jobless Claims Drop to a More Than 57-Year Low</h3>
+    <p>US initial jobless claims fell last week to the lowest level in more than 57 years. Claims dropped 10,000 to a seasonally adjusted 181,000 for the week ended November 28, the lowest since May 1969, the Labor Department said on Thursday, below the 195,000 economists had forecast. The report included the Thanksgiving holiday, when claims can be volatile. Layoffs announced by US employers jumped 71% to 75,321 in November, though planned cuts this year were down 41% from the first 11 months of 2025. Nonfarm payrolls likely rose by 90,000 in November, with unemployment forecast unchanged at 4.1%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us/us-weekly-jobless-claims-decline-further-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">181,000</div><div class="small">US initial jobless claims last week · lowest since May 1969</div><div class="note">Economists had forecast 195,000; the report included the Thanksgiving holiday, when claims can be volatile.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Wall Street Close</div>
+    <h3>Wall Street Ends Mixed for a Second Day as the Dollar Rises for a Sixth Day</h3>
+    <p>Wall Street ended mixed for a second day on Thursday as investors digested Jensen Huang's grilling and a stark warning from tech leaders about risks to encrypted data, while the dollar rose ahead of US employment data. The Nasdaq rose 0.3%, the S&amp;P 500 was flat and the Dow fell 0.2%. Six S&amp;P 500 sectors rose and five fell; tech gained 1% and energy lost 1.2%, with Nvidia down 0.8%, IBM up 8.7% and Salesforce down 5%. The dollar rose for a sixth day, up 6.5% in two months. Oil fell 3% and gold rose 3%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · Cryptocurrencies</div>
+    <h3>Bitcoin Slides to a Two-Year Low as a Cryptography Warning Triggers Selling</h3>
+    <p>Bitcoin slid to a two-year low on Thursday after the National Security Agency called for faster adoption of quantum-resistant technology. Bitcoin slumped to as low as $50,800, its lowest level since August 2024. On Wednesday agencies said AI companies had disclosed discoveries affecting the security of some cryptographic systems in use, and eight technology companies including Cloudflare, Anthropic and OpenAI called for accelerated adoption of post-quantum standards. James Butterfill of CoinShares said no demonstrated attack compromises Bitcoin, calling the selloff an overreaction. More than $1 billion of levered longs were liquidated.</p>
+    <p class="src">Source: CoinDesk · <a href="https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · Encryption Security</div>
+    <h3>The Race Is On to Protect Encryption From AI and Quantum Computers</h3>
+    <p>Cybersecurity agencies, banks and technology companies are urging organisations to replace the encryption protecting online banking, messaging apps and software updates, warning quantum computers could eventually break it as AI advances heighten concerns. On December 2, the National Security Agency told operators of national security systems to "immediately accelerate" the transition, while a coalition including OpenAI, Anthropic and Google urged organisations to move as soon as possible. Experts see a significant chance powerful quantum machines could emerge between 2029 and 2031, and migration takes years. On November 30, Anthropic said its algorithm had lowered its long-term confidence in two post-quantum standards.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/why-race-is-protect-encryption-ai-quantum-computers-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · Chip Controls</div>
+    <h3>Alibaba and ByteDance Gave Feedback on Planned US Guardrails for Nvidia Chip Sales to China</h3>
+    <p>A congressional committee said Alibaba and ByteDance had input into feedback given to the Trump administration this year on conditions it planned to impose on sales of Nvidia AI chips to China. The details emerged from the closed-door questioning of top Nvidia lawyer Tim Teter by four US lawmakers on Wednesday. The Commerce Department shared its proposed conditions with Nvidia in early 2026; Nvidia sought feedback from Alibaba, ByteDance and perhaps Tencent and Baidu, and Teter communicated their position to US agencies. It was not clear whether Commerce incorporated the changes. From December 2025 through May 2026, the administration approved shipments of nearly 900,000 Nvidia and AMD chips for Chinese companies.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-planned-chip-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Safety</div>
+    <h3>Anthropic Delays Its Next Claude Model as OpenAI Calls for Greater AI Safety Controls</h3>
+    <p>Anthropic has pushed back pretraining of its next major Claude model by at least six weeks, from November 2026 to January 2027, to strengthen model-weight security and alignment. Chief executive Dario Amodei said in his November 30, 2026 essay that the decision was a precaution, not a response to a safety incident. The company has fixed more than 18,000 vulnerabilities in its internal systems and is testing a 14-day wait before new frontier models can aid future capability research. OpenAI's Sam Altman and Greg Brockman proposed evolving limits on superintelligence relative to humans.</p>
+    <p class="src">Source: KuCoin · <a href="https://www.kucoin.com/blog/why-ai-labs-prioritize-safety-over-speed" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Models</div>
+    <h3>Amazon Unveils Open-Weights Ergo Model, Selling Speed and Low Cost</h3>
+    <p>Amazon on Tuesday unveiled Ergo at AWS re:Invent in Las Vegas, an open-weights model for agents that write code and handle multi-step work; anyone can download, modify and run it, including in commercial products. Amazon also announced Trainium3SR, which it says runs Ergo about five times faster than its existing Trainium3 chips. Ergo runs at more than 400 output tokens per second on Trainium3 and up to 2,200 in its Turbo version on the combined system. On Bedrock it costs $1 per million input tokens and $3 per million output tokens.</p>
+    <p class="src">Source: GeekWire · <a href="https://www.geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · Enterprise Software</div>
+    <h3>Salesforce Beats Estimates but Falls as Fourth-Quarter Guidance Disappoints</h3>
+    <p>Salesforce's third-quarter revenue rose to $11.63 billion, above the $11.46 billion expected, with adjusted earnings of $4.14 a share against $3.45 expected, boosted by growing adoption of its AI products. But fourth-quarter guidance disappointed: revenue of $12.14 billion to $12.29 billion against $12.34 billion expected, and adjusted earnings of $3.39 to $3.41 a share against $3.56 expected. The company cited a reduced currency tailwind from the strengthening US dollar. Shares were down 12% to $168.82 after hours on Wednesday.</p>
+    <p class="src">Source: Dow Jones via Morningstar · <a href="https://www.morningstar.com/news/dow-jones/202612027822/salesforce-lifts-guidance-logs-higher-3q-revenue-as-ai-product-adoption-accelerates-update" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 16 · NBA Cup</div>
+    <h3>76ers and Hawks Battle for a First NBA Cup Semifinal Appearance on Friday</h3>
+    <p>The Philadelphia 76ers and Atlanta Hawks both aim to reach the NBA Cup semifinals for the first time on Friday in Atlanta. Philadelphia went 3-1 to win Group B, clinching with a 111-87 rout of Indiana last week; Atlanta captured Group C at 3-1 with a one-point win over Boston and is the East's No. 2 seed to the Sixers' third seed. Philadelphia beat Denver 119-103 on Wednesday without LeBron James, Joel Embiid and Jaylen Brown, as Tyrese Maxey had 26 points, 11 rebounds and seven assists. The winner faces Detroit or Boston in Tuesday's semis, with the title game next Friday in Indianapolis.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/basketball/76ers-hawks-battle-elusive-nba-cup-semifinal-appearance--flm-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 17 · Culture</div>
+    <h3>Ukrainian Ballerina Vows to Dance On After Russian Drone Attack</h3>
+    <p>Anastasiia Shevchenko, prima ballerina at Kyiv's National Opera House, was waiting to rehearse a Christmas show when a Russian attack drone slammed into the car park outside, setting ablaze rows of vehicles and shattering the windows of the 125-year-old building. Oleksandr Melnyk, an 80-year-old double bassist who had spent 46 years at the Opera, was killed in his car, one of 10 people who died in Kyiv on Wednesday in Russian air strikes. Shevchenko, 33, said the explosion came before the curtain could rise. The Opera House has pledged to reopen for the Christmas Eve premiere. "Our culture matters, and we cannot stop," she said.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/ukrainian-ballerina-vows-dance-after-russian-drone-attack-2026-12-03/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>17 stories in this edition, as of 07:30 Beijing time on December 4, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow to watch: the US November nonfarm payrolls report, President Trump at the TSMC groundbreaking in Arizona, and the NBA Cup quarterfinals tip off.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 4, 2026 · Friday</span>
+        <span>No. 028 · 17 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 028</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>17 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月4日</strong>　星期五</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 17 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">纳斯达克指数（周四收盘）</div><div class="val">+0.3%</div><div class="chg up">上涨</div></div><div class="cell"><div class="label">标普500指数（周四收盘）</div><div class="val">基本持平</div><div class="chg flat">持平</div></div><div class="cell"><div class="label">道琼斯指数（周四收盘）</div><div class="val">-0.2%</div><div class="chg down">下跌</div></div><div class="cell"><div class="label">比特币（周四）</div><div class="val">-10%</div><div class="chg down">下跌</div></div><div class="cell"><div class="label">现货金（周四）</div><div class="val">+3%</div><div class="chg up">上涨</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 英伟达听证</div>
+      <h1>黄仁勋参院听证承认芯片被走私入华 两党议员同声谴责</h1>
+      <p class="deck">美国参议院银行委员会周四举行公开听证，英伟达首席执行官黄仁勋在风波后首次公开作证，承认相信装有英伟达芯片的计算机正被走私进中国。两党议员罕见一致发难，委员会主席斯科特称国家安全已被危及，民主党首席议员沃伦指黄向公众与投资者撒谎。这场听证在黄辞职又在特朗普敦促下复职后举行，距他接受众议院闭门质询仅两天。听证期间英伟达股价起伏，下午下跌1.3%，市值仍较今年高点低逾1万亿美元。这场听证把一家公司的治理危机，推成了美国对华芯片管制是否失守的公开审问。</p>
+      <div class="byline"><span>来源 <b>路透社 · 华尔街日报</b></span></div>
+      <div class="lead-cols"><p>听证在黄仁勋辞职又在特朗普总统敦促下被英伟达董事会复职之后举行，两天前他刚接受两个众议院委员会的马拉松式闭门质询。斯科特表示，他不在乎黄自认多重要，国家安全已经受到危害；沃伦则称此事是一桩巨大的腐败与国家安全丑闻。
+
+关键问题是黄是否知情芯片流入中国。黄承认相信计算机正连同英伟达芯片被走私进中国，但坚称英伟达从未把受限芯片卖给它认为正在或将会把芯片转运中国的客户。他还说，特朗普在他辞职后两次致电询问其家人，他不相信特朗普为促成其复职期待任何回报，也不知道特朗普持有英伟达股份。
+
+黄证实，他与新加坡云计算公司Megaspeed前高管Alice Huang的性关系从2024年底持续到2026年初，并承认还与一名英伟达高管有过性关系，且未主动向董事会披露。他称不相信自己向Alice Huang提供了敏感信息。听证期间英伟达股价起伏，下午下跌1.3%，公司市值仍较今年高点低逾1万亿美元。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/china/takeaways-nvidia-ceo-jensen-huangs-grilling-by-us-senators-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文 →</a> · <a class="readmore" href="https://www.wsj.com/politics/policy/the-six-key-takeaways-from-jensen-huangs-capitol-hill-grilling-7a01c1a4" target="_blank" rel="noopener noreferrer">华尔街日报报道 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">乌克兰和谈</div>
+        <h2 class="mini-head">卢比奥私下称俄无意认真谈判 与特朗普说法相左</h2>
+        <p class="body-text">美国国务卿卢比奥周三在布鲁塞尔告诉北约同僚，俄罗斯并未认真谈判结束对乌战争，四名知情人士透露。这与特朗普及其谈判代表库什纳、威特科夫称莫斯科想要协议的说法相左。卢比奥称达成解决方案会很难，并说普京发动入侵是重大错误。周四俄军袭击基辅购物中心造成4人死亡，37名民主党众议员与1名共和党众议员联名要求撤换威特科夫。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/europe/rubio-says-russia-not-serious-about-ukraine-peace-deal-sources-say-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">以色列组阁</div>
+        <h2 class="mini-head">艾森科特组阁重回正轨 贝内特六名盟友倒戈</h2>
+        <p class="body-text">艾森科特周四在取代内塔尼亚胡的组阁努力中重回正轨。贝内特周三晚宣布不加入依赖阿拉伯政党的少数派政府，但其六名派系伙伴周四上午宣布与他决裂，直接与艾森科特谈判。10月27日选举后，变革阵营四党握有120席中的48席，内塔尼亚胡阵营46席，阿拉伯政党19席。艾森科特面临12月6日期限，计划以简单多数通过信任投票。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/israels-eisenkot-back-track-bid-oust-netanyahu-after-brief-coalition-snag-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>黄仁勋听证承认芯片被走私入华，两党议员同声谴责</li><li>卢比奥称俄罗斯无意认真谈判，与特朗普说法相左</li><li>美初请失业金降至18.1万，创57年多来最低</li><li>AI加密警告重创比特币，全球竞相升级后量子标准</li><li>金正恩结束访华，中朝关系称迈上新台阶</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">枪支权利</div>
+        <h4>美最高法院似将扩大枪权 AR-15禁令面临推翻</h4>
+        <p class="body-text">美国最高法院周三就康涅狄格州与库克县的AR-15禁令举行辩论，保守派多数对禁令合法性表示怀疑，法院似将进一步扩大枪权。11个州已禁止这类步枪，下级法院此前维持禁令。大法官巴雷特质问，称AR-15危险而罕见的理由同样适用于半自动手枪，而2008年海勒案已裁定手枪禁令违宪。康州禁令源于2012年桑迪胡克枪击案，20名儿童与6名成人遇害。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/us-supreme-court-assault-weapons-case-justice-scalias-legacy-endures-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：黄仁勋听证把对华芯片管制推上台前，卢比奥私下唱衰乌克兰和谈，以色列组阁则在最后一刻峰回路转。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中朝关系</div>
+    <h3>金正恩结束访华称关系迈上新台阶 乘专列返朝</h3>
+    <p>金正恩周五结束对中国的首次国事访问后乘专列回国，称此行使两国关系迈上新的更高阶段，朝中社报道。他周四从天津出发，黎明时分越境。这是40多年来朝鲜领导人首次对华国事访问。周二在北京，金正恩与习近平承诺深化关系，习呼吁加强务实合作、跨境基础设施与贸易。金正恩还参观了天津海河乳业智能工厂与天津港，由王沪宁送行。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/north-koreas-kim-says-china-visit-advanced-ties-new-stage-returns-home-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 印度改革</div>
+    <h3>印度议会上院通过扩容法案 下院席位拟增至近850</h3>
+    <p>印度议会上院周四批准扩大议会与邦议会规模的立法，为莫迪的全面选举改革扫清关键障碍。法案将允许下院席位从543席提高到近850席。莫迪政府称，扩容对反映1971年以来的人口变化至关重要。上院通过是这项改革的关键一步，印度立法机构的构成将随之大幅调整。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/india/indias-parliament-approves-landmark-bill-expand-legislatures-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 中美关系</div>
+    <h3>中国将美学者敏津转入刑事拘留中心 美方要求放人</h3>
+    <p>美国务院与敏津的妻子表示，中国已把这位缅甸裔美国学者转入云南刑事拘留中心，此时距特朗普与习近平本月晚些时候的会晤不远。敏津6月赴云南时被拘，中方称其涉嫌间谍活动、危害国家安全。维权人士认为他此前被指定居所监视居住，转入刑事拘留似乎表明中方将正式起诉，罪名尚不清楚。美国务院要求中国立即释放敏津与陈有林。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/china-moves-us-scholar-min-zin-criminal-detention-facility-state-dept-says-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 就业与央行</div>
+    <h3>美初请失业金降至18.1万 创57年多来最低</h3>
+    <p>美国上周初请失业金人数降至57年多来最低。劳工部周四公布，截至11月28日当周初请人数减少1万至18.1万，为1969年5月以来最低，低于经济学家预期的19.5万。数据包含感恩节假期，节日期间申领人数往往波动。雇主11月宣布裁员跳增71%至75,321人，但今年计划裁员较2025年前11个月下降41%。经济学家预计11月非农新增9万个岗位，失业率维持4.1%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us/us-weekly-jobless-claims-decline-further-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">181,000</div><div class="small">美国上周初请失业金人数 · 1969年5月以来最低</div><div class="note">经济学家原预期19.5万；数据包含感恩节假期，节日期间申领人数往往波动较大。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 美股收盘</div>
+    <h3>华尔街连续第二日涨跌互现 美元连涨六日</h3>
+    <p>华尔街周四连续第二日涨跌互现，投资者消化黄仁勋受质询与科技领袖的加密风险警告，美元在就业数据公布前上涨。纳斯达克涨0.3%，标普500基本持平，道指跌0.2%。标普500六个板块涨、五个跌，科技股涨1%，能源股跌1.2%；英伟达跌0.8%，IBM涨8.7%，Salesforce跌5%。美元连涨六日，两月累计涨6.5%。油价跌3%，金价涨3%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 加密货币</div>
+    <h3>比特币跌至两年来低点 加密警告引发抛售</h3>
+    <p>比特币周四跌至两年来低点，此前美国国家安全局呼吁加快采用抗量子技术。比特币一度跌至50,800美元，为2024年8月以来最低。周三多家机构称AI公司披露了影响部分加密系统安全性的发现，Cloudflare、Anthropic与OpenAI等八家公司呼吁加快采用后量子标准。CoinShares的巴特菲尔称，没有已证实攻击攻破比特币，抛售是过度反应。逾10亿美元杠杆多头被清算。</p>
+    <p class="src">来源：CoinDesk · <a href="https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · 加密安全</div>
+    <h3>AI与量子双重压力下 全球竞相升级加密标准</h3>
+    <p>网络安全机构、银行与科技公司正敦促更换保护网上银行、通讯应用与软件更新的加密技术，警告量子计算机终能将其攻破，AI进展又加剧担忧。12月2日，美国国家安全局要求国家安全系统运营者立即加速迁移，OpenAI、Anthropic与谷歌等联盟也呼吁尽快行动。专家认为强大量子计算机可能在2029至2031年间出现，迁移需要数年。11月30日，Anthropic称其算法降低了对两项后量子标准的长期信心。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/why-race-is-protect-encryption-ai-quantum-computers-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · 芯片管制</div>
+    <h3>阿里与字节曾就英伟达对华售芯条件向美方提意见</h3>
+    <p>国会委员会称，阿里巴巴与字节跳动今年曾就特朗普政府拟对英伟达AI芯片对华销售施加的条件向美方提供反馈。消息出自英伟达首席律师蒂特周三接受四名众议员闭门质询的摘要。商务部2026年初与英伟达分享拟议条件，英伟达征求阿里、字节及可能腾讯与百度的意见并传达给美方。尚不清楚商务部是否采纳修改。2025年12月至2026年5月，美方批准向中国公司出运近90万颗英伟达与AMD芯片。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/nvidia-lawyer-says-chinese-tech-giants-gave-us-government-feedback-planned-chip-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI安全</div>
+    <h3>Anthropic推迟下一代模型训练 OpenAI呼吁设限</h3>
+    <p>Anthropic把下一代Claude模型的预训练推迟至少六周，从2026年11月延至2027年1月，以加强权重安全与对齐。首席执行官阿莫代在11月30日的文章中称，此举是预防性措施，并非源于安全事件。公司已修复内部系统逾18,000个漏洞，并试行14天等待期，新模型最初14天不得用于提升未来模型能力的研究。OpenAI的奥特曼与布罗克曼则提出为超级智能设定不断演进的上限。</p>
+    <p class="src">来源：KuCoin · <a href="https://www.kucoin.com/blog/why-ai-labs-prioritize-safety-over-speed" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 大模型</div>
+    <h3>亚马逊发布开放权重模型Ergo 主打速度与低价</h3>
+    <p>亚马逊周二在拉斯维加斯AWS re:Invent发布开放权重模型Ergo，面向写代码与处理多步任务的AI智能体，任何人可下载、修改并用于商业产品。亚马逊同时推出Trainium3SR系统，称运行Ergo的速度约为现有Trainium3芯片的五倍。Ergo每秒输出逾400个token，Turbo版最高2,200个。Bedrock上每百万输入token收费1美元、输出3美元。</p>
+    <p class="src">来源：GeekWire · <a href="https://www.geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · 企业软件</div>
+    <h3>Salesforce业绩超预期却大跌 四季度指引令人失望</h3>
+    <p>Salesforce第三季度营收升至116.3亿美元，高于预期的114.6亿美元，调整后每股收益4.14美元，高于预期的3.45美元，AI产品采用率上升推动增长。但四季度指引令人失望：营收预计121.4亿至122.9亿美元，低于预期的123.4亿美元；每股收益预计3.39至3.41美元，低于预期的3.56美元。公司称美元走强削弱汇率顺风。股价盘后跌12%至168.82美元。</p>
+    <p class="src">来源：道琼斯（Morningstar转载） · <a href="https://www.morningstar.com/news/dow-jones/202612027822/salesforce-lifts-guidance-logs-higher-3q-revenue-as-ai-product-adoption-accelerates-update" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 16 条 · NBA杯</div>
+    <h3>76人与老鹰周五争NBA杯四强 首进半决赛在望</h3>
+    <p>76人与老鹰周五在亚特兰大交锋，胜者将首次闯入NBA杯半决赛。76人以3胜1负赢下B组，上周以111比87大胜步行者；老鹰以3胜1负拿下C组，靠一分险胜凯尔特人出线，凭净胜分成为东部二号种子，76人为三号种子。76人周三缺少詹姆斯、恩比德与布朗，仍以119比103胜掘金，马克西拿下26分、11篮板与7助攻。胜者周二半决赛对阵活塞或凯尔特人，决赛下周五在印第安纳波利斯举行。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/basketball/76ers-hawks-battle-elusive-nba-cup-semifinal-appearance--flm-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 17 条 · 文化韧性</div>
+    <h3>基辅芭蕾舞者誓言继续起舞 歌剧院平安夜重开</h3>
+    <p>基辅国家歌剧院首席芭蕾舞者谢甫琴科等待排练圣诞演出时，俄军无人机击中剧院外停车场，点燃成排车辆，震碎这座125年建筑的窗户。80岁低音提琴手梅尔尼克在车中遇难，他在歌剧院工作46年，是周三基辅空袭10名死者之一。33岁的谢甫琴科说幕布未升就听到爆炸。歌剧院承诺平安夜首演前重开。她说，我们的文化很重要，我们不能停下。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/ukrainian-ballerina-vows-dance-after-russian-drone-attack-2026-12-03/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 17 条，截至北京时间2026年12月4日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明天值得跟踪：美国11月非农就业报告公布，特朗普赴亚利桑那出席台积电扩建动工，NBA杯四分之一决赛打响。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月4日 · 星期五</span>
+        <span>第 028 期 · 共 17 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
