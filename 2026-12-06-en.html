@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 6, 2026 · No. 030</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 030</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>15 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 6, 2026</strong> &nbsp;·&nbsp; Sunday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>15 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Close, Dec. 4</div><div class="val">7,291.16</div><div class="chg down">-1.56%</div></div><div class="cell"><div class="label">Nasdaq Composite · Close, Dec. 4</div><div class="val">24,186.80</div><div class="chg down">-2.37%</div></div><div class="cell"><div class="label">Nikkei 225 · Close, Dec. 4</div><div class="val">59,944.73</div><div class="chg down">-2.70%</div></div><div class="cell"><div class="label">Spot gold · Dec. 5</div><div class="val">$3,795.25/oz</div><div class="chg up">+2.67%</div></div><div class="cell"><div class="label">Brent crude · This week</div><div class="val">$91.63/bbl</div><div class="chg down">-3.99% on the week</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · Space Weapons Test</div>
+      <h1>China Carries Out First Satellite-Launched Weapons Test, U.S. Military Warns the Veil on Space Warfare Has Been Lifted</h1>
+      <p class="deck">Reuters has exclusively reported that China conducted a groundbreaking weapons test in late October: a projectile fired from an orbiting satellite attempted to intercept a missile launched from Earth. Admiral Samuel Paparo, commander of U.S. Indo-Pacific Command, commented publicly for the first time on Saturday at the Reagan National Defense Forum in California, saying he was surprised by the brazenness of China's employment of a weapon in space and warning that the veil on space-based weapons has been removed. The test marks a potentially significant advance in China's ability to strike targets from space, and has made the vulnerability of U.S. military assets and the prospect of warfare extending beyond Earth's atmosphere one of Washington's most urgent issues. U.S. officials said China tried to conceal the operation by simultaneously launching a surface-to-air missile, while the U.S. Air Force secretary said Washington is developing its own space-based interceptor capabilities, remains ahead of Beijing, and regards securing funding for the Golden Dome missile defense initiative as a major priority.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>Reuters exclusively reported on Friday that China conducted a groundbreaking test in late October, firing a projectile from an orbiting satellite hundreds of kilometers above the planet in an attempt to intercept a missile launched from Earth. It was China's first test of its kind, marking a potentially significant advance in its ability to strike targets from space and raising concerns about the vulnerability of U.S. military assets and the prospect of warfare extending beyond Earth's atmosphere.
+
+Admiral Samuel Paparo, commander of U.S. Indo-Pacific Command, commented publicly on the test for the first time on Saturday at the Reagan National Defense Forum in California. "I was surprised by the brazenness of China's employment of a weapon in space," he said, adding: "The veil on space-based weapons has been removed." Paparo said China had tried to conceal the operation by simultaneously launching a surface-to-air missile, and that he had seen the employment of a space-based payload for integrated air and missile defense. China's foreign ministry has not responded to multiple requests for comment, and China has said it is opposed to the weaponization of space.
+
+Washington, for its part, stressed that it is accelerating to stay ahead. U.S. Air Force Secretary Troy Meink told Reuters on the sidelines of the forum that Washington was developing its own space-based interceptor capabilities and remained ahead of Beijing, noting that the United States was launching more than 200 satellites over three months, roughly half the number launched over the previous decade. Defense Secretary Pete Hegseth said in his keynote address that the Golden Dome program remained on track and had carried out a live fire event, successfully demonstrating key aspects of shield command and control.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/business/aerospace-defense/chinas-brazen-weapon-test-lifts-veil-space-warfare-us-admiral-says-2026-12-05/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Jobs and the Fed</div>
+        <h2 class="mini-head">U.S. Unexpectedly Sheds 6,000 Jobs in November, Yet Unemployment Falls to 4.0%</h2>
+        <p class="body-text">The U.S. Labor Department reported on December 4 that nonfarm payrolls fell by 6,000 jobs in November, far below the 90,000 gain economists had forecast, while October's gain was revised down to 144,000. Leisure and hospitality shed 31,000 jobs, retail lost 6,000, and health care added only 17,000. Yet the unemployment rate fell to a near two-year low of 4.0%, largely because about 178,000 people left the labor force. Even so, the Federal Reserve is still expected to raise rates by 25 basis points next week.</p>
+        <p class="src">Source: Reuters via Kitco · <a href="https://www.kitco.com/news/off-the-wire/2026-12-04/us-economy-unexpectedly-loses-jobs-november-unemployment-rate-falls-40" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Defense Budget</div>
+        <h2 class="mini-head">Trump Renews Push for $1.5 Trillion Military Budget, Says China's Spending Tops $4 Trillion</h2>
+        <p class="body-text">President Donald Trump wrote on social media on Wednesday urging Congress to approve a $1.5 trillion military budget, saying China's military spending tops "over 4 Trillion Dollars, including Subsidies" — a record amount. The proposal includes $1.15 trillion in regular defense funding and $350 billion for the defense industrial base. The House passed a roughly $1.15 trillion version of the fiscal 2027 defense authorization bill over the summer, a 28% increase from $900.6 billion the prior year. But Democrats, who won both houses of Congress in the November midterms, have signaled they will reject the $1.5 trillion target.</p>
+        <p class="src">Source: Military.com · <a href="https://www.military.com/donald-trump-asks-congress-for-15t-for-military-budget" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>China's satellite weapons test is revealed, and the U.S. military responds publicly for the first time.</li><li>The U.S. unexpectedly shed 6,000 jobs in November, while unemployment fell to 4.0%.</li><li>Trump renews his push for a $1.5 trillion military budget as the fight in Congress escalates.</li><li>OpenAI is reported to be burning $45 billion this year, and Nvidia plunged 7.81% in a single day.</li><li>Tianwen-2 collects samples from an asteroid, and a Fujian tunnel fire kills 26 people.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Nuclear Plant Ceasefire</div>
+        <h4>Russia Proposes Local Ceasefire From Dec. 5 to Repair Power Line to Zaporizhzhia Plant</h4>
+        <p class="body-text">Alexei Likhachev, head of Russia's state nuclear energy corporation Rosatom, has proposed a local ceasefire starting on December 5 to repair the Ferrosplavna external power line to the Russian-held Zaporizhzhia nuclear power plant. Ukraine has not yet responded. The plant, with six reactors, is Europe's largest; Russian forces seized it in the early weeks of the February 2022 invasion. The International Atomic Energy Agency said it was the 28th time since the Russian takeover that both external lines had gone down at the same time, and diesel generators are providing emergency power.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/commodities/russia-proposes-local-ceasefire-december-5-repair-power-line-zaporizhzhia-2026-11-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this edition: a space weapons test and U.S. jobs data land on the same day, the AI story faces a double test from revenues and funding, and Asian markets reel.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 05 · Fujian Tunnel Fire</div>
+    <h3>Truck Fire in Fujian Expressway Tunnel Kills 26; Section Closed for Investigation</h3>
+    <p>A heavy semi-trailer truck caught fire inside a highway tunnel on the Shenyang-Haikou Expressway in Fuding, Fujian, around midnight between Friday and Saturday, filling the tunnel with thick smoke and trapping vehicles and people behind it. Twenty-six people were killed. Rescuers found 22 dead at the scene, and four more people who had been sent to hospitals have since died. Local authorities confirmed on December 5 that the death toll had risen to 26. The affected section remains closed to traffic, and an investigation into the accident is underway.</p>
+    <p class="src">Source: Xinhua · <a href="http://chinaview.cn/20261205/2746aac2c1ee4c6c95c22764f495a16f/c.html" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Tianwen-2</div>
+    <h3>Tianwen-2 Collects First Samples From Asteroid 2016 HO3</h3>
+    <p>The China National Space Administration said the Tianwen-2 probe carried out its first sampling operation on asteroid 2016HO3 on December 5. Hovering 30 meters above the asteroid, the probe used autonomous navigation and control to match the asteroid's rotational velocity and attitude, then descended vertically and made high-precision contact with the sampling area at 11:59 a.m. Beijing Time. Using a sampling device with brushes and high-velocity gas, it collected samples before lifting off again, and onboard video confirmed the samples were successfully acquired. 2016HO3 is a quasi-satellite of Earth and the smallest celestial body ever sampled.</p>
+    <p class="src">Source: Xinhua · <a href="https://english.www.gov.cn/news/202612/05/content_WS6b13e000c6d00ca5f9a0ec50.html" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 07 · Fed Rate Hike</div>
+    <h3>Reuters Poll: Fed to Raise Rates on Dec. 9, and Again Early Next Year</h3>
+    <p>All 93 economists in the Reuters poll conducted November 30 to December 2 predicted the Federal Reserve will raise its key interest rate by a quarter point on December 9, lifting the federal funds rate to a 4.00% to 4.25% range — the second increase this year. Nearly 60% of economists, 52 of 93, expect an additional rate increase after December, with most saying by the end of March. Inflation is nearly twice the Fed's 2% target, and core price pressures are at their highest in around three years.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">4.00%–4.25%</div><div class="small">Target range for the federal funds rate after the Dec. 9 decision</div><div class="note">All 93 economists in the Reuters poll expect a quarter-point hike, with another possible in the first quarter of next year.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 08 · Asian Markets</div>
+    <h3>OpenAI Revenue Worries Trigger Asia Sell-Off; Nikkei Drops 2.7%, Kospi 5%</h3>
+    <p>Asian shares whipsawed on December 4 as doubts resurfaced about the durability of the rebound in the AI trade, and Nasdaq futures slid 2.3% after the Wall Street Journal reported OpenAI was falling behind internal targets for fourth-quarter revenue. Japan's Nikkei fell 2.7%, paring this week's gain to 2%. SoftBank, a major investor in OpenAI, surged as much as 15% before sharply reversing those gains to be last down 7.5%. South Korea's Kospi slumped 5% and Chinese blue chips shed 1.3%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.gurutrade.com/news/stocks-drop-on-ai-jitters-bitcoin-falls-on-encryption-fear-1796373513.html" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 09 · Gold and Oil</div>
+    <h3>Brent Falls Nearly 4% on the Week to $91.63 as Gold and Silver Rally</h3>
+    <p>Brent crude futures for February delivery declined 3.99% over five days, ending the week at $91.63 per barrel, closing in negative territory for the second consecutive session as abundant global supply outweighed geopolitical concerns. U.S. Energy Information Administration data showed crude inventories increased by 3.3 million barrels, the fourth consecutive weekly increase, taking commercial stockpiles to 422.2 million barrels. Meanwhile, COMEX gold for February delivery advanced 4.96% over the month, and COMEX silver for March delivery soared 7.7% over the week.</p>
+    <p class="src">Source: Upstox · <a href="https://upstox.com/news/market-news/commodities/crude-oil-prices-drop-below-92-bbl-comex-gold-rallies-5-over-the-week-silver-also-surges-key-details/article-204530/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · OpenAI Finances</div>
+    <h3>OpenAI to Burn $45 Billion This Year, Falling Far Behind Anthropic on Revenue: Report</h3>
+    <p>OpenAI expects to burn $45 billion in cash by the end of 2026 and another $40 billion in 2027, according to The Information, which cited sources familiar with the situation. The company reported $13.5 billion in operating losses during the third quarter of this year, while rival Anthropic reported $567 million in operating losses during the same quarter. Anthropic's third-quarter revenue reached $17 billion, compared with OpenAI's $10 billion. OpenAI expects its revenue to nearly triple year over year to $105 billion in 2027, and it expects to spend $750 billion on compute through 2030.</p>
+    <p class="src">Source: The Information via Seeking Alpha · <a href="https://www.tradingview.com/news/seekingalpha:3f777c0aa094b:0-openai-s-cash-burn-and-revenue-show-it-falling-further-behind-anthropic-report/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · Nvidia Filing</div>
+    <h3>Nvidia Expected to Miss Quarterly Filing Deadline; Shares Plunge 7.81% in a Day</h3>
+    <p>Semafor reported, citing sources, that Nvidia is expected to miss Friday's deadline for its 10-Q quarterly filing, which it held back for more review of risk disclosures tied to the scandals around CEO Jensen Huang. Nvidia has not commented or made any official announcement yet. The stock closed at $138.81, down $11.76, or 7.81%. It was already down about 4% before that report, after the Wall Street Journal said OpenAI is trailing its revenue targets.</p>
+    <p class="src">Source: Motley Fool, citing Semafor · <a href="http://www.fool.com/investing/2026/12/04/why-nvidia-just-dropped-again/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · TSMC Expansion</div>
+    <h3>TSMC Breaks Ground on Fifth Arizona Fab as Trump and Tech Chiefs Gather</h3>
+    <p>TSMC held a ceremony on December 4 breaking ground on its fifth advanced semiconductor fab in Arizona, while marking the official dedication of its expanded South Campus in Phoenix. Chairman and CEO Dr. C.C. Wei opened the event, attended by U.S. President Donald J. Trump, Commerce Secretary Howard Lutnick, and customers including AMD Chair and CEO Dr. Lisa Su, Apple Executive Chair Tim Cook, Broadcom CEO Hock Tan and Qualcomm President Cristiano Amon. TSMC called it the largest foreign direct investment in U.S. history; the site spans a 2,000-acre footprint and will manufacture 4nm, 3nm, 2nm, and upcoming A14 technologies.</p>
+    <p class="src">Source: TSMC · <a href="https://pr.tsmc.com/english/news/3358" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · AI Funding</div>
+    <h3>Cognition, Maker of Coding Agent Devin, Raises Over $3 Billion at a $78 Billion Valuation</h3>
+    <p>AI coding startup Cognition, maker of the coding agent Devin, announced on December 3 that it has raised over $3 billion in fresh funding at a $78 billion valuation, up from the $48 billion valuation it secured in September. The round included Founders Fund, General Catalyst, Lightspeed, Khosla Ventures, and Avenir. Cognition says its annualized revenue run rate grew from nearly $900 million in September to more than $1.4 billion.</p>
+    <p class="src">Source: TechCrunch · <a href="https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Open-Weight Models</div>
+    <h3>Alibaba Releases Open-Weight Qwen4-35B-A3B With 1M-Token Context That Can Run Locally</h3>
+    <p>Alibaba's Qwen team released Qwen4-35B-A3B on Hugging Face on December 4 under the Apache 2.0 license. The mixture-of-experts model has 35 billion total parameters, with only three billion active per token, plus an additional 20 billion parameters for n-gram embeddings, which is why the platform counts its parameters at 57 billion. The model natively handles text, image, and video inputs, with a native context window of over one million tokens.</p>
+    <p class="src">Source: Neowin · <a href="https://www.neowin.net/news/qwen4-35b-a3b-is-here-and-it-can-run-locally-on-your-pc/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 15 · Women's World Cup</div>
+    <h3>Ghana and South Africa Edge Closer to 2027 Women's World Cup Spot</h3>
+    <p>Ghana and South Africa are a step closer to a place at the 2027 Women's World Cup after finishing as the top two teams in the preliminary phase of the inter-confederation playoffs in Morocco on Saturday. Ghana's Ajegipina Zakaria scored five goals as they beat Papua New Guinea 7-0 for nine points from their three games to top the pool on goal difference from South Africa. South Africa defeated Uzbekistan 3-0 and also finished with nine points as the only team not to concede a goal in this stage of the playoffs. The six teams will be drawn against one another in three knockout ties in February 2027, with the winners advancing to the finals in Brazil from June 24 to July 25.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/soccer/ghana-south-africa-edge-closer-2027-womens-world-cup-spot-2026-12-05/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>15 stories in this edition, as of 07:30 Beijing time on December 6, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Coming up: the Federal Reserve meets December 8–9 and announces its rate decision on December 9; when Nvidia files its quarterly report; and the Women's World Cup playoff draw on December 10.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 6, 2026 · Sunday</span>
+        <span>No. 030 · 15 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 030</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>15 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月6日</strong>　星期日</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 15 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 12月4日收盘</div><div class="val">7,291.16</div><div class="chg down">-1.56%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 12月4日收盘</div><div class="val">24,186.80</div><div class="chg down">-2.37%</div></div><div class="cell"><div class="label">日经225 · 12月4日收盘</div><div class="val">59,944.73</div><div class="chg down">-2.70%</div></div><div class="cell"><div class="label">现货黄金 · 12月5日</div><div class="val">3,795.25美元/盎司</div><div class="chg up">+2.67%</div></div><div class="cell"><div class="label">布伦特原油 · 本周</div><div class="val">91.63美元/桶</div><div class="chg down">本周-3.99%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 太空武器试验</div>
+      <h1>中国完成首次卫星发射武器试验，美军方警告太空战面纱已被揭开</h1>
+      <p class="deck">路透社独家披露，中国已于10月底进行了一次开创性武器试验：从轨道卫星上发射弹丸，试图拦截一枚从地面发射的导弹。美国印太司令部司令塞缪尔·帕帕罗上将12月5日在加州里根国防论坛上首次公开置评，称他对中方在太空使用武器的明目张胆感到惊讶，并警告太空武器的面纱已被揭开。这次试验标志着中国从太空打击目标的能力取得重大进展，也让美军资产的脆弱性与战争向地球之外延伸的前景，成为华盛顿最紧迫的议题之一。美方称中方试图以同步发射地空导弹加以掩饰，而美空军部长表示美国正在发展自己的天基拦截能力并仍保持领先，金穹导弹防御计划的资金保障是首要任务。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>路透社12月4日独家报道，中国在10月底进行了一次开创性试验，从数百公里高空的轨道卫星上发射弹丸，试图拦截一枚从地面发射的导弹。这是中国首次进行此类试验，标志着其从太空打击目标的能力取得重大进展，也引发了外界对美军资产脆弱性以及战争向地球之外延伸的担忧。
+
+美国印太司令部司令塞缪尔·帕帕罗上将12月5日在加州里根国防论坛上首次就此公开表态。他说：“我对中方在太空使用武器的明目张胆感到惊讶”，并称“太空武器的面纱已被揭开”。帕帕罗还表示，中方试图以同步发射一枚地空导弹来掩饰这次行动，而他看到了中方为综合防空反导使用天基载荷的做法。中国外交部尚未回应路透社的多次置评请求，中方此前表示反对太空武器化。
+
+美方则强调仍在加速追赶。美国空军部长特洛伊·梅因克在论坛间隙对路透社表示，美国正在发展自己的天基拦截能力并仍保持领先，美国在三个月内发射了200多颗卫星，约相当于此前十年发射数量的一半。国防部长皮特·赫格塞思在主旨演讲中说，金穹计划仍在按计划推进，并已进行实弹演示，成功展示了防护指挥控制的关键环节。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/business/aerospace-defense/chinas-brazen-weapon-test-lifts-veil-space-warfare-us-admiral-says-2026-12-05/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">就业与央行</div>
+        <h2 class="mini-head">美国11月意外减少6000个岗位，失业率却降至4.0%</h2>
+        <p class="body-text">美国劳工部12月4日公布，11月非农就业减少6000个岗位，远低于预期的增加9万个；10月增幅也下修至14.4万个。休闲与酒店业减少3.1万个，零售业减少6000个，医疗保健仅增1.7万个。失业率却降至近两年低点4.0%，主因是约17.8万人退出劳动力大军；美联储仍预计下周加息25个基点。</p>
+        <p class="src">来源：路透社 · Kitco · <a href="https://www.kitco.com/news/off-the-wire/2026-12-04/us-economy-unexpectedly-loses-jobs-november-unemployment-rate-falls-40" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">国防预算</div>
+        <h2 class="mini-head">特朗普再推1.5万亿美元军费，称中国军费“超过4万亿”</h2>
+        <p class="body-text">特朗普12月3日在社交平台发文，要求国会批准1.5万亿美元军费，称中国军费“超过4万亿美元，包括补贴在内，创下纪录”。提议包括1.15万亿美元常规拨款和3500亿美元国防工业资金。众议院今夏已通过约1.15万亿美元的2027财年国防授权法案，较上年9006亿美元增长28%；民主党赢得国会两院后表示将否决这一目标。</p>
+        <p class="src">来源：Military.com · <a href="https://www.military.com/donald-trump-asks-congress-for-15t-for-military-budget" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>中国卫星武器试验曝光，美军方首次公开回应。</li><li>美国11月意外减少6000个岗位，失业率降至4.0%。</li><li>特朗普再推1.5万亿美元军费，国会博弈升级。</li><li>OpenAI被曝今年烧掉450亿美元，英伟达单日暴跌7.81%。</li><li>天问二号采到小行星样品，福建隧道火灾致26人死亡。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">核电站停火</div>
+        <h4>俄提议12月5日起局部停火，抢修扎波罗热核电站供电线路</h4>
+        <p class="body-text">俄罗斯国家原子能公司负责人阿列克谢·利哈乔夫提议，自12月5日起实施局部停火，以便抢修通往俄方控制的扎波罗热核电站的Ferrosplavna外部供电线路，乌方尚未回应。该核电站拥有六座反应堆，是欧洲最大的核电站。国际原子能机构称，这是俄方接管以来两条外接线路第28次同时中断，目前靠柴油发电机应急供电。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/commodities/russia-proposes-local-ceasefire-december-5-repair-power-line-zaporizhzhia-2026-11-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：太空武器试验与美国就业数据同日登场，AI叙事遭遇收入与融资的双重拷问，亚洲股市随之剧震。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 05 条 · 福建隧道火灾</div>
+    <h3>福建高速隧道货车起火致26人死亡，路段封闭调查</h3>
+    <p>12月4日深夜至5日凌晨，福建福鼎段沈海高速公路一处隧道内一辆重型半挂车起火，浓烟充满隧道，困住了后方车辆与人员，26人死亡。救援队伍赶到现场时发现22人遇难，另有4人送医后不治。当地政府12月5日确认死亡人数已升至26人，受影响路段仍处于封闭状态，事故原因正在调查之中。</p>
+    <p class="src">来源：新华社 · <a href="http://chinaview.cn/20261205/2746aac2c1ee4c6c95c22764f495a16f/c.html" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 天问二号</div>
+    <h3>天问二号首次从小行星2016 HO3采到样品</h3>
+    <p>中国国家航天局宣布，天问二号探测器12月5日首次在小行星2016 HO3上完成采样。探测器先在距小行星30米的高度自主对准其自转速度与姿态，随后于北京时间11时59分垂直下降，精确接触采样区，用毛刷加高速气流的采样装置采集样品后升空，机载视频确认采样成功。2016 HO3是地球的准卫星，也是有史以来采样过的最小天体。</p>
+    <p class="src">来源：新华社 · <a href="https://english.www.gov.cn/news/202612/05/content_WS6b13e000c6d00ca5f9a0ec50.html" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 07 条 · 美联储加息</div>
+    <h3>路透调查：美联储12月9日加息，明年初可能再加一次</h3>
+    <p>路透社11月30日至12月2日调查的93位经济学家一致预计，美联储下周12月9日将加息25个基点，把联邦基金利率区间上调至4.00%至4.25%，为今年第二次加息。近六成受访者、即93人中的52人预计12月之后还会再加息，大多认为在明年3月底之前。通胀接近美联储2%目标的两倍，核心物价压力处于约三年高位。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">4.00%–4.25%</div><div class="small">12月9日联邦基金利率目标区间</div><div class="note">路透调查93位经济学家一致预计加息25个基点，明年一季度可能再加一次。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 08 条 · 亚洲股市</div>
+    <h3>OpenAI收入不及预期引爆亚洲抛售，日经跌2.7%、韩国跌5%</h3>
+    <p>亚洲股市12月4日大幅下挫，原因是市场重新质疑人工智能交易的反弹能否持续，而《华尔街日报》报道OpenAI第四季度收入落后于内部目标后，纳斯达克期货下跌2.3%。日本日经指数跌2.7%，本周涨幅收窄至2%；软银盘中一度上涨15%，随后急转直下，收跌约7.5%。韩国综合指数暴跌5%，中国蓝筹股跌1.3%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.gurutrade.com/news/stocks-drop-on-ai-jitters-bitcoin-falls-on-encryption-fear-1796373513.html" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 09 条 · 金油走势</div>
+    <h3>布伦特本周跌近4%至91.63美元，金银逆势走强</h3>
+    <p>布伦特2月原油期货本周下跌3.99%，收于每桶91.63美元，连续第二个交易日收低，因供应充足盖过了地缘政治担忧。美国能源信息署数据显示，美国原油库存增加330万桶，连续第四周上升，商业库存达到4.222亿桶。与此同时，COMEX黄金2月合约月内上涨4.96%，白银3月合约周涨7.7%。</p>
+    <p class="src">来源：Upstox · <a href="https://upstox.com/news/market-news/commodities/crude-oil-prices-drop-below-92-bbl-comex-gold-rallies-5-over-the-week-silver-also-surges-key-details/article-204530/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · OpenAI财报</div>
+    <h3>报道称OpenAI今年将烧掉450亿美元，收入远落后Anthropic</h3>
+    <p>据The Information援引知情人士报道，OpenAI预计2026年底前将烧掉450亿美元现金，2027年再烧400亿美元。公司三季度运营亏损135亿美元，而竞争对手Anthropic同期仅亏损5.67亿美元；三季度Anthropic收入170亿美元，OpenAI为100亿美元。OpenAI预计2027年收入将增至1050亿美元，同时计划到2030年在算力上投入7500亿美元。</p>
+    <p class="src">来源：The Information · Seeking Alpha · <a href="https://www.tradingview.com/news/seekingalpha:3f777c0aa094b:0-openai-s-cash-burn-and-revenue-show-it-falling-further-behind-anthropic-report/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · 英伟达财报</div>
+    <h3>英伟达预计错过季报截止日，股价单日暴跌7.81%</h3>
+    <p>据Semafor援引消息人士报道，英伟达预计将错过12月4日提交三季度季报10-Q的最后期限，原因是需要进一步审核与首席执行官黄仁勋相关丑闻的风险披露，英伟达尚未作出官方回应。受此消息冲击，英伟达股价收报138.81美元，下跌11.76美元，跌幅7.81%。此前《华尔街日报》报道OpenAI收入不及内部目标，英伟达股价在Semafor报道前已下跌约4%。</p>
+    <p class="src">来源：Motley Fool · Semafor · <a href="http://www.fool.com/investing/2026/12/04/why-nvidia-just-dropped-again/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · 台积电扩产</div>
+    <h3>台积电亚利桑那第五厂动工，特朗普与科技巨头齐聚</h3>
+    <p>台积电12月4日在亚利桑那州凤凰城为第五座先进晶圆厂动工，并为扩建的南厂区揭幕。董事长魏哲家主持仪式，特朗普总统、商务部长卢特尼克以及AMD苏姿丰、苹果库克、博通陈福阳和高通艾蒙等客户高管出席。台积电称这是美国史上最大的外商直接投资，整个厂区占地2000英亩，将生产4纳米、3纳米、2纳米及未来的A14制程芯片。</p>
+    <p class="src">来源：台积电 · <a href="https://pr.tsmc.com/english/news/3358" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · AI融资</div>
+    <h3>编程智能体Devin开发商Cognition再融超30亿美元，估值780亿</h3>
+    <p>编程初创公司Cognition 12月3日宣布，已完成超30亿美元新融资，估值780亿美元，较9月的480亿美元高出逾六成。Founders Fund、General Catalyst、Lightspeed、Khosla Ventures与Avenir参与了本轮融资。公司称，年化收入从9月的近9亿美元增至逾14亿美元。</p>
+    <p class="src">来源：TechCrunch · <a href="https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 开源大模型</div>
+    <h3>阿里发布开源Qwen4-35B-A3B，百万token上下文、可本地运行</h3>
+    <p>阿里Qwen团队12月4日在Hugging Face发布Qwen4-35B-A3B，以Apache 2.0协议开源。该模型总参数约350亿，每token仅激活约30亿，另有200亿参数用于n-gram嵌入，平台计为570亿。模型原生支持文本、图像与视频输入，上下文窗口达100万token。</p>
+    <p class="src">来源：Neowin · <a href="https://www.neowin.net/news/qwen4-35b-a3b-is-here-and-it-can-run-locally-on-your-pc/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 15 条 · 女足世界杯</div>
+    <h3>加纳南非逼近2027女足世界杯正赛</h3>
+    <p>在摩洛哥进行的洲际附加赛初赛中，加纳与南非以小组前两名晋级。加纳前锋阿杰吉皮娜·扎卡里亚独进5球，球队7比0大胜巴布亚新几内亚，三战全胜积9分，凭净胜球力压南非居首；南非3比0胜乌兹别克斯坦，同样积9分且一球未失。六队将于2027年2月捉对厮杀，胜者晋级6月24日至7月25日在巴西举行的决赛圈。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/soccer/ghana-south-africa-edge-closer-2027-womens-world-cup-spot-2026-12-05/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 15 条，截至北京时间2026年12月6日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>下期关注：美联储12月8日至9日议息会议与12月9日的利率决定；英伟达季报何时补交；女足世界杯附加赛抽签将于12月10日举行。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月6日 · 星期日</span>
+        <span>第 030 期 · 共 15 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
