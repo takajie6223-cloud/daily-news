@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月8日 · 第 032 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 032</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>16 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 8, 2026</strong> &nbsp;·&nbsp; Tuesday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>16 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 (Dec. 7 close)</div><div class="val">7222.54</div><div class="chg down">Down 1.02%</div></div><div class="cell"><div class="label">Nasdaq Composite (Dec. 7 close)</div><div class="val">23826.04</div><div class="chg down">Down 1.49%</div></div><div class="cell"><div class="label">Dow Jones Industrial (Dec. 7 close)</div><div class="val">50420.61</div><div class="chg down">Down 0.67%</div></div><div class="cell"><div class="label">Gold futures (Dec. 7)</div><div class="val">$3758.40/oz</div><div class="chg up">Up 0.05%</div></div><div class="cell"><div class="label">WTI crude, January (Dec. 7)</div><div class="val">$81.59/barrel</div><div class="chg down">Down 1.9%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · U.S. Stocks and AI</div>
+      <h1>Nvidia's late filing and collapsed Tesla deal drag U.S. stocks lower again as investors turn defensive before Fed decision</h1>
+      <p class="deck">U.S. stocks fell for a second straight session on Monday, with technology shares again leading the decline: the tech-heavy Nasdaq Composite fell 1.49% to 23826.04 and is now down by more than 13% from its October peak, the broad S&amp;P 500 lost 1.02% to 7222.54, and the Dow Jones Industrial Average slipped 0.67% to 50420.61. Nvidia shares fell 5.7% to $130.87 after the AI chip giant delayed its quarterly earnings filing with the Securities and Exchange Commission, citing weakness in internal controls, while Tesla tumbled about 10% to $368.12 after merger talks with SpaceX collapsed. Ahead of the Federal Reserve's rate decision on Wednesday, doubts about whether the AI boom can deliver profits are compounding worries about higher interest rates, and investors are clearly turning defensive.</p>
+      <div class="byline"><span>Source <b>The Wall Street Journal · Reuters</b></span></div>
+      <div class="lead-cols"><p>On Friday, Nvidia failed to file its quarterly report on time while Chief Executive Jensen Huang faced searing questioning on Capitol Hill over alleged chip-smuggling, and The Wall Street Journal reported that OpenAI was falling behind its internal fourth-quarter revenue targets; the Nasdaq fell sharply that day. The selling continued on Monday: the PHLX Semiconductor Sector index lost 4% and has now fallen by more than one third from its October high, Anthropic shares fell 8.2% to $115.68, and CoreWeave fell 5.7% to $45.23. At its lows of the session, Nvidia had fallen by more than 45% from its October highs, a loss of more than $2.6 trillion. “As of right now, with the information we have, it appears they’re printing money,” said J.D. Joyce, president of Houston financial advisory Joyce Wealth Management. “Is it concerning that they don’t have enough valid data to do their 10-Q filing? You better believe it is…that’s a major yellow flag.”
+
+Tesla and SpaceX could not bridge differences on price and other clauses of a mooted merger, sending Tesla down about 10% to $368.12, while SpaceX slipped 2.9% to $128.20 as investors appeared more comfortable with it moving forward independently. Treasury yields fell slightly as risk aversion offset rate expectations: the two-year yield fell 0.010 percentage point to 4.794% and the 10-year yield fell 0.018 percentage point to 5.003%. The Fed is widely anticipated to raise its benchmark rates to a range between 4% and 4.25% on Wednesday. Oil futures for January delivery fell 1.9% to $81.59 a barrel, while gold futures ticked up 0.05% to $3758.40 a troy ounce.
+
+The significance of this slide is that Wall Street's yardstick for the AI trade is shifting: shares once rose in anticipation of future earnings, but investors are now waiting for the payoff. Nvidia's delayed filing, OpenAI's slowing growth and the tech sector's enormous data-center financing needs together make this a pivotal week for the AI boom, and the Fed's rate path will decide whether technology companies' elevated funding costs can ease.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-flight-from-tech-continues-46639942" target="_blank" rel="noopener noreferrer">Read original →</a> · <a class="readmore" href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-07/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Israeli Politics</div>
+        <h2 class="mini-head">Netanyahu nears losing power as Eisenkot government faces confidence vote</h2>
+        <p class="body-text">Former military chief Gadi Eisenkot announced on Sunday that he had formed a new government, but he still needs to win a confidence vote in parliament, to be held within seven days, no later than December 14, by a simple majority. After the inconclusive October 27 election, neither camp holds a clear majority in the 120-seat Knesset: Eisenkot's bloc has 47 seats to Netanyahu's 46. Eisenkot is expected to win support from most of the 19 Arab-led party lawmakers and is courting the seven-seat United Torah Judaism party. If the vote fails, the president may ask Netanyahu to form a government, failing which Israel could face another election.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/israels-netanyahu-closer-losing-power-rival-eisenkot-still-faces-hurdles-2026-12-07/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">U.S. Politics</div>
+        <h2 class="mini-head">Trump administration to tap $300 million TikTok settlement for Washington projects</h2>
+        <p class="body-text">Vice President JD Vance said on Monday that the Trump administration plans to tap $300 million from the TikTok settlement to pay for President Donald Trump's construction projects in Washington, including a proposed 250-foot (76-meter) triumphal arch and a massive new White House ballroom. The Justice Department reached a $400 million settlement with TikTok in August over children's privacy litigation, and TikTok immediately paid $300 million; the agreement said only that the money would be wired to the “Treasurer of the United States.” Attorney General Todd Blanche defended the arrangement's legality, saying the money was going to an Interior Department account. Trump has launched the capital projects without seeking approval or funding from Congress.</p>
+        <p class="src">Source: Associated Press · <a href="https://www.theheraldreview.com/business/article/white-house-taps-300m-from-tiktok-settlement-to-22569293.php" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>U.S. stocks fall again: Nvidia's late filing and the collapsed Tesla deal drag the Nasdaq down 1.49%</li><li>Israel's Eisenkot government must win a confidence vote by December 14</li><li>China's Politburo pledges a more proactive fiscal policy for 2027</li><li>The Fed is expected to raise rates to 4.00%-4.25% on Wednesday</li><li>OpenAI's annualized revenue stalls at $50 billion, missing internal targets</li></ol></div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">This section focuses on transfers of power and money: Israel's confidence vote will decide Netanyahu's fate, the use of TikTok settlement funds is drawing controversy in Washington, and India is embarking on a four-country tour.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China Economy</div>
+    <h3>Politburo sets 2027 tone: more proactive fiscal policy, push for industrial upgrading</h3>
+    <p>China's Politburo met on Monday to set economic priorities for 2027, pledging a more “proactive and effective” fiscal policy, promising to modernise the industrial complex and “lead a technological revolution,” and putting domestic demand expansion and an “employment first” approach in “a prominent position,” with steps to stabilise property and capital markets. The CSI300 Real Estate Index jumped 5% afterward, with Zhuhai Huafa Properties and Vanke surging 10% and 9%. The Central Economic Work Conference is expected to set the 2027 growth target for publication at the March parliament meeting; analysts expect it to remain unchanged or be tweaked to “around 4.5%”. Growth this year remains on track for the 4.5% to 5.0% target, while the US-China trade truce expires on January 10.</p>
+    <p class="src">Source: Reuters · <a href="https://wncy.com/2026/12/07/china-vows-to-push-industrial-upgrading-as-exports-carry-its-economy/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Korean Peninsula</div>
+    <h3>Kim's first state visit to China since 1982 belies Beijing's strategic unease</h3>
+    <p>Kim Jong Un's state visit to Beijing is the first by a North Korean leader since 1982, with Xi Jinping laying on full pomp and pageantry. Reuters analysis notes that Pyongyang has moved closer to Moscow, becoming a formal treaty partner under a pact with a mutual defence clause and sending arms and troops to fight in Ukraine, with an estimated 16,000 North Korean troops deployed in Moscow's service, according to Ukrainian and South Korean estimates. Beijing is apprehensive about North Korea re-engaging with the United States and about resumed nuclear tests pushing Japan and South Korea to ramp up defence spending. “China is pretty sensitive to the fact that North Korea has drawn closer to Russia over the past couple of years,” said Samuel Ramani of the Royal United Services Institute, adding that Beijing wants dominance without breaching sanctions.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/aerospace-defense/beijings-warm-welcome-kim-jong-un-belies-tensions-over-russia-trump-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Chip Controls</div>
+    <h3>Tencent, Alibaba and ByteDance shift Nvidia budgets to domestic chips</h3>
+    <p>Tencent, Alibaba and ByteDance are redirecting part of their 2027 budgets for Nvidia chips and computing services to domestic alternatives as new US restrictions threaten their AI processing power, four people familiar with the matter said. The US Commerce Department last month tightened restrictions on Chinese companies' remote access to cutting-edge Nvidia computing at overseas data centres. Tencent is considering moving as much as half of its Nvidia-related budget to domestic suppliers, having originally planned to spend at least 30 billion yuan ($4.2 billion) on Nvidia chips next year. Alibaba plans to increase spending on T-Head, its in-house AI chip unit, while ByteDance will spend more on its own chips and keep buying from Huawei and Cambricon. Industry executives warn domestic capacity cannot keep pace with demand.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/retail-consumer/tencent-alibaba-bytedance-shift-nvidia-budgets-domestic-chips-after-us-curbs-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Federal Reserve</div>
+    <h3>Fed seen raising rates to 4.00%-4.25% on Wednesday, with more to come</h3>
+    <p>All 93 economists in the November 30 to December 2 Reuters poll predicted the Federal Reserve would lift the federal funds rate on December 9 to a 4.00% to 4.25% range, the second increase this year; 52 of them expect an additional rise after December, most by the end of March. Inflation is nearly twice the Fed's 2% target and core price pressures are at their highest in around three years. Markets are fully pricing in three quarter-point hikes by mid-2027 but are mostly dismissing a 50-basis-point increase. Economists expect the economy to grow 2.4% this year and 2.3% in 2027.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">4.00%-4.25%</div><div class="small">Expected Fed rate range after the December 9 hike</div><div class="note">All 93 economists in the Reuters poll expect a hike; 52 expect another by the end of March.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Trading Hours</div>
+    <h3>U.S. stocks enter 23-hour era, letting Asian investors trade in local hours</h3>
+    <p>Trading in US equities expanded to 23 hours a day, five days a week, beginning Sunday, December 6, at 9 p.m. ET, with a one-hour maintenance break each day from 8 p.m. to 9 p.m. ET; five exchanges — Nasdaq, NYSE Arca, Cboe EDGX, MEMX and 24X — went live with the model. Reuters calls it one of the biggest shifts in market structure in recent years, aimed at capturing demand from overseas investors. Investors in Japan, Hong Kong, Singapore and Australia can now trade US equities during their own working day, while the core session's opening and closing crosses remain unchanged. Retail investors already had overnight access through platforms such as Robinhood and Charles Schwab.</p>
+    <p class="src">Source: Reuters · <a href="https://wncy.com/2026/12/04/factbox-wall-street-gears-up-for-23-5-trading-what-investors-need-to-know/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · Cryptocurrency</div>
+    <h3>Bitcoin rebounds after falling below $41,000 as AI encryption fears linger</h3>
+    <p>Bitcoin traded 1% higher at $46,978 on Monday after rising above $48,700 earlier in the session; it had fallen below $41,000 over the weekend, its lowest level in nearly three years and less than half its January value. In a joint statement on Saturday, OpenAI and Anthropic said weaknesses in some internet cryptography, discovered during testing of unreleased AI models, didn’t pose an immediate threat to the public, and both are accelerating adoption of quantum-resistant cryptography, aiming to complete the transition in the first half of 2027. Deutsche Bank analysts said US spot bitcoin ETFs recorded outflows of around $6.2 billion in November, when bitcoin fell about 22%.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/investing/bitcoin-rallies-as-ai-companies-seek-to-ease-encryption-fears-e383ba55" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · Nvidia</div>
+    <h3>Nvidia delays filing, admits material control weaknesses as AI confidence frays</h3>
+    <p>Nvidia failed to file its quarterly report by Friday's close, saying it had “identified material weaknesses in its internal control over financial reporting,” and its shares posted a 7.8% decline on Friday. Chief Executive Jensen Huang faced searing questioning on Capitol Hill over his relationship with a data-center executive linked to the Chinese government, raising fears that more revelations about alleged chip-smuggling to China might come to light. Nvidia shares skyrocketed by 31% the day Huang returned to the top job and have since fallen 16%. The company is rolling out stricter national security and export control programs, and Chief Financial Officer Colette Kress said: “We needed to work through a little bit more of our risks, given all of the different things that were happening at that same time.”</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/stocks/wall-streets-jensen-huang-comeback-party-is-running-on-fumes-e608a361" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · OpenAI</div>
+    <h3>OpenAI trails fourth-quarter revenue targets as annualized sales stall at $50 billion</h3>
+    <p>OpenAI is falling behind internal targets it set for fourth-quarter revenue, in large part because of the lackluster debut of its latest model, GPT-6.2, according to people familiar with the matter cited by The Wall Street Journal. It ended November with $50 billion in annualized revenue, roughly where it stood two months earlier and nearly 20% lower than its internal outlook for the quarter. OpenAI has signed up for around $750 billion in computing commitments by the end of the decade, held more than $130 billion on its balance sheet at the end of the third quarter, and was valued at $1.25 trillion in its latest financing, while rival Anthropic just raised $81 billion in the biggest public offering ever. “We are still in the very early stages of realizing the economic potential of this technology,” an OpenAI spokesman said, adding that advertising in ChatGPT has hit $3 billion in annualized revenue.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Safety</div>
+    <h3>Amodei: U.S. should not pause AI alone unless China joins a global pause</h3>
+    <p>Anthropic CEO Dario Amodei said late on Sunday that the US artificial intelligence industry should not unilaterally pause AI development unless as part of a global move that included China. In a post on X, Amodei said the chances of China joining a global AI pause were “very low”, “but we should try”. He said a more realistic scenario was a global slowdown as advanced democracies introduce controls including security and export measures that constrain China, while China limits its own development due to the threat posed by AI to the Chinese Communist Party. A global pause could give researchers at least an extra year or two for safety and alignment work, he said. Anthropic announced its own slowdown steps last week, including a 14-day wait before using new models to help build their successors.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/anthropic-ceo-says-us-should-only-pause-ai-development-if-china-does-too-2026-12-07/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Mergers</div>
+    <h3>Tesla and SpaceX end merger talks, leaving Tesla to justify its valuation</h3>
+    <p>Tesla and SpaceX ended merger talks on Monday after SpaceX said the parties were unable to reach agreement on price and other terms and its board dissolved the special committee that evaluated a combination. Chair Robyn Denholm had told Thursday's annual meeting that talks were progressing, so the news blindsided shareholders. Tesla shares were down 10.2% on Monday afternoon while SpaceX shares were down about 1.9%. Twelve of the 13 investors and analysts who spoke to Reuters said a deal could still happen later. JPMorgan cut its Tesla price target to $380 from $430. “Investors should no longer view a combination as an inevitability,” said Ken Mahoney of Mahoney Asset Management; Tesla must now justify its valuation through untested bets such as the Cybercab robotaxi and Optimus humanoid robot.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/transactional/tesla-faces-pressure-prove-cybercab-optimus-plans-after-spacex-deal-collapse-2026-12-07/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · AI Financing</div>
+    <h3>CoreWeave sells $3 billion of securities to Jane Street, funding backlog through 2027</h3>
+    <p>CoreWeave said on Monday it had priced a $3 billion offering of stock and warrants, which trading firm Jane Street has agreed to purchase, and added that it now has sufficient capital to fund its customer backlog through 2027. The stock was priced at $60 per share, a 25% premium to Friday's close, with warrants exercisable at $95, and the offering is expected to close on December 9. CoreWeave said it expected more than $1.5 billion in an additional prepayment from a new customer, and that the offering, a recently priced $4.3 billion loan and other deals bring in more than $9.5 billion of capital. Any further capital raised next year would be for opportunistic growth initiatives, the company said.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/transactional/coreweave-prices-3-billion-equity-offering-fund-backlog-through-2027-2026-12-07/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 16 · Skiing</div>
+    <h3>Hirscher returns after two-year injury absence in Val d'Isere giant slalom</h3>
+    <p>Alpine skiing great Marcel Hirscher will return to World Cup competition in Saturday's giant slalom in Val d'Isere, France, following a two-year injury absence, the Dutch Ski Federation said on Monday. The 37-year-old Austrian retired in 2019 before returning in 2024 representing the Netherlands, his mother's homeland, and finished 23rd in the season-opening giant slalom in Soelden; his comeback was cut short in December 2024 when he tore knee ligaments in training and underwent surgery. Hirscher won eight consecutive overall World Cup titles between 2012 and 2019, claiming 67 World Cup race victories, seven world championship gold medals and two Olympic golds. Val d'Isere was where he secured his first World Cup victory in 2009 and his 60th in 2018.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/hirscher-set-resume-comeback-val-disere-2026-12-07/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>16 stories in this edition, as of 07:30 Beijing time on December 8, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow, watch for the Federal Reserve's rate decision and updated economic projections on Wednesday, Nvidia's deadline to file its delayed quarterly report, and whether Israel sets a date for its confidence vote; Indian Prime Minister Modi departs for the Czech Republic on December 10.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 8, 2026 · Tuesday</span>
+        <span>No. 032 · 16 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 032</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>16 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月8日</strong>　星期二</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 16 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500（12月7日收盘）</div><div class="val">7222.54</div><div class="chg down">跌1.02%</div></div><div class="cell"><div class="label">纳斯达克综合（12月7日收盘）</div><div class="val">23826.04</div><div class="chg down">跌1.49%</div></div><div class="cell"><div class="label">道琼斯工业（12月7日收盘）</div><div class="val">50420.61</div><div class="chg down">跌0.67%</div></div><div class="cell"><div class="label">黄金期货（12月7日）</div><div class="val">3758.40美元/盎司</div><div class="chg up">涨0.05%</div></div><div class="cell"><div class="label">WTI原油1月期货（12月7日）</div><div class="val">81.59美元/桶</div><div class="chg down">跌1.9%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 美股与AI</div>
+      <h1>英伟达迟报与特斯拉并购破裂拖累美股连跌，美联储决议前市场避险</h1>
+      <p class="deck">周一美股连续第二个交易日走低，科技股再度领跌：纳斯达克综合指数跌1.49%至23826.04点，较10月高点已回落逾13%；标普500指数跌1.02%至7222.54点，道琼斯工业平均指数跌0.67%至50420.61点。英伟达因推迟向美国证券交易委员会提交季度报告并承认内控存在重大缺陷，股价跌5.7%至130.87美元；特斯拉与SpaceX终止合并谈判，特斯拉跌约10%至368.12美元。在美联储周三公布利率决议前，投资者对AI繁荣能否兑现盈利的疑虑与对更高利率的担忧叠加，资金明显转向防御。</p>
+      <div class="byline"><span>来源 <b>华尔街日报 · 路透社</b></span></div>
+      <div class="lead-cols"><p>上周五，英伟达未能按期提交季度报告，首席执行官黄仁勋在国会就涉嫌芯片走私等问题接受严厉质询；同日《华尔街日报》报道OpenAI第四季度营收未达内部目标，纳斯达克指数当天大幅下跌。周一抛售延续：费城半导体指数跌4%，较10月高点已回落逾三分之一；Anthropic跌8.2%至115.68美元，CoreWeave跌5.7%至45.23美元。英伟达盘中低点较10月高点跌逾45%，市值蒸发逾2.6万亿美元。休斯敦Joyce Wealth Management总裁J.D. Joyce表示，英伟达“似乎在印钞”，但“他们没有足够有效数据来提交10-Q报告，这令人担忧吗？当然令人担忧……这是一个重大黄灯”。
+
+特斯拉与SpaceX未能就价格及其他条款达成一致，特斯拉跌约10%至368.12美元，SpaceX跌2.9%至128.20美元，投资者对火箭与AI业务独立前行相对安心。避险情绪下美债收益率小幅回落：两年期收益率跌0.010个百分点至4.794%，十年期跌0.018个百分点至5.003%。市场普遍预计美联储周三把基准利率上调至4%至4.25%。1月交割的美国原油期货跌1.9%至每桶81.59美元，黄金期货微涨0.05%至每盎司3758.40美元。
+
+这轮下跌的意义在于，华尔街评估AI交易的标准正在改变：过去股价因未来盈利预期而上涨，如今投资者等待实际回报。英伟达迟报、OpenAI增速放缓与巨额数据中心融资需求叠加，使本周成为检验AI繁荣成色的关键一周；美联储的利率路径将决定科技公司高企的融资成本能否缓解。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-flight-from-tech-continues-46639942" target="_blank" rel="noopener noreferrer">阅读原文 →</a> · <a class="readmore" href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-07/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">以色列政局</div>
+        <h2 class="mini-head">内塔尼亚胡面临下台风险，艾森科特政府须过信任投票</h2>
+        <p class="body-text">艾森科特周日宣布已组建新政府，但仍须赢得议会信任投票，须在7天内、即12月14日前举行，需简单多数。10月27日大选后两大阵营均未在120席议会取得多数：艾森科特47席，内塔尼亚胡46席。艾森科特预计可获阿拉伯政党19名议员中多数支持，正争取7席的圣经犹太教联盟。若失败，总统可能请内塔尼亚胡组阁，否则或再次大选。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/israels-netanyahu-closer-losing-power-rival-eisenkot-still-faces-hurdles-2026-12-07/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">美国政治</div>
+        <h2 class="mini-head">特朗普政府拟用TikTok和解金3亿美元支付华盛顿建设项目</h2>
+        <p class="body-text">万斯周一表示，政府计划动用TikTok和解金3亿美元，支付特朗普的华盛顿建设项目，包括拟建的250英尺（76米）凯旋门与白宫宴会厅。司法部8月与TikTok达成4亿美元和解，解决隐私诉讼，TikTok已支付3亿美元；协议仅写明款项汇给“美国财政部司库”。司法部长布兰奇称资金进入内政部账户。项目未经国会批准或拨款。</p>
+        <p class="src">来源：美联社 · <a href="https://www.theheraldreview.com/business/article/white-house-taps-300m-from-tiktok-settlement-to-22569293.php" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>美股连跌：英伟达迟报与特斯拉并购破裂拖累纳指跌1.49%</li><li>以色列艾森科特政府须在12月14日前过信任投票</li><li>中国政治局定调2027年更积极财政政策</li><li>美联储周三料加息至4.00%—4.25%</li><li>OpenAI年化收入停滞500亿美元，未达内部目标</li></ol></div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版聚焦权力交接与资金流向：以色列信任投票决定内塔尼亚胡去留，美国TikTok和解金用途引发争议，印度则开启四国出访。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中国经济</div>
+    <h3>政治局定调2027年：更积极财政政策，力推产业升级</h3>
+    <p>政治局周一为2027年经济工作定调，提出实施更加积极有效的财政政策，承诺推动工业现代化、“引领科技革命”，把扩大内需与就业优先放在突出位置，稳定房地产与资本市场。会后沪深300房地产指数涨5%，华发与万科分别涨10%和9%。中央经济工作会议预计设定2027年增长目标，明年3月公布；分析人士预计目标不变或调整为“4.5%左右”。今年增长有望实现4.5%至5.0%目标。中美贸易休战1月10日到期。</p>
+    <p class="src">来源：路透社 · <a href="https://wncy.com/2026/12/07/china-vows-to-push-industrial-upgrading-as-exports-carry-its-economy/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 朝鲜半岛</div>
+    <h3>金正恩对华国事访问为1982年以来首次，北京接待难掩战略疑虑</h3>
+    <p>金正恩对北京进行国事访问，为1982年以来朝鲜领导人首次对华国事访问，习近平接待。路透社称朝鲜靠拢俄罗斯，俄朝已成含共同防御条款的条约伙伴，朝鲜向乌克兰派遣武器与部队，估计约16000名朝鲜士兵为莫斯科作战。北京担忧平壤与美国重新接触，也担忧朝鲜核试验促使日韩扩军。专家称中国希望确保主导地位，又不愿突破制裁。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/aerospace-defense/beijings-warm-welcome-kim-jong-un-belies-tensions-over-russia-trump-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 芯片管制</div>
+    <h3>腾讯阿里字节跳动将英伟达预算转向国产芯片</h3>
+    <p>四位知情人士称，腾讯、阿里巴巴与字节跳动正将2027年英伟达预算部分转向国产方案，因美国新限制威胁算力。美国上月收紧中国企业在海外数据中心使用英伟达算力的限制。腾讯考虑把英伟达预算至多一半转给国内供应商，原计划投入至少300亿元人民币（42亿美元）；阿里增平头哥投入，字节跳动增自研芯片并续购华为、寒武纪产品。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/retail-consumer/tencent-alibaba-bytedance-shift-nvidia-budgets-domestic-chips-after-us-curbs-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美联储</div>
+    <h3>美联储周三料加息至4.00%—4.25%，明年或再加息</h3>
+    <p>路透社11月30日至12月2日调查的93位经济学家一致预计，美联储12月9日将把利率上调至4.00%至4.25%，为今年第二次加息；52人预计12月后还会再加息，多数认为在明年3月底前。美国通胀接近2%目标的两倍，核心价格压力处约三年高位。市场已定价到2027年年中三次25个基点加息，但排除50个基点大幅加息。经济学家预计今年增长2.4%、2027年增长2.3%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">4.00%—4.25%</div><div class="small">美联储12月9日预计加息后的利率区间</div><div class="note">路透社调查93位经济学家一致预计加息；52人预计明年3月底前再加息一次。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 交易制度</div>
+    <h3>美股进入23小时交易时代，亚洲投资者可在本地时段交易</h3>
+    <p>美股自12月6日美东晚9时起实行每周五天、每天23小时，每晚8至9时暂停一小时维护，纳斯达克、纽交所Arca、Cboe EDGX、MEMX、24X五家上线。路透社称这是近年美市场结构最大变化之一，旨在吸引海外资金。亚太投资者可在本地时段交易美股；核心时段集合竞价不变。散户此前已可经Robinhood等平台隔夜交易。</p>
+    <p class="src">来源：路透社 · <a href="https://wncy.com/2026/12/04/factbox-wall-street-gears-up-for-23-5-trading-what-investors-need-to-know/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 加密货币</div>
+    <h3>比特币跌破4.1万美元后反弹，AI加密担忧未消</h3>
+    <p>比特币周一涨1%至46978美元，盘中升破48700美元；其周末跌破41000美元，为近三年最低、不足1月价值一半。OpenAI与Anthropic联合声明称，未发布模型发现的弱点不对公众构成即时威胁，两家正加快采用抗量子加密，目标2027年上半年过渡。德银称比特币ETF 11月流出约62亿美元，比特币跌约22%。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/investing/bitcoin-rallies-as-ai-companies-seek-to-ease-encryption-fears-e383ba55" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · 英伟达</div>
+    <h3>英伟达迟交季报并承认内控重大缺陷，AI交易信心受挫</h3>
+    <p>英伟达未能在上周五收盘前提交季度报告，称已“发现财务报告内控存在重大缺陷”，股价上周五跌7.8%。黄仁勋上周在国会就其与被指同中国政府有关联的数据中心高管的关系接受严厉质询，市场担忧涉嫌芯片走私的更多披露可能浮现。黄仁勋复职当日股价曾飙升31%，此后回落16%。英伟达正推出更严格的国家安全与出口管制措施；首席财务官克雷斯称公司需要更多时间梳理同时发生的风险。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/stocks/wall-streets-jensen-huang-comeback-party-is-running-on-fumes-e608a361" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · OpenAI</div>
+    <h3>OpenAI第四季度营收未达内部目标，年化收入停滞500亿美元</h3>
+    <p>《华尔街日报》援引知情人士报道，OpenAI第四季度营收落后内部目标，GPT-6.2反响平平是主因之一。其11月底年化收入500亿美元，与两个月前大致相同，较内部预期低近20%。OpenAI已承诺到本世纪末约7500亿美元算力支出，账上资金逾1300亿美元，最新融资估值1.25万亿美元；对手Anthropic刚以史上最大IPO募资810亿美元。ChatGPT广告年化收入已达30亿美元。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI安全</div>
+    <h3>阿莫代伊：美国不应单边暂停AI，除非中国加入全球暂停</h3>
+    <p>Anthropic首席执行官阿莫代伊在X称，美国AI不应单边暂停开发，除非是包括中国的全球行动；他称中国加入可能性“非常低”，但“我们应该尝试”。他认为更现实的是放缓：民主国家以管制约束中国，中国因AI威胁而自我限制。暂停可为安全研究争取一至两年。Anthropic已宣布放缓措施，包括使用新模型前等待14天。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/anthropic-ceo-says-us-should-only-pause-ai-development-if-china-does-too-2026-12-07/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 并购</div>
+    <h3>特斯拉与SpaceX终止合并谈判，特斯拉须自证估值</h3>
+    <p>特斯拉与SpaceX终止合并谈判，SpaceX称双方未能就价格等条款达成一致，董事会解散特别委员会。董事长丹霍姆上周四曾称谈判在推进，股东措手不及。特斯拉跌10.2%，SpaceX跌约1.9%。13名受访者中12人认为交易仍可能重启。摩根大通将特斯拉目标价从430美元下调至380美元。特斯拉须自证估值。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/transactional/tesla-faces-pressure-prove-cybercab-optimus-plans-after-spacex-deal-collapse-2026-12-07/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · AI融资</div>
+    <h3>CoreWeave向Jane Street发行30亿美元证券，资金可支撑至2027年</h3>
+    <p>CoreWeave周一宣布定价30亿美元股票与认股权证发行，Jane Street同意购买，称资金足以支撑订单至2027年。股票定价每股60美元，较上周五收盘溢价25%，认股权证行权价95美元，预计12月9日交割。公司还预计获新客户逾15亿美元预付款，称本次发行、43亿美元贷款及其他交易合计带来逾95亿美元资金。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/transactional/coreweave-prices-3-billion-equity-offering-fund-backlog-through-2027-2026-12-07/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 16 条 · 滑雪</div>
+    <h3>希尔舍时隔两年伤愈复出，周六出战瓦勒迪泽尔大回转</h3>
+    <p>奥地利滑雪名将希尔舍将在周六法国瓦勒迪泽尔世界杯大回转复出，结束两年伤病缺席，荷兰滑雪联合会周一宣布。37岁的希尔舍2019年退役，2024年代表荷兰复出，索尔登揭幕战获第23名；同年12月膝部韧带撕裂手术，复出中断。他曾在2012至2019年八次蝉联世界杯总冠军，赢得67场世界杯胜利、7枚世锦赛金牌与2枚奥运金牌。瓦勒迪泽尔是他2009年首冠、2018年第60冠之地。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/hirscher-set-resume-comeback-val-disere-2026-12-07/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 16 条，截至北京时间2026年12月8日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注美联储周三公布利率决议与最新经济预测、英伟达补交季报期限，以及以色列信任投票日期是否敲定；印度总理莫迪12月10日启程访捷克。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月8日 · 星期二</span>
+        <span>第 032 期 · 共 16 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
