@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月9日 · 第 033 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 033</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>17 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 9, 2026</strong> &nbsp;·&nbsp; Wednesday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>17 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">Dow Jones Industrial Average · Dec 8 close</div><div class="val">50,738.80</div><div class="chg up">Up 318.19 points (+0.63%)</div></div><div class="cell"><div class="label">S&amp;P 500 · Dec 8 close</div><div class="val">7,257.08</div><div class="chg up">Up 34.54 points (+0.48%)</div></div><div class="cell"><div class="label">Nasdaq Composite · Dec 8 close</div><div class="val">24,026.11</div><div class="chg up">Up 200.07 points (+0.84%)</div></div><div class="cell"><div class="label">Russell 2000 · Dec 8 close</div><div class="val">2,716.49</div><div class="chg down">Down 0.32%</div></div><div class="cell"><div class="label">VIX · Dec 8</div><div class="val">21.83</div><div class="chg down">Down 6.15%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · Federal Reserve Decision</div>
+      <h1>Fed expected to hike 25 basis points as Warsh's path guidance takes center stage</h1>
+      <p class="deck">The Federal Reserve is widely expected to raise US interest rates on Wednesday by 25 basis points. That is the easy part. The challenge for Chair Kevin Warsh will be outlining the likely path ahead in the coming months, as nearly six years of above-target inflation, strong economic growth and a resilient labor market point to more rate hikes, while signs of fragility in the labor market, cooling price pressures, rising productivity and AI-driven market turbulence call for caution. US stocks rebounded on Tuesday ahead of the decision, with the S&amp;P 500 up 0.5%, the Dow up 0.6% and the Nasdaq up 0.8%, even as Nvidia fell. Too dovish, and Warsh risks deepening doubts around his commitment to the 2% inflation goal; too hawkish, and financial markets could slump, while President Donald Trump has repeated his call for rates to be slashed.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>US stocks rebounded on Tuesday as investors looked past higher bond yields, oil prices and a stronger dollar to buy back cheapened tech stocks, ahead of a likely interest rate hike from the Federal Reserve on Wednesday, Reuters reported. The S&amp;P 500 rose 0.5%, the Dow 0.6% and the Nasdaq 0.8%, with tech up 1.4%, IBM up 7%, Cisco up 6% and Microsoft up 4%, while Nvidia fell 1%. The dollar index rose, with dollar/yen above 160.00 for a sixth day, oil gained 1% and gold fell 0.5%.
+
+The Fed is widely expected to raise US interest rates on Wednesday by 25 basis points. The challenge for Chair Kevin Warsh will be outlining the likely path ahead in the coming months. Nearly six years of above-target inflation, strong economic growth and a resilient labor market point to more rate hikes, while signs of underlying fragility in the labor market, cooling price pressures, rising productivity and AI-driven market turbulence call for caution. Warsh's previous post-meeting press conferences have been mixed, leading to doubts around his commitment to the 2% inflation goal, and he also faces political pressure from Trump, who has repeated his call for rates to be slashed.
+
+The latest US and China trade figures released on Tuesday could be a prickly bone of contention when Presidents Donald Trump and Xi Jinping meet in Miami next week, Reuters said. China's surplus in the first 11 months of this year reached $1.16 trillion, a trade truce expires on January 10, and the Nvidia controversy and access to high-powered AI computing power are adding to tensions ahead of the two leaders' fourth face-to-face meeting of the year.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Germany</div>
+        <h2 class="mini-head">Far-right AfD wins first German state government as Siegmund becomes premier</h2>
+        <p class="body-text">The Alternative for Germany's Ulrich Siegmund was elected head of the regional government in the eastern state of Saxony-Anhalt on Tuesday, handing the party its highest office so far. The 36-year-old former fragrance salesman won the state premiership in a second-round secret ballot, securing 44 votes, five more than the number of AfD lawmakers in the 83-seat assembly. Siegmund has set out 10 priorities for the first 100 days in government, in areas ranging from public broadcasting and schools to deportation of foreigners without residence rights.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/media-telecom/what-plans-does-germanys-far-right-afd-have-saxony-anhalt-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>The Fed is expected to hike 25 basis points on Wednesday, with Warsh's guidance on the path ahead drawing more attention than the hike itself.</li><li>The far-right AfD has won its first German state government, opening a new chapter in German politics.</li><li>Global debt has hit a record $372 trillion as governments and AI companies compete for capital.</li><li>The US Justice Department has charged three people with conspiring to divert Nvidia technology to China, putting chip-control enforcement back in focus.</li><li>Google has released layer-editing Nano Banana 3, while Nobel laureates urge AI lab employees to define development red lines.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Water security</div>
+        <h4>UN water conference opens in Abu Dhabi, third in nearly 50 years</h4>
+        <p class="body-text">Leaders gather in Abu Dhabi this week for the UN water conference, co-hosted by the United Arab Emirates and Senegal from December 8-10 and expected to draw thousands of participants from governments, businesses, investors and civil society. The water summit, the third such event in nearly 50 years, comes just weeks after UN climate talks in Turkey collapsed without a deal. Alvaro Lario, president of the International Fund for Agricultural Development, said water is one area where countries are asking for more international cooperation, not less.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/sustainability/un-water-summit-makes-waves-water-security-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this edition: the Fed decision looms, Germany's far right takes its first state government, and the EU steps up critical-minerals de-risking — rates, politics and supply chains tightening at once.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China-Russia</div>
+    <h3>China and Russia pledge closer strategic coordination at Beijing security talks</h3>
+    <p>China and Russia on Tuesday agreed to strengthen coordination around foreign policy issues at the UN and deepen security cooperation as top officials met in Beijing. Chinese Foreign Minister Wang Yi held talks with Russia's Security Council Secretary Sergei Shoigu, who arrived in Beijing for a China-Russia strategic security consultation. Wang said the two countries should continue to maintain strategic communication, firmly support each other, deepen practical cooperation and strengthen multilateral collaboration, while Shoigu said Russia is ready to strengthen foreign policy coordination with China at the United Nations.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/china-russia-pledge-closer-strategic-coordination-security-talks-beijing-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Japan economy</div>
+    <h3>Japan third-quarter GDP revised to 0.8% annualized contraction, BOJ hike still expected</h3>
+    <p>Japan's economy contracted more than first estimated in the July-September quarter, revised data showed on Tuesday, due to weaker exports and as companies ran down their inventories. The Cabinet Office showed the economy contracted an annualised 0.8% in the third quarter, compared with an initially estimated 0.1% dip, while economists' median forecast was flat. Business expenditure rose 1.8% in the third quarter, revised up from 1.6%. The figures are unlikely to dissuade the Bank of Japan from raising interest rates by 25 basis points to 1.5% at a policy meeting due next week.</p>
+    <p class="src">Source: Reuters · <a href="https://krro.com/2026/12/07/japans-q3-gdp-contracts-more-than-initially-estimated-on-weak-exports/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Data breach</div>
+    <h3>South Korea's Hyundai Card suffers data breach exposing about 800,000 merchants</h3>
+    <p>South Korean credit card company Hyundai Card, part of Hyundai Motor Group, suffered a data breach that exposed the personal information of about 800,000 merchants, Yonhap News Agency reported on Tuesday. Reuters reported the breach followed a cyberattack on the card company. The incident adds to scrutiny of cybersecurity at South Korean financial and payment firms, with the full scope of the exposure and the company's response still to be detailed in further disclosures.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · US stocks</div>
+    <h3>Tech rebound lifts Wall Street as Dow gains 318.19 points</h3>
+    <p>Wall Street's main indexes closed higher on Tuesday, led by the Nasdaq as investors returned to technology stocks after recent declines while awaiting the Federal Reserve's policy decision on Wednesday. The Dow Jones Industrial Average rose 318.19 points, or 0.6 percent, to 50,738.80, the S&amp;P 500 gained 34.54 points, or 0.5 percent, to 7,257.08 and the Nasdaq Composite added 200.07 points, or 0.8 percent, to 24,026.11. Microsoft provided the biggest index-point advance with its 4 percent gain, while Nvidia closed down 0.8 percent for its fifth straight loss.</p>
+    <p class="src">Source: Reuters · <a href="https://hkbusinesswire.com/wall-street-indexes-advance-as-tech-rebounds/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">50,738.80</div><div class="small">Dow Jones Industrial Average, Dec 8 close</div><div class="note">The Dow rose 318.19 points on Tuesday as a tech rebound lifted the three main indexes ahead of the Fed decision.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Global debt</div>
+    <h3>Global debt hits record $372 trillion as AI and sovereigns compete for cash</h3>
+    <p>Global debt rose by more than $6 trillion in the third quarter to a record $372 trillion, data from a banking trade group showed on Tuesday, as governments and AI-related companies compete for capital. Debt rose more than $16 trillion through September, led by borrowing in China and the United States, according to the Institute of International Finance. Global debt edged up to nearly 311% of GDP from 309% at end-2025, while government debt rose to 95.1% of global GDP. The IIF said competition for capital is intensifying just as funding becomes more expensive.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/global-debt-hits-record-372-trillion-ai-sovereigns-compete-cash-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · US economy</div>
+    <h3>US third-quarter productivity revised sharply higher to 4.9%</h3>
+    <p>US worker productivity grew much faster than initially thought in the third quarter, leading to a decline in labor costs. Nonfarm productivity increased at a 4.9% annualized rate last quarter, the Bureau of Labor Statistics said on Tuesday, revised up from the previously reported 3.6% pace, above the 4.5% economists had expected. The revision followed an upgrade to GDP growth in the July-September quarter to a 4.3% pace from 3.4%. Unit labor costs decreased at a 2.0% rate last quarter, strengthening views that the labor market is not a source of inflation.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/us-third-quarter-worker-productivity-revised-sharply-higher-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · Chip exports</div>
+    <h3>US charges three people with conspiring to divert Nvidia technology to China</h3>
+    <p>The US Justice Department said on Tuesday it has charged three people with conspiring to divert computer servers with Nvidia technology to China, in violation of US export control laws, Reuters reported. The prosecution puts enforcement of export controls on advanced AI chips back in focus. The path by which Nvidia technology and computer servers were allegedly diverted will be a central question for the legal proceedings that follow the charges announced by the Justice Department.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/technology/three-people-charged-with-conspiring-divert-nvidia-technology-china-justice-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · AI and cryptography</div>
+    <h3>NSA asked Google, OpenAI and Anthropic to freeze AI encryption research</h3>
+    <p>The National Security Agency asked Google, OpenAI and Anthropic to stop using AI to hunt for holes in encryption, and all three went along, according to Reuters. Anthropic has kept the work on ice since October, Google's research ground to a halt in November, and OpenAI's pause was first reported on Nov. 30. The report follows a Dec. 2 warning from the NSA, which said frontier AI companies had reported findings affecting some cryptographic systems, calling it a significant threat, and told national security systems to immediately accelerate their move to post-quantum cryptography.</p>
+    <p class="src">Source: CoinDesk · Reuters · <a href="https://www.coindesk.com/tech/2026/12/07/google-openai-and-anthropic-reportedly-froze-ai-encryption-research-at-the-nsa-s-request" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI regulation</div>
+    <h3>Microsoft renews call for US cloud providers to vet AI customers</h3>
+    <p>Microsoft President Brad Smith will renew on Tuesday his call for the US government to require cloud providers to vet customers building AI applications on their platforms and flag potentially suspicious activity, as part of a broader push to limit malicious use of AI by US adversaries. Smith will advocate for the mandate, dubbed know your customer, at a company event in Washington. The major US cloud providers are Microsoft, Amazon and Alphabet's Google. The proposal, if implemented, would add a new layer to US efforts to limit China's access to advanced AI capabilities.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/microsoft-renew-call-us-cloud-providers-vet-ai-customers-flag-misuse-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI models</div>
+    <h3>Google releases Nano Banana 3 with layered image editing</h3>
+    <p>Google introduced Nano Banana 3 on Dec 08, 2026, calling it its best image model yet, built to give people more precision and control over their creations. Nano Banana 3 lets users pick out any object in an image and edit it while the rest of the scene stays intact, split any image into layers of background, objects and text, and make any background transparent. Every image generated or edited with Nano Banana 3 carries an imperceptible SynthID watermark and C2PA Content Credentials. Starting today, Nano Banana 3 is rolling out globally.</p>
+    <p class="src">Source: Google · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · AI safety</div>
+    <h3>Nobel laureates urge AI lab employees to define limits of AI development</h3>
+    <p>Nobel Peace Prize laureate Dmitry Muratov and the leaders of four Nobel Peace Prize-winning anti-nuclear groups are urging employees of AI labs to define their red lines for AI development. In an open letter published Tuesday and signed by more than 35 scientists, physicians and peace leaders advocating for nuclear disarmament, the group asked for AI lab employees to establish, in writing, what would tell them when the technology becomes too dangerous to continue building. The letter also urged researchers and engineers at AI labs such as Anthropic and OpenAI to speak out or leave the company if the firms cross those limits.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/nobel-laureates-urge-ai-lab-employees-define-limits-ai-development-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 16 · Comics</div>
+    <h3>Frank Miller, creator of Batman: The Dark Knight Returns, dies at 69</h3>
+    <p>Frank Miller, American creator of comic books Batman: The Dark Knight Returns and Sin City, died on Sunday at a New York hospital due to atherosclerotic cardiovascular disease at age 69, his brother Steve Miller said in a statement on Tuesday. Miller, known for blending film noir and manga influences into a distinctive style, helped usher in a darker turn for comics in the 1980s. His Dark Knight Returns miniseries took Batman into a grittier world that inspired director Christopher Nolan's acclaimed Dark Knight film trilogy, and his 1991 comic Sin City was adapted into a 2005 film.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us/batman-sin-city-comic-book-writer-frank-miller-dies-69-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 17 · Football</div>
+    <h3>Eight of nine East Asian federations back Infantino for FIFA reelection</h3>
+    <p>Eight of the East Asian Football Federation's nine FIFA member associations, including China and South Korea but excluding Japan, have endorsed Gianni Infantino for reelection as president of world soccer's governing body in March. The EAFF announced the endorsement after its 83rd Executive Committee Meeting in Suzhou, China, on Monday. Infantino, who has led FIFA since 2016, is seeking a fourth term at the election in Rabat, Morocco, on March 18. He faces challenges from French Football Federation president Philippe Diallo and Japan Football Association honorary president Kozo Tashima.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/soccer/most-east-asian-federations-back-infantino-reelection-fifa-president-2026-12-08/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>17 stories in this edition, as of 07:30 Beijing time on December 9, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: the Federal Reserve announces its rate decision and Chair Warsh speaks, China releases November CPI and PPI data, Canada's central bank decides on rates, and Broadcom earnings test AI demand.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 9, 2026 · Wednesday</span>
+        <span>No. 033 · 17 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 033</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>17 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月9日</strong>　星期三</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 17 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">道琼斯工业指数 · 12月8日收盘</div><div class="val">50,738.80</div><div class="chg up">上涨318.19点（+0.63%）</div></div><div class="cell"><div class="label">标普500指数 · 12月8日收盘</div><div class="val">7,257.08</div><div class="chg up">上涨34.54点（+0.48%）</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 12月8日收盘</div><div class="val">24,026.11</div><div class="chg up">上涨200.07点（+0.84%）</div></div><div class="cell"><div class="label">罗素2000指数 · 12月8日收盘</div><div class="val">2,716.49</div><div class="chg down">下跌0.32%</div></div><div class="cell"><div class="label">VIX恐慌指数 · 12月8日</div><div class="val">21.83</div><div class="chg down">下跌6.15%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 美联储决议</div>
+      <h1>美联储料加息25个基点，沃什路径指引成决议日焦点</h1>
+      <p class="deck">美联储周三料将加息25个基点，这已是市场共识；真正的考验在于主席凯文·沃什如何勾勒未来数月的利率路径。近六年通胀高于目标、经济增长强劲与劳动市场韧性指向更多加息，而劳动市场潜在脆弱、价格压力降温、生产率上升与AI驱动的市场动荡又呼吁谨慎。周二美股在决议前反弹，标普500涨0.5%、道指涨0.6%、纳指涨0.8%，但英伟达逆势下跌，显示AI交易仍脆弱。沃什的沟通若太鸽派将加深市场对其2%通胀目标承诺的疑虑，太鹰派则可能令金融市场下挫，他还面临特朗普要求大幅降息的政治压力。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>路透社周二的Trading Day专栏指出，美股周二反弹，投资者无视更高的债券收益率、油价与更强美元，买回被便宜化的科技股，等待美联储周三很可能加息。标普500涨0.5%、道指涨0.6%、纳指涨0.8%，科技板块涨1.4%，IBM涨7%、思科涨6%、微软涨4%，英伟达则跌1%。美元兑日元连续第六天高于160.00，油价涨1%、金价跌0.5%。
+
+专栏称，加息25个基点是容易的部分，沃什的挑战是阐明未来路径。近六年通胀高于目标、增长强劲与劳动市场韧性指向更多加息；劳动市场脆弱迹象、价格压力降温、生产率上升与AI市场动荡则呼吁谨慎。沃什此前会后记者会表现不一，引发对其2%通胀目标承诺的疑虑；太鸽派将加深疑虑，太鹰派可能令市场下挫，特朗普还反复要求大幅降息。
+
+同一专栏提醒，中美最新贸易数据令全球失衡担忧升温，可能成为特朗普与习近平下周在迈阿密会晤的棘手议题：中国今年前11个月顺差达1.16万亿美元，贸易休战将于1月10日到期，英伟达争议与高性能AI算力获取又为两人今年第四次面对面会晤增添紧张。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">德国政局</div>
+        <h2 class="mini-head">极右翼政党首夺德国州政府，齐格蒙德当选州长</h2>
+        <p class="body-text">德国选择党（AfD）的乌尔里希·齐格蒙德周二在萨克森-安哈尔特州议会第二轮秘密投票中以44票当选州长，比该党在83席议会中的议员人数多5票，成为该党迄今最高职务。36岁的前香水销售员随后宣誓就职，并提出上任100天10项优先事项，涵盖公共广播、学校与驱逐无居留权外国人，引发德国战后政治文化走向的新争论。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/media-telecom/what-plans-does-germanys-far-right-afd-have-saxony-anhalt-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>美联储周三料加息25个基点，沃什如何谈未来路径比加息本身更受关注。</li><li>德国选择党首夺州政府，极右翼政治在德国写下新页。</li><li>全球债务创372万亿美元纪录，政府与AI企业争夺资本。</li><li>美司法部起诉三人涉嫌向中国转移英伟达技术，芯片管制执法再成焦点。</li><li>谷歌发布可分层编辑的Nano Banana 3，诺贝尔奖得主呼吁AI员工划定开发红线。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">水安全</div>
+        <h4>联合国水大会阿布扎比开幕，近50年第三次</h4>
+        <p class="body-text">联合国水大会12月8日至10日在阿布扎比举行，由阿联酋与塞内加尔共同主办，预计吸引数千名政府、企业、投资者与民间社会代表。这是近50年来第三次此类会议，距联合国气候谈判在土耳其无果而终仅数周。国际农发基金总裁拉里奥表示，多边主义受考验之际，各国在水问题上要求更多而非更少国际合作。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/sustainability/un-water-summit-makes-waves-water-security-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：美联储决议日临近、德国极右翼首夺州政权、欧盟加码关键矿产去风险，利率、政治与供应链三条线同时绷紧。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中俄关系</div>
+    <h3>中俄北京安全磋商承诺加强战略协调</h3>
+    <p>中国外长王毅周二在北京与俄罗斯联邦安全会议秘书绍伊古举行会谈，双方同意加强在联合国等场合的外交政策协调并深化安全合作。王毅表示两国应保持战略沟通、坚定相互支持、深化务实合作并加强多边协作；绍伊古称俄罗斯愿加强与中国在联合国及其他国际组织的外交协调。双方还同意维护周边地区安全稳定。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/china-russia-pledge-closer-strategic-coordination-security-talks-beijing-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 日本经济</div>
+    <h3>日本三季度GDP下修至年化萎缩0.8%，日央行加息预期未改</h3>
+    <p>日本内阁府周二公布修正数据，三季度经济年化萎缩0.8%，较初值萎缩0.1%更深，经济学家此前预期持平；环比萎缩0.2%。下修主因出口走弱与企业去库存，出口环比下降，企业支出则上修至增长1.8%。分析人士称数据多为技术调整，难阻日本央行下周加息25个基点至1.5%，其仍视经济温和复苏。</p>
+    <p class="src">来源：路透社 · <a href="https://krro.com/2026/12/07/japans-q3-gdp-contracts-more-than-initially-estimated-on-weak-exports/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 数据泄露</div>
+    <h3>韩国现代卡遭网络攻击，约80万商户信息泄露</h3>
+    <p>韩联社周二报道，现代汽车集团旗下韩国信用卡公司现代卡（Hyundai Card）遭遇数据泄露，约800,000名商户的个人信息被暴露。路透社援引该报道称，泄露源于一次网络攻击。此事凸显韩国金融与支付机构面临的网络安全压力，后续影响范围与公司应对仍待进一步披露。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股收盘</div>
+    <h3>科技股反弹推升美股，道指收涨318.19点</h3>
+    <p>美股周二收高，纳斯达克领涨，投资者在美联储周三决议前重返科技股。道指涨318.19点、涨0.6%至50,738.80点，标普500涨0.5%至7,257.08点，纳指涨0.8%至24,026.11点。微软涨4%为标普最大贡献，思科涨5.8%，Fortinet涨9.6%；英伟达收跌0.8%，连续第五日下跌。</p>
+    <p class="src">来源：路透社 · <a href="https://hkbusinesswire.com/wall-street-indexes-advance-as-tech-rebounds/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">50,738.80</div><div class="small">道琼斯工业指数12月8日收盘</div><div class="note">道指周二上涨318.19点，科技股反弹推升三大指数，美联储决议前市场先行修复。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 全球债务</div>
+    <h3>全球债务三季度增逾6万亿美元，创372万亿美元纪录</h3>
+    <p>国际金融协会（IIF）周二数据显示，全球债务三季度增加逾6万亿美元至创纪录的372万亿美元，今年以来增逾16万亿美元，由中国与美国借贷领涨。全球债务升至近GDP的311%，政府债务升至全球GDP的95.1%。IIF警告，政府与AI相关企业在利率结构性更高时争夺资本，竞争正在加剧，最弱借款人将先感受挤压。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/global-debt-hits-record-372-trillion-ai-sovereigns-compete-cash-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 美国经济</div>
+    <h3>美国三季度生产率上修至4.9%，劳动成本下降</h3>
+    <p>美国劳工部周二公布，三季度非农生产率年化增长4.9%，远高于初值3.6%，经济学家预期上修至4.5%。此次上修源于三季度GDP增速由3.4%上修至4.3%。单位劳动成本三季度下降2.0%，初值仅降0.7%，强化了劳动市场并非通胀来源的看法。生产率同比增长2.4%，三季度非农就业月均仅增63,000人。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/us-third-quarter-worker-productivity-revised-sharply-higher-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · 芯片出口</div>
+    <h3>美司法部起诉三人涉嫌向中国转移英伟达技术</h3>
+    <p>美国司法部周二表示，已起诉三人，指控其密谋将搭载英伟达技术的计算机服务器转移至中国，违反美国出口管制法律。路透社援引司法部消息报道此案。该案使先进AI芯片的出口管制执法再次成为焦点，英伟达技术流向与服务器转移路径将是后续司法程序的核查重点。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/technology/three-people-charged-with-conspiring-divert-nvidia-technology-china-justice-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · AI与加密</div>
+    <h3>美安局要求三大AI实验室暂停密码学研究</h3>
+    <p>路透社报道，美国国家安全局要求谷歌、OpenAI与Anthropic停止用AI寻找加密漏洞，三家均已暂停。Anthropic自10月起搁置，谷歌11月停滞，OpenAI的暂停于11月30日首次被报道。此前国安局12月2日警告，前沿AI发现对部分加密系统构成重大威胁，敦促立即加速转向后量子密码学。</p>
+    <p class="src">来源：CoinDesk · 路透社 · <a href="https://www.coindesk.com/tech/2026/12/07/google-openai-and-anthropic-reportedly-froze-ai-encryption-research-at-the-nsa-s-request" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI监管</div>
+    <h3>微软呼吁美国强制云厂商审查AI客户</h3>
+    <p>微软总裁布拉德·史密斯周二将再次呼吁美国政府要求云服务商审查在其平台构建AI应用的客户，并标记可疑活动，以限制美国对手恶意使用AI。史密斯称这一被称为“了解你的客户”的要求“对美国有意义，对世界也有意义”。美国主要云厂商为微软、亚马逊与谷歌；该提案若实施，将为限制中国获取先进AI能力再添一层屏障。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/microsoft-renew-call-us-cloud-providers-vet-ai-customers-flag-misuse-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI模型</div>
+    <h3>谷歌发布Nano Banana 3，可分层编辑图像</h3>
+    <p>谷歌12月8日推出图像模型Nano Banana 3，称其为迄今最佳、最精确的图像模型，可点选任意物体编辑而保持场景其余部分不变。新模型可将平面图像拆分为背景、物体与文本图层，支持透明背景、精确颜色与字体控制，并提升多轮编辑一致性。所有生成或编辑图像均带SynthID水印与C2PA内容凭证，模型即日起全球推出。</p>
+    <p class="src">来源：Google · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · AI安全</div>
+    <h3>诺贝尔奖得主呼吁AI实验室员工划定开发红线</h3>
+    <p>诺贝尔和平奖得主穆拉托夫与四个获诺贝尔和平奖的反核团体负责人周二发表公开信，呼吁AI实验室员工为AI开发划定“红线”。信件由35名以上科学家、医生与和平领袖签署，要求员工以书面形式确立何种迹象表明技术危险到不应继续构建，并敦促Anthropic、OpenAI等机构研究人员在公司越界时发声或离职。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/nobel-laureates-urge-ai-lab-employees-define-limits-ai-development-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 16 条 · 漫画</div>
+    <h3>《蝙蝠侠：黑暗骑士归来》作者弗兰克·米勒逝世，享年69岁</h3>
+    <p>美国漫画创作者弗兰克·米勒周日在纽约一家医院因动脉粥样硬化性心血管疾病逝世，享年69岁，其弟史蒂夫·米勒周二发表声明。米勒以融合黑色电影与漫画影响的独特风格著称，代表作包括DC《蝙蝠侠：黑暗骑士归来》与1991年《罪恶之城》；前者将蝙蝠侠带入更黑暗世界，启发了克里斯托弗·诺兰的《黑暗骑士》三部曲。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us/batman-sin-city-comic-book-writer-frank-miller-dies-69-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 17 条 · 足球</div>
+    <h3>东亚足联九成员中八个支持因凡蒂诺连任FIFA主席</h3>
+    <p>东亚足球联合会（EAFF）9个FIFA成员协会中8个已支持詹尼·因凡蒂诺3月连任国际足联主席，日本除外，支持者包括中国与韩国。EAFF周一在苏州举行第83次执委会后宣布这一支持。因凡蒂诺自2016年执掌FIFA，寻求在3月18日摩洛哥拉巴特选举中赢得第四任期；对手包括法国足协主席迪亚洛与日本足协名誉主席田岛幸三。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/soccer/most-east-asian-federations-back-infantino-reelection-fifa-president-2026-12-08/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 17 条，截至北京时间2026年12月9日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注：美联储公布利率决议与沃什记者会表态，中国11月CPI与PPI数据出炉，加拿大央行亦将公布利率决定，博通财报将检验AI需求成色。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月9日 · 星期三</span>
+        <span>第 033 期 · 共 17 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
