@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月10日 · 第 034 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 034</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>17 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 10, 2026</strong> &nbsp;·&nbsp; Thursday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>17 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Dec 9 close</div><div class="val">7,258.07</div><div class="chg up">Up 0.99 points (+0.01%)</div></div><div class="cell"><div class="label">Dow Jones Industrial Average · Dec 9 close</div><div class="val">50,735.17</div><div class="chg down">Down 3.63 points (-0.01%)</div></div><div class="cell"><div class="label">Nasdaq Composite · Dec 9 close</div><div class="val">24,063.38</div><div class="chg up">Up 37.28 points (+0.2%)</div></div><div class="cell"><div class="label">VIX volatility index · Dec 9</div><div class="val">20.73</div><div class="chg down">Down 1.1 points</div></div><div class="cell"><div class="label">WTI crude · Dec 9 early trade</div><div class="val">$82.38/barrel</div><div class="chg up">Up 0.1%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Top Story · Federal Reserve Decision</div>
+      <h1>Fed raises rates to 4.00%-4.25% for second time this year, signals two more hikes in 2027</h1>
+      <p class="deck">The Federal Reserve raised its policy rate to a range of 4.00%-4.25% on Wednesday, its second increase this year, and signalled another half of a percentage point of tightening by the end of 2027. Eighteen of the 19 policymakers submitted forecasts: nine forecast two quarter-point hikes by the end of 2027, eight felt three such hikes would be needed, and one penciled in a half point of rate cuts next year. Policymakers see headline inflation falling next year to 2.4%, but they do not expect to reach the 2% goal until 2029, while penciling in 2.5% growth in 2027 and unemployment rising to 4.2%. Borrowing costs will stay elevated for longer, with inflation rather than growth still the central concern, in a sharp turn from September, when policymakers had projected no rate hikes at all in 2027.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>Federal Reserve policymakers see themselves raising short-term borrowing costs by another half of a percentage point by the end of next year, projections published on Wednesday showed. They would then expect to reverse those hikes by the end of 2028 as inflation slowly eases. In September they had projected no rate hikes at all in 2027, and for rate cuts to start in 2028. Eighteen of the 19 policymakers submitted forecasts, suggesting Chairman Kevin Warsh again refrained from the quarterly exercise; Warsh dislikes forward guidance and is widely expected to try to change or possibly eliminate the projections next year.
+
+The forecasts, released as the Fed raised its policy rate for the second time this year to a range of 4.00%-4.25%, showed policymakers see headline inflation falling next year to 2.4%, versus their September forecast of 2.3%. PCE inflation was 3.8% in October, and policymakers do not expect to reach the 2% goal until 2029. Tighter policy is not expected to bring cooler growth than previously expected, with GDP penciled in to rise 2.5% in 2027 compared with 2.4% in September, a slowdown from the 4.3% annualized pace in the third quarter. The unemployment rate is projected to rise to 4.2% next year, compared with the 4% rate in November and the 4.1% forecast in September.
+
+The hawkish turn marks a clear break from September. Policymakers now judge that tighter policy will not materially cool growth, yet remains necessary to bring inflation back to target. Borrowing costs will stay elevated for longer, prolonging financing pressure for companies and households alike.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/business/fed-policymakers-see-two-more-rate-hikes-2027-forecasts-show-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original →</a> · <a class="readmore" href="https://www.reuters.com/business/view-fed-unanimously-raises-rates-by-quarter-point-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Ukraine Talks</div>
+        <h2 class="mini-head">Ukraine, US and Europe discuss advancing peace talks and security guarantees</h2>
+        <p class="body-text">Officials from Ukraine, the US and Europe discussed on Wednesday how to advance talks to achieve a settlement in the war with Russia, as well as security guarantees and post-war reconstruction. Rustem Umerov, head of the Ukrainian delegation, said the parties had agreed positions on the future of the talks process after a weekly virtual meeting. Attendees discussed progress in drafting documents on the security guarantees Ukraine and its Western allies say are needed to ensure there will be no repeat of Russian encroachments, and work on those guarantees would continue. Discussions of a post-war Ukraine Prosperity Plan also took place. US-sponsored three-sided negotiations resumed last month in Abu Dhabi after a nine-month break.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/europe/ukraine-us-european-negotiators-discuss-further-peace-talks-security-guarantees-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>The Fed raised rates to 4.00%-4.25% and signalled two more hikes in 2027, with inflation not reaching 2% until 2029.</li><li>Ukraine, the US and Europe discussed advancing peace talks and security guarantees after three-sided talks resumed in Abu Dhabi last month.</li><li>The Bank of Japan is expected to raise rates to 1.5% this month, while Broadcom and Nvidia put the AI trade in focus.</li><li>The Bank of Canada raised rates to 2.75% and the ECB is expected to follow on December 17 as global tightening intensifies.</li><li>Mbappe scored twice as Real Madrid beat Arsenal 4-2 to seal a last-16 place with a perfect record.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Ukraine War</div>
+        <h4>Ukrainian attack on Russia Taganrog kills eight, wounds 78</h4>
+        <p class="body-text">A Ukrainian missile and drone attack killed eight people and wounded 78 on Wednesday in the southern Russian city of Taganrog, regional governor Yuri Slyusar said. Slyusar said that, according to an initial assessment, the attack damaged four multi-storey apartment buildings, part of a college campus and part of a factory, and more than 50 cars were damaged. The Rostov region governor visited a hospital in the city and chaired a meeting on tackling the aftermath of the daytime attack, saying many victims received medical help in the first few minutes. Both Russia and Ukraine say they do not target civilians or civilian sites in the more than 4-1/2-year-old war.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/eight-killed-ukrainian-attack-russias-taganrog-governor-says-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: a hawkish Fed hike sets the global rate outlook, Ukraine talks and fighting advance in parallel, and the 2028 US race takes a new turn.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · Bank of Japan</div>
+    <h3>BOJ to raise rates to 1.5% this month and 2% by end-2027, Reuters poll shows</h3>
+    <p>The Bank of Japan will raise interest rates by a quarter-point this month, again by end-March and once more to 2% before 2027 ends as inflation remains above its target, according to a Reuters poll of economists. All 70 economists in a December 1-9 survey expected the central bank to raise its policy rate by 25 basis points to 1.5% at its December 17-18 meeting, three months after its last hike. Governor Kazuo Ueda already signalled a strong chance of a December increase in a speech late last month. About three-quarters of economists, 47 of 65, said borrowing costs would rise another 25 basis points to 1.75% by end-March. Last week the yen touched a four-month low of 161.47 per dollar.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/boj-raise-rates-december-twice-more-reach-2-next-year-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · India Aviation</div>
+    <h3>India will need 3,480 new planes over 20 years, Airbus says</h3>
+    <p>India will need 3,480 new aircraft over the next 20 years as air traffic grows at 8.2% a year, faster than any other major economy, Airbus said on Wednesday in its latest market forecast for the country. Growth would be driven by 600 million additional travellers, a six-fold rise in the propensity to travel and some 200 new regional airports by 2045, with 1,000 of the new aircraft replacing older, less fuel-efficient jets. Airbus forecast demand for 3,180 single-aisle jets and at least 300 wide-bodies; Indian carriers have already ordered 49% of the single-aisle and 45% of the wide-body demand. Regional services demand is set to climb from $5.5 billion in 2026 to $25.3 billion by 2045.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/india/indias-air-traffic-outgrow-all-major-economies-needing-3480-new-planes-airbus-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Asia Stocks</div>
+    <h3>Asian stocks fall ahead of Fed decision, Kospi down 1.2%</h3>
+    <p>Asian stocks declined on Wednesday amid cautious sentiment ahead of the Federal Reserve December interest-rate decision, as markets awaited signals on the rate path next year. South Korea Kospi fell 1.2% and Japan Nikkei Stock Average declined 1.15%, while Taiwan Taiex and Hong Kong Hang Seng Index each fell 0.9%. Front-month West Texas Intermediate crude futures rose 0.1% to $82.38 a barrel and Brent futures gained 0.2% to $90.89 a barrel, while spot gold traded 0.2% higher at $3,763.78 an ounce, with buyers struggling to hold prices above $3,800 an ounce.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/stocks/asian-stocks-fall-as-markets-await-fed-rate-decision-96a9f138" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · US Stocks</div>
+    <h3>Wall Street ends volatile day nearly flat, S&amp;P 500 at 7,258.07</h3>
+    <p>The S&amp;P 500 erased earlier losses to finish slightly higher on Wednesday after the Federal Reserve raised rates by a quarter percentage point and signalled it could hike rates twice in 2027. The Dow Jones Industrial Average fell 3.63 points, or 0.01 percent, to 50,735.17, the S&amp;P 500 gained 0.99 points, or 0.01 percent, to 7,258.07 and the Nasdaq Composite gained 37.28 points, or 0.2 percent, to 24,063.38. Indexes extended losses after the policy statement before paring declines as Chair Kevin Warsh took questions; Warsh said inflation is too high but he does not believe the inflation situation is deteriorating. The CBOE volatility index finished down 1.1 points at 20.73, and the projected neutral rate rose to 3.4 percent from 3.2 percent.</p>
+    <p class="src">Source: Reuters · <a href="https://hkbusinesswire.com/wall-street-ends-volatile-day-with-indexes-nearly-flat/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">7,258.07</div><div class="small">S&amp;P 500 close on Dec 9</div><div class="note">The S&amp;P 500 gained just 0.99 points to finish flat and the VIX fell to 20.73 as Warsh calmed markets after the hike.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Bank of Canada</div>
+    <h3>Bank of Canada hikes rates to 2.75%, says it is well placed to manage risks</h3>
+    <p>The Bank of Canada hiked its key policy rate to 2.75% on Wednesday, as expected, and said this should leave monetary policy well positioned to manage the risks posed by the spillover of higher energy prices. The 25 basis points increase, the second in a row, brings the benchmark rate to the middle of its neutral range where the rate neither stimulates the economy nor restricts it. Governor Tiff Macklem said elevated energy prices, trade restrictions, the AI build out and a weaker Canadian dollar have pushed up producer and import price inflation, expected to put upward pressure on consumer prices in the months ahead. Canada annual inflation rate was 3.1% in October, above the 1% to 3% target range, while the economy grew at a pace of 2.4% in the first three quarters of 2026.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/us/bank-canada-hikes-rates-says-it-is-well-placed-manage-risks-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · European Central Bank</div>
+    <h3>ECB to hike rates to 2.75% on December 17, Reuters poll shows</h3>
+    <p>The European Central Bank will raise its deposit rate to 2.75% on December 17, according to all economists polled by Reuters, with a slim majority expecting another hike next quarter as war-fuelled inflation runs at around double its 2% target. All 73 economists polled December 7-9 expected the ECB, which raised rates in June and September, to lift the deposit rate by 25 basis points to 2.75% next week. A slim majority, 38 of 73, now see the ECB hiking the deposit rate again next quarter, most likely in March, to 3.00%. Oil prices have risen 30% since the war with Iran erupted in late February, and inflation stood at 3.7% in November.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/ecb-hike-rates-december-17-again-next-quarter-economists-say-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · AI Chips</div>
+    <h3>Broadcom forecasts first-quarter revenue above estimates on AI demand</h3>
+    <p>Broadcom on Wednesday forecast first-quarter revenue above Wall Street estimate, a sign of custom chip demand from Alphabet Google and other cloud firms holding up, and shares rose about 1% in extended trading. Broadcom reported fourth-quarter revenue of $35.44 billion, compared with analysts average estimate of $34.88 billion, and forecast first-quarter revenue of about $38.7 billion, while analysts were expecting $37.21 billion. Excluding items, Broadcom earned $3.91 per share, compared with $3.32 in the third quarter and analysts average expectation of $3.81. Broadcom and Google confirmed in April a tensor processing unit and networking supply agreement that runs until at least 2031, and Anthropic is expected to become Broadcom largest compute customer in 2027.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · Nvidia</div>
+    <h3>Nvidia shares rise after filing delayed report, Huang pay cut to $1</h3>
+    <p>Nvidia shares rose as much as 3% in extended trade on Wednesday after the AI chip heavyweight submitted its quarterly report to regulators and announced a cut to CEO Jensen Huang pay, five days after it delayed the filing because of material weaknesses in financial reporting controls. Shares were up 1.6% in the post-close session after a 2.3% gain during regular trading. Nvidia said it was cutting Huang salary to $1 a year following his resignation and swift reinstatement last month; Huang also forfeited all unvested equity awards valued at approximately $189 million when he quit after violating Nvidia policy, and will not get new equity awards for the fiscal 2028 process. Since the Nasdaq Composite set its most recent record on October 6, Nvidia shares have lost more than 40%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/finance/nvidia-shares-rise-after-it-files-its-delayed-quarterly-report-slashes-ceo-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Security</div>
+    <h3>Trump meets AI advisers and executives about AI-powered hacks</h3>
+    <p>US President Donald Trump met with his AI advisers and private-sector executives on Wednesday to discuss AI-driven cybersecurity risks, following a series of high-profile breaches attributed to increasingly automated tools. The meeting included Vice President JD Vance, JPMorgan Chase CEO Jamie Dimon, Goldman Sachs CEO David Solomon and Southern Co CEO Chris Womack. The group discussed how to mitigate threats posed by AI to critical infrastructure, sectors vital to the US economy and security such as banking, energy and emergency services, where a successful breach could cause widespread disruption and in some cases pose direct risks to public safety. US intelligence chief Jay Clayton urged the companies represented to communicate with the US government about cyberattacks.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us/trump-meets-with-ai-advisers-corporate-executives-about-ai-powered-hacks-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Data Centers</div>
+    <h3>House Democrats push SpaceXSI to disclose data center agreements</h3>
+    <p>The incoming chair of the House Judiciary Committee pressed Elon Musk AI venture SpaceXSI and data center developer QTS to detail by December 21 their use of nondisclosure agreements with local officials, signalling that a Democratic-controlled Congress will amp up scrutiny of the data center buildout in 2027. Jamie Raskin of Maryland, the top Democrat on the committee who will chair the panel next year, wrote in separate letters to Musk and QTS on Monday that using NDAs blocks Americans from learning details about massive data center projects in their communities. The letters ask the companies to disclose all US data center projects, including locations, investment costs, projected electricity and water consumption and any code names, and seek copies of confidentiality agreements. Amazon, Google, Microsoft, OpenAI and Oracle each stated over the last few months that they are ending their use of NDAs.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/house-democrats-push-musks-spacexsi-disclose-details-data-center-agreements-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · AI and Encryption</div>
+    <h3>NSA weighs restrictions on AI cryptography research as labs pause work</h3>
+    <p>The US National Security Agency is weighing sweeping restrictions on AI-powered cryptography research, amid mounting concern that AI can find weaknesses in the encryption algorithms the digital world depends on. The proposed rules under consideration include requiring US government security clearances for people developing sensitive cryptography work, limiting commercial AI users ability to probe cryptographic algorithms for weaknesses, and giving the NSA first look at any significant findings from AI-backed code-breaking research. Google, OpenAI, and Anthropic have already paused AI-powered cryptography research at the NSA request; Google brought its work to a standstill in November and Anthropic has been in a holding pattern since October. Anthropic went further this week, saying it will ban customers from using its models to develop new or improved code-breaking techniques.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/technology/artificial-intelligence/who-gets-do-math-cryptography-research-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 16 · Champions League</div>
+    <h3>Mbappe double helps Real Madrid beat Arsenal 4-2 and seal last-16 place</h3>
+    <p>Kylian Mbappe scored twice as Real Madrid beat Arsenal 4-2 on Wednesday, ending their wait for a European victory over the London side in a breathless Champions League encounter featuring six first-half goals. Real, who had failed to win any of their previous four European meetings with Arsenal, leapfrogged Barcelona into first place with a perfect 18 points from six matches and secured direct passage to the last 16 with a top-eight finish guaranteed, while Arsenal are ninth on 11 points. Mbappe opened the scoring in the second minute before Yan Diomande doubled the lead two minutes later; Martin Odegaard responded in the 13th minute, but Mbappe struck again six minutes later. Viktor Gyokeres pulled another goal back in the 38th minute, before Jude Bellingham pounced in first-half stoppage time to send Madrid into the break 4-2 ahead.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/soccer/mbappe-double-helps-real-madrid-beat-arsenal-seal-last-16-place-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 17 · Badminton</div>
+    <h3>Popov and Vitidsarn make losing starts at World Tour Finals in Hangzhou</h3>
+    <p>Defending champion Christo Popov suffered a shock opening defeat at the World Tour Finals on Wednesday, squandering a one-game lead to lose 10-21 21-16 21-13 to Taiwan Chou Tien Chen in Hangzhou. The Frenchman raced through the first game but struggled to maintain his level as the experienced Chou fought back to hand him his first group-stage loss at the season-ending tournament. Popov said he played off-pace and was not in good rhythm, adding that he hoped to improve in his remaining group-stage matches. World number one Kunlavut Vitidsarn also made a losing start, falling 21-10 21-12 to India Lakshya Sen; the 11th-ranked Indian dominated throughout to boost his chances of reaching the knockout stage. Vitidsarn will face Alex Lanier, while Popov will meet Canada Victor Lai in their second group stage matches on Thursday.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/popov-vitidsarn-make-losing-starts-world-tour-finals-2026-12-09/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>17 stories in this edition, as of 07:30 Beijing time on December 10, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: how markets reprice the 2027 rate path after US November CPI, with ECB and Bank of Japan meetings approaching on December 17 and Ukraine security-guarantee talks in focus.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 10, 2026 · Thursday</span>
+        <span>No. 034 · 17 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 034</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>17 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月10日</strong>　星期四</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 17 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500指数 · 12月9日收盘</div><div class="val">7,258.07</div><div class="chg up">上涨0.99点（+0.01%）</div></div><div class="cell"><div class="label">道琼斯工业指数 · 12月9日收盘</div><div class="val">50,735.17</div><div class="chg down">下跌3.63点（-0.01%）</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 12月9日收盘</div><div class="val">24,063.38</div><div class="chg up">上涨37.28点（+0.2%）</div></div><div class="cell"><div class="label">VIX恐慌指数 · 12月9日</div><div class="val">20.73</div><div class="chg down">下跌1.1点</div></div><div class="cell"><div class="label">西得州中质原油 · 12月9日早盘</div><div class="val">82.38美元/桶</div><div class="chg up">上涨0.1%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 美联储决议</div>
+      <h1>美联储年内第二次加息至4.00%–4.25%，预示2027年再加息两次</h1>
+      <p class="deck">美联储周三将政策利率上调至4.00%–4.25%，为今年第二次加息，并预示2027年底前再加息半个百分点。19名决策者中18人提交了预测：9人预计明年加息两次、每次四分之一个百分点，8人认为需要加息三次，仅1人预计降息半个百分点。决策者预计明年通胀降至2.4%，但要到2029年才达到2%目标；他们同时预计2027年经济增长2.5%、失业率升至4.2%。这意味着借贷成本将更长时间维持高位，通胀而非增长仍是美联储的首要关切，9月时他们曾预计2027年不加息。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>路透社报道，美联储周三公布的预测显示，决策者预计到明年底再将短期借贷成本上调半个百分点，随后到2028年底逆转这些加息，因通胀将缓慢回落。9月时他们曾预计2027年不加息、2028年开始降息。主席凯文·沃什再次未提交预测，他不喜欢前瞻指引，外界普遍预计他明年将改变甚至取消这套预测。
+
+预测显示，决策者预计明年总体通胀降至2.4%，高于9月预测的2.3%；个人消费支出通胀10月为3.8%，他们预计要到2029年才达到2%目标。更紧的政策预计不会带来更低增长：2027年GDP预计增长2.5%，高于9月的2.4%，尽管这较三季度4.3%的年化增速有所放缓。失业率预计明年升至4.2%，高于11月的4%与9月预测的4.1%。
+
+这一鹰派转向与9月形成鲜明对比。近六年通胀高于目标、增长强劲与劳动市场韧性指向更多加息；决策者如今判断，更紧政策不会明显拖累增长，却是把通胀带回目标的必要代价。借贷成本将在更长时间内维持高位，企业与家庭的融资压力也将随之延续。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/business/fed-policymakers-see-two-more-rate-hikes-2027-forecasts-show-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文 →</a> · <a class="readmore" href="https://www.reuters.com/business/view-fed-unanimously-raises-rates-by-quarter-point-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">乌克兰和谈</div>
+        <h2 class="mini-head">乌克兰与美欧讨论推进和谈及安全保证</h2>
+        <p class="body-text">乌克兰、美国与欧洲官员周三讨论如何推进与俄罗斯达成战争解决方案的谈判，以及安全保证与战后重建。乌克兰代表团团长乌梅罗夫表示，各方已就谈判进程的未来达成一致立场，并讨论了安全保证文件的起草进展；乌方称这些保证是确保俄罗斯不再侵犯乌克兰领土所必需的，会上还讨论了战后乌克兰繁荣计划。美国主导的三方谈判上月在阿布扎比恢复，此前中断九个月。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/europe/ukraine-us-european-negotiators-discuss-further-peace-talks-security-guarantees-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>美联储加息至4.00%–4.25%并预示2027年再加息两次，通胀要到2029年才达2%目标。</li><li>乌克兰与美欧讨论推进和谈与安全保证，三方谈判上月在阿布扎比恢复。</li><li>日本央行料本月加息至1.5%，博通与英伟达同日成为AI交易焦点。</li><li>加拿大央行加息至2.75%，欧央行料12月17日跟进，全球紧缩同步升温。</li><li>姆巴佩梅开二度助皇马4比2胜阿森纳，欧冠六战全胜锁定16强。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">俄乌战事</div>
+        <h4>乌克兰袭击俄塔甘罗格致8死78伤</h4>
+        <p class="body-text">乌克兰导弹与无人机周三袭击俄罗斯南部城市塔甘罗格，造成8人死亡、78人受伤，罗斯托夫州州长斯柳萨尔表示。初步评估显示袭击损坏4栋多层公寓楼、部分大学校园与部分工厂，50多辆汽车受损。斯柳萨尔探望伤者并主持善后会议，称许多伤者在最初几分钟内得到救治。俄乌双方均称在这场持续四年半以上的战争中不以平民为目标。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/eight-killed-ukrainian-attack-russias-taganrog-governor-says-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：美联储鹰派加息主导全球利率预期，乌克兰和谈与战事同步推进，美国2028年选局亦出现新变量。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 日本央行</div>
+    <h3>路透调查：日本央行本月加息至1.5%，2027年底达2%</h3>
+    <p>路透社调查显示，日本央行本月将加息、明年3月底前再加息一次、2027年底前再加息一次至2%，因通胀仍高于目标。12月1日至9日受访的70名经济学家一致预计，央行将在12月17日至18日会议上加息25个基点至1.5%，距上次加息三个月；行长植田和男上月底已强烈暗示12月加息。65人中的47人预计借贷成本将在3月底前再升至1.75%。日元上周触及161.47的四个月低点。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/boj-raise-rates-december-twice-more-reach-2-next-year-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 印度航空</div>
+    <h3>空客：印度未来20年需3,480架新飞机</h3>
+    <p>空客周三预测，印度未来20年将需要3,480架新飞机，航空客运量年均增长8.2%，快于任何其他主要经济体。增长将由6亿新增旅客与到2045年约200座新支线机场驱动，其中1,000架将替换老旧机型。空客预测需求包括3,180架单通道飞机与至少300架宽体机，印度航司已订购单通道需求的49%与宽体需求的45%。区域服务需求预计从2026年的55亿美元升至2045年的253亿美元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/india/indias-air-traffic-outgrow-all-major-economies-needing-3480-new-planes-airbus-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 亚洲股市</div>
+    <h3>美联储决议前亚洲股市走低，韩国综指跌1.2%</h3>
+    <p>亚洲股市周三走低，投资者在美联储12月利率决议前情绪谨慎，等待央行就明年利率路径释放信号。韩国综合股价指数跌1.2%，日本日经平均指数跌1.15%，台湾加权指数与香港恒生指数各跌0.9%。西得州中质原油期货涨0.1%至每桶82.38美元，布伦特期货涨0.2%至每桶90.89美元；现货金价涨0.2%至每盎司3,763.78美元，买家难以守住3,800美元上方。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/stocks/asian-stocks-fall-as-markets-await-fed-rate-decision-96a9f138" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股收盘</div>
+    <h3>美股剧烈震荡后收平，标普500收于7,258.07点</h3>
+    <p>标普500周三收复早前跌幅、微涨收盘，此前美联储加息并预示2027年可能再加息两次。道指跌3.63点、跌0.01%至50,735.17点，标普500涨0.99点、涨0.01%至7,258.07点，纳指涨37.28点、涨0.2%至24,063.38点。美股在政策声明后扩大跌幅，随后在主席沃什出席记者会时收窄；沃什称通胀过高，但不认为通胀形势正在恶化。恐慌指数VIX收跌1.1点至20.73，中性利率预测由3.2%上调至3.4%。</p>
+    <p class="src">来源：路透社 · <a href="https://hkbusinesswire.com/wall-street-ends-volatile-day-with-indexes-nearly-flat/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">7,258.07</div><div class="small">标普500指数12月9日收盘</div><div class="note">标普500仅涨0.99点收平，VIX跌至20.73，沃什记者会安抚了加息后的市场。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 加拿大央行</div>
+    <h3>加拿大央行加息至2.75%，称政策已能较好应对风险</h3>
+    <p>加拿大央行周三如预期将关键政策利率上调至2.75%，称这应使货币政策处于较好位置，应对能源价格上涨溢出的风险。此次25个基点加息为连续第二次加息，使基准利率达到中性区间中点。行长麦克勒姆称能源价格高企与贸易限制已推高生产者与进口价格通胀，预计未来数月将对消费者价格构成上行压力。加拿大10月年通胀率为3.1%，高于1%至3%的目标区间；经济2026年前三季度增长2.4%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/us/bank-canada-hikes-rates-says-it-is-well-placed-manage-risks-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 欧洲央行</div>
+    <h3>路透调查：欧央行12月17日加息至2.75%</h3>
+    <p>路透社调查显示，欧洲央行将在12月17日将存款利率上调至2.75%，所有受访经济学家均持此预期；略过半数预计下季度再加息一次。12月7日至9日受访的73名经济学家一致预计欧央行下周加息25个基点至2.75%，此前其已在6月与9月加息。73人中的38人预计欧央行下季度、很可能在3月再上调至3.00%。自2月底对伊朗战争爆发以来油价已上涨30%，欧洲11月通胀为3.7%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/ecb-hike-rates-december-17-again-next-quarter-economists-say-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · AI芯片</div>
+    <h3>博通一季度营收预测超预期，定制AI芯片需求坚挺</h3>
+    <p>博通周三预测一季度营收高于华尔街预期，显示谷歌及其他云厂商的定制芯片需求坚挺，股价盘后涨约1%。博通四季度营收354.4亿美元，高于分析师预期的348.8亿美元；一季度营收预计约387亿美元，分析师此前预期372.1亿美元。剔除项目后每股收益3.91美元，高于三季度的3.32美元与分析师预期的3.81美元。博通与谷歌的张量处理单元供应协议至少持续到2031年，Anthropic预计2027年成为其最大计算客户。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · 英伟达</div>
+    <h3>英伟达提交延迟季报后股价上涨，黄仁勋年薪降至1美元</h3>
+    <p>英伟达周三提交季度报告并宣布削减首席执行官黄仁勋薪酬后，股价盘后一度涨3%，此前五天公司因财务报告内控存在重大缺陷而延迟提交。英伟达盘后涨1.6%，此前常规交易涨2.3%。公司表示将黄仁勋年薪降至1美元，他在上月因违反公司政策辞职后迅速复职，并放弃全部未归权股权奖励，价值约1.89亿美元。黄仁勋也不会获得2028财年新股权奖励。自10月6日纳指创最近纪录以来，英伟达股价已跌超40%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/finance/nvidia-shares-rise-after-it-files-its-delayed-quarterly-report-slashes-ceo-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI安全</div>
+    <h3>特朗普会见AI顾问与企业高管，讨论AI黑客风险</h3>
+    <p>特朗普周三会见AI顾问与私营部门高管，讨论AI驱动的网络安全风险，此前发生一系列归因于日益自动化工具的高调入侵。会议包括副总统万斯、摩根大通首席执行官戴蒙、高盛首席执行官所罗门与南方公司首席执行官沃马克。小组讨论如何缓解AI对关键基础设施的威胁，即银行、能源与应急服务等行业；这些系统被入侵可能造成大范围扰乱并直接威胁公共安全。情报主管克莱顿敦促企业就网络攻击与政府沟通。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us/trump-meets-with-ai-advisers-corporate-executives-about-ai-powered-hacks-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 数据中心</div>
+    <h3>众议院民主党人敦促SpaceXSI披露数据中心协议</h3>
+    <p>众议院司法委员会候任主席敦促马斯克的AI企业SpaceXSI与开发商QTS在12月21日前说明其与地方官员的保密协议，预示民主党控制的国会将在2027年加大审查。司法委员会首席民主党人拉斯金周一致信两家公司，称保密协议阻止公众了解社区大型数据中心项目的细节。信件要求披露美国数据中心项目的位置、投资成本与预计用电用水量。亚马逊、谷歌、微软、OpenAI与甲骨文均表示将停止使用保密协议。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/house-democrats-push-musks-spacexsi-disclose-details-data-center-agreements-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · AI与加密</div>
+    <h3>美安局考虑限制AI密码学研究，三大实验室已暂停</h3>
+    <p>美国国家安全局正在考虑对AI驱动的密码学研究实施全面限制，担忧AI能发现加密算法中的弱点。拟议规则包括要求敏感密码学工作者获得政府安全许可、限制商业AI用户探查算法弱点，并让美安局优先查看AI破译研究的重要发现。谷歌、OpenAI与Anthropic已应美安局要求暂停相关研究，谷歌11月停滞，Anthropic自10月起等待。Anthropic本周进一步禁止客户用其模型开发破译技术。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/technology/artificial-intelligence/who-gets-do-math-cryptography-research-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 16 条 · 欧冠</div>
+    <h3>姆巴佩梅开二度，皇马4比2胜阿森纳锁定16强</h3>
+    <p>姆巴佩周三梅开二度，皇家马德里4比2击败阿森纳，终结等待对这支伦敦球队的欧洲胜利的历程，这场欧冠对决上半场打入六球。皇马此前四次欧洲赛场对阵阿森纳均未获胜，本场后以六战全胜的18分超越巴塞罗那升至第一，并确保直接晋级16强；阿森纳以11分排名第九。姆巴佩第二分钟首开纪录，迪奥曼德两分钟后扩大领先，厄德高第13分钟扳回一球，姆巴佩六分钟后再入一球；哲凯赖什第38分钟追回一球，贝林厄姆上半场补时破门。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/soccer/mbappe-double-helps-real-madrid-beat-arsenal-seal-last-16-place-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 17 条 · 羽毛球</div>
+    <h3>世界巡回赛总决赛杭州开打，波波夫首战告负</h3>
+    <p>卫冕冠军波波夫周三在杭州举行的世界巡回赛总决赛首战爆冷告负，浪费一局领先，以10比21、21比16、21比13负于中国台北选手周天成。法国人首局迅速取胜，但难以保持状态，经验丰富的周天成逆转取胜，送给波波夫其赛季末赛事的首场小组赛失利。世界第一昆拉武特亦以10比21、12比21负于印度选手拉克什亚·森；世界排名第11的森全程占优。两人周四将迎来第二场小组赛。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/popov-vitidsarn-make-losing-starts-world-tour-finals-2026-12-09/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 17 条，截至北京时间2026年12月10日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注：美国11月CPI出炉后，市场如何再定价2027年加息路径；欧洲央行与日本央行12月17日会议临近，乌克兰安全保证谈判进展亦值得跟踪。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月10日 · 星期四</span>
+        <span>第 034 期 · 共 17 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
