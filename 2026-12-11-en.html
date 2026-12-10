@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 11, 2026 · No. 035</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 035</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>16 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 11, 2026</strong> &nbsp;·&nbsp; Friday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>16 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Thursday</div><div class="val">-2.9%</div><div class="chg down">All 11 sectors lower</div></div><div class="cell"><div class="label">Dow Jones · Thursday</div><div class="val">-1,586 pts</div><div class="chg down">Down 3.1%</div></div><div class="cell"><div class="label">Nasdaq · Thursday</div><div class="val">-3%</div><div class="chg down">Down over 15% from October peak</div></div><div class="cell"><div class="label">Dollar index · Thursday</div><div class="val">21-month high</div><div class="chg up">Up 1% on day</div></div><div class="cell"><div class="label">US crude futures · Thursday</div><div class="val">$81.47</div><div class="chg down">Down 0.7%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · Fed and Markets</div>
+      <h1>US stocks sink nearly 3% as Fed rate path rattles investors</h1>
+      <p class="deck">US stocks tumbled on Thursday, with the S&amp;P 500 dropping 2.9%, the Dow Jones Industrial Average falling 1,586 points, or 3.1%, and the Nasdaq sliding 3%, in the market's worst day in nearly three weeks. A day earlier, Federal Reserve officials' median projection showed two rate hikes next year, up from zero in September, with some officials expecting three; Thursday's consumer-price report showed overall prices up 3.7% from a year earlier, cooling no more than economists had anticipated, and interest-rate futures put the chance of a January hike at roughly 75%. All 11 S&amp;P 500 sectors ended lower, the Cboe Volatility Index surged 27%, and the index is having its worst start to December since 1980. Inflation has been stuck above the Fed's 2% target for more than five years, higher borrowing costs are squeezing rate-sensitive industries such as housing, where home sales fell in November to their lowest level in 16 years, and Nvidia-backed AI data-center builder Nscale's pause on a major project to secure financing stoked fears of an AI capital crunch. The selloff tests whether a four-year bull market can withstand the Fed's tightening.</p>
+      <div class="byline"><span>Source <b>The Wall Street Journal</b></span></div>
+      <div class="lead-cols"><p>The selloff was lit by two days of tightening signals. Interest-rate projections submitted by Fed officials on Wednesday showed a median forecast of two rate hikes next year, up from zero in September, with some officials expecting three hikes, a more aggressive posture than investors anticipated. Thursday's consumer-price index report suggested inflation was cooling slightly, but not more than economists had anticipated, with overall prices up 3.7% from a year earlier, and interest-rate futures showed a roughly 75% chance the Fed will raise rates in January, little changed from Wednesday. As the session wore on the selloff deepened and investors flocked to safe-haven assets such as the US dollar, which touched its highest level since early 2025. All 11 sectors of the S&amp;P 500 ended lower, dragging down retailers, AI hyperscalers and banks alike, while the Cboe Volatility Index, the market's "fear gauge," surged 27%.
+
+Reactions exposed the policy tension. Asked about the effects of rate hikes on stocks, Fed Chairman Kevin Warsh said Wednesday he is "not terribly focused on the equity markets, per se." President Trump wrote on Truth Social on Thursday afternoon: "The Federal Reserve Board just drove down the Stock Market 1500 points, or 2.3 Trillion Dollars," adding: "Their Interest Rate Policy is INSANE!" Investors worried the central bank might overdo it; Joseph Zappia, co-chief investment officer at LVW Advisors, said there is concern that raising rates is "potentially a policy mistake," adding: "You don't want to be tightening into a weakening economy."
+
+AI financing added a second pressure. Nvidia-backed data-center builder Nscale said it is pausing work on a major project while it works to secure financing, stoking anxieties that a capital crunch in the AI ecosystem will hamper projects more broadly and put multibillion-dollar agreements between AI firms and cloud providers at risk. The Nasdaq composite is down more than 15% from its October peak and close to erasing all its gains for the year. Yields on short-term Treasurys have moved slightly lower since Wednesday's decision, suggesting investors doubt the Fed can raise rates much higher without reversing course as the economy slows.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.wsj.com/finance/stocks/wall-street-fears-markets-rally-will-be-collateral-damage-in-fed-inflation-fight-d75e5e31" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">United Nations</div>
+        <h2 class="mini-head">Security Council to delay poll on next UN chief as leaderless risk grows</h2>
+        <p class="body-text">The UN Security Council is set to postpone Friday's informal poll to help pick the next secretary-general, five diplomatic sources said, pushing the body close to having no sitting leader for the first time in more than 65 years. Britain kept up its opposition to Emirati diplomat Lana Nusseibeh over her country's alleged role in Sudan's civil war, while Costa Rica's Rebeca Grynspan faced what US officials called "intractable opposition." The delay also allows leadership discussions at Monday's G20 meeting in Miami. Antonio Guterres' term ends on December 31; the last leaderless period followed Dag Hammarskjold's death in a plane crash in 1961.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/un-delay-poll-next-leader-britain-holds-firm-against-uae-candidate-sources-say-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">US Congress</div>
+        <h2 class="mini-head">Divided Congress lurches toward weekend government shutdown</h2>
+        <p class="body-text">A divided US Congress on Thursday lurched toward a possible government shutdown, with lawmakers at loggerheads over legislation to extend funding beyond a Friday midnight deadline. It would be the fourth partial federal shutdown since President Donald Trump returned to the White House in January 2025. The House on Wednesday overwhelmingly passed a stopgap bill to extend funding through March 19, but Senate Republicans pushed a broader measure covering agriculture, defense and other areas, which Democrats voted to block. Talks hit a hurdle over Democratic demands to limit funding for the Iran war; the Senate bill adds $12.5 billion for the Federal Aviation Administration.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/divided-us-congress-lurches-toward-weekend-government-shutdown-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>US stocks sink nearly 3% as 3.7% inflation and two expected hikes next year rattle investors</li><li>UN chief poll delayed, raising first leaderless risk in over 65 years</li><li>China's economic work conference vows proper deficit and loose monetary policy</li><li>DeepSeek seeks $250 billion Shanghai IPO valuation as Broadcom lifts AI outlook</li><li>NBA Las Vegas expansion bid reaches $13 billion, targeting 2029-30 debut</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">European Union</div>
+        <h4>Von der Leyen says she will not seek a third term</h4>
+        <p class="body-text">European Commission President Ursula von der Leyen said on Thursday she does not intend to seek a third term at the helm of the institution, saying she wants to spend more time with her children and grandchildren. She made the remarks during an event held in Brussels by Politico. Von der Leyen first took over as commission president in December 2019 and began a second five-year term in 2024. Her statement opens an early discussion about the European Union's future leadership arrangements.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/eu-commission-president-von-der-leyen-says-she-will-not-seek-third-term-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this edition: Fed tightening pressures global markets while the UN leadership deadlock and US shutdown standoff unfold.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China Economy</div>
+    <h3>China pledges proper fiscal deficit and spending levels at agenda-setting meeting</h3>
+    <p>China's top leaders vowed to maintain appropriate levels of fiscal deficit, debt and expenditure at their annual Central Economic Work Conference, state news agency Xinhua reported on Thursday. China will implement appropriately loose monetary policy and more effective, proactive fiscal policy, according to a readout of the meeting. As the agenda-setting gathering for the coming year's economic work, the wording signals that policy support will continue, with fiscal and monetary tools working in tandem, and markets will watch how concrete measures follow.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/chinese-leaders-pledge-maintain-proper-levels-fiscal-deficit-spending-agenda-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · US-China Trade</div>
+    <h3>Trump says US will extend trade truce with China</h3>
+    <p>President Donald Trump said on Thursday the US will extend the trade truce with China, ahead of a meeting with President Xi Jinping next week at the Group of 20 summit in Florida, their fourth meeting this year. The truce expires on January 10. "We'll extend it, yeah," Trump said. The US plans to bring new tariffs on China to 20% on top of 25% levies from his first term; should the agreement break, second-term tariffs could rise to 40%. Washington has already imposed a 12.5% anti-forced labor duty on all Chinese imports, leaving 7.5% to reach the cap, and both sides are working to cut tariffs on $30 billion of non-strategic imports from each side.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/trump-says-us-will-extend-trade-truce-with-china-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · India Tech</div>
+    <h3>India drops plan mandating WhatsApp link SIM card or stop working</h3>
+    <p>India has dropped a proposal mandating WhatsApp and other messaging platforms to stop working when a phone's SIM card is removed, a government letter shows, a significant dilution of security measures Meta had opposed. The telecoms ministry letter dated December 10 instead urges WhatsApp and other companies to take only "graded" steps, including implementing the measure to the extent feasible, assisting users, and showing mobile alerts if so-called SIM binding is not done. The government had previously said the rule is needed to curb online fraud. WhatsApp and the ministry did not immediately respond to Reuters queries.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/india/india-drops-plan-mandating-whatsapp-other-apps-link-sim-card-or-app-will-stop-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Bank Regulation</div>
+    <h3>Split Fed vote finalizes biggest bank capital overhaul since financial crisis</h3>
+    <p>President Donald Trump's Republican regulators handed Wall Street banks long-fought regulatory relief on Thursday, but Democratic opposition raises the prospect the rules could be reversed under a future administration. The Federal Reserve's seven-member board finalized the biggest overhaul of bank capital rules since the 2007-09 financial crisis in an unexpectedly tight vote, with all three Democratic-appointed governors dissenting; Senator Elizabeth Warren called it a "razor-thin 4-3 Fed vote." The revamped rules would reduce big-bank capital by around 4.1%, a reversal from a 20% hike under a 2023 plan. Governor Lisa Cook wrote that US banks are already outperforming global peers and current requirements do not appear to be constraining lending.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/transactional/split-fed-vote-bank-capital-rules-could-make-them-democratic-target-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">4.1%</div><div class="small">Cut in big-bank capital under new rules</div><div class="note">The Fed approved the biggest capital overhaul since the crisis in a 4-3 vote; a 2023 plan had envisioned a 20% hike.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Currencies</div>
+    <h3>Canadian dollar hits 20-month low as US inflation boosts greenback</h3>
+    <p>The Canadian dollar weakened to a 20-month low on Thursday as US inflation data supported bets for additional Federal Reserve rate hikes, leading to broad gains for the greenback. The loonie traded 0.7% lower at 1.4395 per US dollar, or 69.47 US cents, after touching its weakest intraday level since April 2025 at 1.4402. Monthly US consumer prices fell in November but inflation remained too high to deter the Fed from raising rates again in early 2027. Both the Fed and Bank of Canada raised rates on Wednesday; investors expect the BoC to pause in January with its policy rate at 2.75%. US crude futures fell 0.7% to $81.47 a barrel, and Canada's 10-year yield eased 3.2 basis points to 3.597%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/us/canadian-dollar-hits-20-month-low-us-inflation-data-boosts-greenback-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · Energy</div>
+    <h3>Russian Vostok Oil cargoes switch from Arctic route to Suez voyage to Asia</h3>
+    <p>Crude shipments from Russia's flagship Arctic project Vostok Oil have shifted from the Northern Sea Route to a longer voyage around Europe through the Suez Canal, traders and shipping data show. A tanker carrying around 100,000 metric tons loaded at the Bukhta Sever terminal in November is heading toward the Suez Canal, and two traders said the cargo is most likely destined for China. Russia began loading onto specialised ice-class tankers at the Taimyr Peninsula terminal in September for a project once touted as capable of up to 2 million barrels per day, about 2% of global supply. Led by Rosneft, it spans 13 fields with around 50 billion barrels of low-sulphur crude, a 790-km pipeline and a hub with 100 tanks.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/energy/russian-vostok-oil-cargoes-switch-arctic-route-suez-voyage-asia-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · AI Listing</div>
+    <h3>DeepSeek seeks $250 billion IPO valuation in Shanghai listing</h3>
+    <p>Chinese AI startup DeepSeek is seeking an IPO valuation of around $250 billion in a Shanghai listing planned for early February, Reuters exclusively reported on Thursday. That is around a sixth of Anthropic's recent IPO valuation, but would signal a huge vote of confidence in the AI sector globally and in particular in China. DeepSeek was valued at around $90 billion after a funding round that concluded as recently as October, almost double the valuation implied in a June funding round. Analysts will watch what it says about Chinese AI and open-source models and Shanghai's status as a capital market hub; February is a long way away, so the figure will likely change, and restrictions on US investors remain an open question.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · AI Chips</div>
+    <h3>Nvidia filing calms restatement fears, but worries linger</h3>
+    <p>Nvidia's delayed quarterly filing eased a major investor concern by showing no restatements, but multiple federal probes, lawsuits and an internal investigation into CEO Jensen Huang's affairs continue to cloud the outlook, analysts said; shares were down about 4% in early Thursday trading. Wednesday's 10-Q disclosed "material weaknesses" in internal controls but said they did not result in a misstatement of previously issued reports. Nvidia received a grand jury subpoena in California in December 2025 about Singapore-based customer Megaspeed. It warned AI data center partners were struggling to raise capital and secure land and power, with maximum guarantee exposure rising $9.5 billion to $118 billion, as Nvidia-backed Nscale paused a West Virginia data center for Anthropic. Huang forfeited about $189 million in unvested stock and agreed to a $1 annual salary through fiscal 2028.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Chips</div>
+    <h3>Broadcom raises fiscal 2027 AI revenue forecast to $125 billion</h3>
+    <p>Broadcom raised its fiscal 2027 AI semiconductor revenue forecast on Wednesday to $125 billion from $115 billion, as demand for custom chips from major technology companies continued to outstrip its ability to supply them; shares rose about 3% in extended trading. "Demand for AI compute among our frontier model customers continues to exceed our ability to supply," CEO Hock Tan said. Broadcom expects to ship custom processors, known as XPUs, in high-volume production to four frontier AI model customers in fiscal 2027, with first-quarter AI semiconductor revenue of $26 billion. Quarterly AI revenue rose to $22.3 billion versus its $21.7 billion forecast; fourth-quarter revenue was $35.44 billion versus a $34.88 billion average estimate, and it forecast first-quarter revenue of about $38.7 billion versus $37.21 billion expected.</p>
+    <p class="src">Source: Reuters · <a href="https://wtbx.com/2026/12/09/broadcom-forecasts-first-quarter-revenue-above-estimates-on-ai-demand/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Export Controls</div>
+    <h3>Taiwan says it is in contact with Nvidia over review of deliveries</h3>
+    <p>Taiwan's economy ministry said on Thursday it was in contact with Nvidia after the company said it was reviewing some Taiwan deliveries of controlled products involving one customer and would self-report any violations. Nvidia made the announcement on Wednesday in a delayed quarterly report and did not name any Taiwanese companies. The ministry said a preliminary assessment suggested the case may be related to media reports that AI servers from a Taiwanese company were suspected of being transshipped to China via a third location. Gigabyte said last month it traced serial numbers of AI servers with banned Nvidia chips reportedly found in Shanghai to shipments to a Malaysian customer in late 2025, and said on Thursday it had received no Nvidia notice on export-control violations. Taiwan and the US have an export-control cooperation and information-sharing mechanism.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/taiwan-says-it-is-contact-with-nvidia-over-review-deliveries-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · AI in Practice</div>
+    <h3>AI is top challenge for law firms in 2027, new report says</h3>
+    <p>Law firm leaders expect the AI boom to shake up the billable hour and reshape attorney staffing by 2028, making the technology the industry's main challenge next year even as it promises great potential rewards, Citigroup and Hildebrandt Consulting said in a report released on Thursday with survey responses from dozens of the country's largest and midsize law firms. Sixty-seven percent of large firms surveyed anticipate proportionally fewer first-year associates in 2028 compared with 2025. Clients increasingly expect outside firms to use AI and lower fees; 48% of firms surveyed reported AI has already had some impact on pricing, and Seventy-five percent anticipate AI will affect the billable hour model by 2028. Large firms spent an average of 0.25% of revenue on AI technology and related staffing and consulting in 2025, averaging $5.57 million.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/ai-is-top-challenge-law-firms-2027-new-report-says-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 16 · Basketball</div>
+    <h3>NBA set for vote on $13 billion Las Vegas expansion bid</h3>
+    <p>The NBA expansion committee has recommended the group led by Walmart heir Nancy Walton Laurie and her husband Bill Laurie to bring a new team to Las Vegas, the Las Vegas Review-Journal reported on Thursday. The group reportedly would pay a combined $13 billion for the franchise and a new arena, with the league targeting the 2029-30 season for its debut; Mark Davis, owner of the Las Vegas Raiders and Las Vegas Aces, has joined. According to ESPN and The Athletic, the board of governors is unlikely to vote at its virtual meeting next Wednesday. The arena location has not been determined, and commissioner Adam Silver toured potential sites on Monday. The league has not added an expansion team since the Charlotte Bobcats became the 30th team in 2004.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/report-nba-set-vote-nancy-walton-lauries-13b-vegas-expansion-bid--flm-2026-12-10/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>16 stories in this edition, as of 07:30 Beijing time on December 11, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: the US funding deadline arrives at Friday midnight, Fed Governors Waller and Cook and Chicago Fed President Goolsbee speak, and the UK releases October GDP estimates.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 11, 2026 · Friday</span>
+        <span>No. 035 · 16 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 035</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>16 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月11日</strong>　星期五</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 16 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 周四</div><div class="val">-2.9%</div><div class="chg down">11板块全跌</div></div><div class="cell"><div class="label">道琼斯 · 周四</div><div class="val">-1,586点</div><div class="chg down">跌3.1%</div></div><div class="cell"><div class="label">纳斯达克 · 周四</div><div class="val">-3%</div><div class="chg down">较10月峰值跌逾15%</div></div><div class="cell"><div class="label">美元指数 · 周四</div><div class="val">21个月高点</div><div class="chg up">单日涨1%</div></div><div class="cell"><div class="label">美国原油期货 · 周四</div><div class="val">$81.47</div><div class="chg down">跌0.7%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 美联储与市场</div>
+      <h1>美股重挫近3% 美联储加息路径吓退投资者</h1>
+      <p class="deck">周四美国股市大幅下挫，标普500指数跌2.9%，道琼斯指数跌1586点、跌幅3.1%，纳斯达克指数跌3%，为近三周最差单日表现。此前一天美联储官员的利率预测中值显示明年将加息两次，高于9月时的零次，部分官员甚至预计三次；周四公布的11月消费者价格同比上涨3.7%，通胀降温幅度未超预期，利率期货显示1月加息概率约75%。标普500全部11个板块收跌，恐慌指数VIX飙升27%，该指数迎来1980年以来最差的12月开局。通胀已连续五年多高于美联储2%目标，更高借贷成本正挤压住房等利率敏感行业，11月房屋销售降至16年低点；英伟达支持的AI数据中心商Nscale暂停重大项目以筹资，又加剧了AI资本紧缩的担忧。这场抛售考验着持续四年的牛市能否扛住美联储的紧缩。</p>
+      <div class="byline"><span>来源 <b>华尔街日报</b></span></div>
+      <div class="lead-cols"><p>抛售的导火索是两天内接连到来的紧缩信号。周三美联储官员提交的利率预测显示，明年加息两次的中值预期已从9月的零次上调，部分官员预计三次，姿态比投资者预想更激进。周四的消费者价格报告显示整体物价同比上涨3.7%，通胀虽略有降温但未超过经济学家预期，利率期货显示美联储1月加息概率约75%，与周三基本持平。交易时段推进中抛售加深，投资者涌向美元等避险资产，美元触及2025年初以来最高水平。标普500全部11个板块收跌，零售、AI超大规模企业与银行股无一幸免，恐慌指数VIX飙升27%。
+
+各方反应凸显政策张力。美联储主席凯文·沃什周三被问及加息对股市的影响时表示，他“并不太关注股票市场本身”。特朗普总统周四下午在Truth Social发文称：“美联储理事会刚刚把股市打跌1500点，也就是2.3万亿美元。他们的利率政策太疯狂了！”投资者则担心美联储可能做过头，LVW Advisors联席首席投资官约瑟夫·扎皮亚说，人们担心加息“可能是一个政策错误”，不想在经济走弱时紧缩。
+
+抛售的另一重压力来自AI融资。英伟达支持的数据中心建设商Nscale周四表示暂停一个重大项目以争取融资，引发对AI生态资本紧缩将更广泛拖累项目、危及AI企业与云服务商数十亿美元协议的焦虑。纳斯达克综合指数已较10月峰值下跌逾15%，接近抹去全年涨幅。短端美债收益率自周三决议以来略有回落，显示债券市场并不认为美联储能在经济放缓下把利率推得太高。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.wsj.com/finance/stocks/wall-street-fears-markets-rally-will-be-collateral-damage-in-fed-inflation-fight-d75e5e31" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">联合国</div>
+        <h2 class="mini-head">安理会推迟秘书长人选民调 联合国或面临无首长局面</h2>
+        <p class="body-text">联合国安理会拟推迟周五的非正式民调，五名外交消息人士称，联合国逼近65多年来首次无在任首长。英国反对阿联酋外交官努赛贝出任，涉其国家在苏丹内战中的所谓角色；格林斯潘被美方称面临“难以克服的反对”。推迟也为下周一迈阿密G20领导层讨论留时间。古特雷斯任期12月31日结束，上次无首长是1961年哈马舍尔德坠机后。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/un-delay-poll-next-leader-britain-holds-firm-against-uae-candidate-sources-say-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">美国国会</div>
+        <h2 class="mini-head">美国国会僵局逼近周末政府停摆</h2>
+        <p class="body-text">分裂的美国国会周四逼近政府停摆，两党就延长拨款至周五午夜后僵持，这将是特朗普2025年1月重返白宫以来第四次部分停摆。众议院周三通过拨款延至3月19日的临时法案，参议院共和党人则推动涵盖农业、国防的更大法案，民主党投票阻止推进。卡点之一是民主党要求限制伊朗战争拨款；参议院版为联邦航空局增加125亿美元。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/divided-us-congress-lurches-toward-weekend-government-shutdown-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>美股重挫近3%：通胀3.7%与明年两次加息预期吓退投资者</li><li>联合国秘书长人选民调推迟，或现65多年来首次无首长</li><li>中央经济工作会议定调：保持适当赤字，货币适度宽松</li><li>DeepSeek寻求2500亿美元估值上海上市，博通上调AI预期</li><li>NBA拉斯维加斯扩军竞标达130亿美元，目标2029—30赛季</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">欧盟</div>
+        <h4>冯德莱恩称无意寻求第三个任期</h4>
+        <p class="body-text">欧盟委员会主席冯德莱恩周四表示无意寻求第三个任期，希望多陪子女和孙辈，她在布鲁塞尔Politico活动上如是说。她2019年12月首次出任主席，2024年开始第二个五年任期。此表态为欧盟未来领导层安排提前留出讨论空间。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/eu-commission-president-von-der-leyen-says-she-will-not-seek-third-term-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：美联储紧缩令全球市场承压，联合国秘书长人选僵局与美国国会停摆阴云同日发酵。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中国经济</div>
+    <h3>中央经济工作会议：保持适当赤字与支出水平</h3>
+    <p>据新华社周四报道，中国最高领导层在年度中央经济工作会议上誓言保持适当的财政赤字、债务和支出水平。会议纪要称将实施适度宽松货币政策与更加积极有效的财政政策。作为定调下一年经济工作的会议，这显示政策支持将延续，财政货币配合发力，后续具体措施值得关注。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/chinese-leaders-pledge-maintain-proper-levels-fiscal-deficit-spending-agenda-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中美贸易</div>
+    <h3>特朗普称美国将延长与中国的贸易休战</h3>
+    <p>特朗普周四表示美国将延长对华贸易休战，两国领导人下周在佛罗里达G20第四次会面，休战1月10日到期。他说：“我们会延长的。”美方计划把对华新关税提至20%，叠加第一任期25%；协议若破裂可升至40%。美方已征12.5%反强迫劳动关税，距上限剩7.5%，双方还在推进削减各自300亿美元非战略进口关税。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/trump-says-us-will-extend-trade-truce-with-china-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 印度科技</div>
+    <h3>印度放弃强制WhatsApp绑定SIM卡计划</h3>
+    <p>政府信函显示，印度放弃要求WhatsApp等平台在SIM卡移除时停运的提案，显著稀释Meta反对的安全措施。电信部12月10日信函改为敦促“分级”步骤：可行范围内实施、协助用户、未绑定时显示提醒。政府此前称规则为遏制网络诈骗所需，WhatsApp与电信部未立即回应查询。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/india/india-drops-plan-mandating-whatsapp-other-apps-link-sim-card-or-app-will-stop-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 银行监管</div>
+    <h3>美联储分裂投票通过银行资本规则大改</h3>
+    <p>特朗普的共和党监管者周四给华尔街银行监管松绑，民主党反对却使规则面临未来被推翻风险。美联储七人理事会敲定2007—09年危机以来最大资本规则改革，三名民主党理事全反对，沃伦称“险胜的4比3投票”。新规使大银行资本减少约4.1%，逆转2023年拟增20%方案；库克称现行要求并未约束放贷。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/transactional/split-fed-vote-bank-capital-rules-could-make-them-democratic-target-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">4.1%</div><div class="small">新规下大银行资本降幅</div><div class="note">美联储以4比3险胜通过危机以来最大资本规则改革，2023年方案曾拟提高20%。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 外汇</div>
+    <h3>加元跌至20个月低点 美元受通胀数据提振</h3>
+    <p>加元周四跌至20个月低点，美国通胀数据强化美联储再加息押注。加元跌0.7%至1.4395，盘中触1.4402，为2025年4月以来最弱。美国11月物价环比降，但通胀仍高到不足以阻止2027年初再加息。美加央行周三均加息，市场预计加央行1月暂停于2.75%。美原油跌0.7%至81.47美元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/us/canadian-dollar-hits-20-month-low-us-inflation-data-boosts-greenback-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 能源</div>
+    <h3>俄东方石油货轮改道苏伊士运河驶向亚洲</h3>
+    <p>贸易商与航运数据显示，俄东方石油原油运输从北方海路改道绕欧洲经苏伊士运河。一艘11月装载约10万吨原油的油轮正驶向苏伊士，两名贸易商称最可能运往中国。俄9月开始冰级油轮装载，项目曾宣传日产200万桶、约占全球2%，由俄油主导，含13个油田、约500亿桶资源、790公里管道与100个储罐。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/energy/russian-vostok-oil-cargoes-switch-arctic-route-suez-voyage-asia-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · AI上市</div>
+    <h3>DeepSeek寻求2500亿美元估值上海上市</h3>
+    <p>路透社周四独家报道，DeepSeek寻求约2500亿美元IPO估值，计划明年2月初上海上市，约为Anthropic近期IPO估值六分之一，却显示对中国AI的信心。其10月融资后估值约900亿美元，近乎6月两倍。分析人士关注中国AI与开源模型及上海资本市场地位；2月尚远估值或变，美资能否入股成疑。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · AI芯片</div>
+    <h3>英伟达延迟财报消除重述担忧 忧虑仍存</h3>
+    <p>英伟达延迟季报无财务重述，缓解投资者担忧，但联邦调查、诉讼及黄仁勋绯闻内调仍压前景，股价周四盘初跌约4%。10-Q披露内控“重大弱点”但未致误报；2025年12月大陪审团传票涉Megaspeed。公司警告伙伴难筹资及获土地电力，担保敞口增95亿至1180亿美元，Nscale暂停西弗吉尼亚项目。黄仁勋放弃约1.89亿美元股票，年薪1美元至2028财年。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/nvidia-filing-calms-investor-fears-over-restatement-worries-linger-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI芯片</div>
+    <h3>博通上调2027财年AI收入预期至1250亿美元</h3>
+    <p>博通周三将2027财年AI半导体收入预期由1150亿上调至1250亿美元，定制芯片需求超过供应，股价盘后涨约3%。陈福阳称前沿客户AI算力需求仍超供应。公司预计向四家前沿客户量产XPU，一季度AI收入260亿美元；当季AI收入223亿，高于217亿预期，营收354.4亿超预期，一季度预期387亿。</p>
+    <p class="src">来源：路透社 · <a href="https://wtbx.com/2026/12/09/broadcom-forecasts-first-quarter-revenue-above-estimates-on-ai-demand/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 出口管制</div>
+    <h3>台湾称正与英伟达联系审查交付事宜</h3>
+    <p>台湾经济部门周四称正与英伟达联系，此前英伟达称审查涉及一家客户的部分台湾受管制交付并将自报违规，未点名台企。部门初步评估或与台企AI服务器被疑经第三地转运中国报道有关。技嘉上月追踪上海发现的禁用芯片服务器序列号至2025年底马来西亚客户发货，周四称未收到违规通知。台美已有出口管制合作机制。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/taiwan-says-it-is-contact-with-nvidia-over-review-deliveries-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · AI应用</div>
+    <h3>报告：AI成律所2027年头号挑战</h3>
+    <p>花旗与Hildebrandt周四报告称，律所预计AI将在2028年前动摇按时计费并重塑人员配置，成为明年头号挑战。67%大型律所预计2028年一年级律师比例低于2025年；48%称AI已影响定价，75%预计2028年前影响计费模式。大型律所2025年平均投入收入0.25%于AI，平均557万美元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/ai-is-top-challenge-law-firms-2027-new-report-says-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 16 条 · 篮球</div>
+    <h3>NBA拉斯维加斯扩军竞标达130亿美元</h3>
+    <p>《拉斯维加斯评论报》周四报道，NBA扩军委员会推荐沃尔顿·劳里夫妇集团在拉斯维加斯建队，拟为球队与新球馆付130亿美元，目标2029—30赛季首秀，马克·戴维斯已加入。理事会下周三虚拟会议料不投票，球馆地点未定，萧华周一考察选址。联盟自2004年第30队夏洛特山猫后未扩军。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/report-nba-set-vote-nancy-walton-lauries-13b-vegas-expansion-bid--flm-2026-12-10/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 16 条，截至北京时间2026年12月11日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注：美国政府拨款周五午夜期限临近，美联储理事沃勒、库克与芝加哥联储主席古尔斯比将发表讲话，英国还将公布10月GDP估值。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月11日 · 星期五</span>
+        <span>第 035 期 · 共 16 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
