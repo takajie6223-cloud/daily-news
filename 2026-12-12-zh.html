@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月12日 · 第 036 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 036</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>16 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 12, 2026</strong> &nbsp;·&nbsp; Saturday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>16 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Friday close</div><div class="val">7,066.17</div><div class="chg up">up 0.28%</div></div><div class="cell"><div class="label">Nasdaq Composite · Friday close</div><div class="val">23,587.96</div><div class="chg up">up 1.09%</div></div><div class="cell"><div class="label">Dow Jones Industrial Average · Friday close</div><div class="val">48,993.88</div><div class="chg down">down 0.31%</div></div><div class="cell"><div class="label">Brent crude · Friday 11:40 GMT</div><div class="val">$85.38/barrel</div><div class="chg down">down 5.3%</div></div><div class="cell"><div class="label">Nvidia · Friday</div><div class="val">up 1.4%</div><div class="chg up">down more than 8% for the week</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · Ukraine Ceasefire</div>
+      <h1>Trump Says Putin Agreed to Two Holiday Ceasefires as Russia and Ukraine Plan 3,404-Prisoner Exchange</h1>
+      <p class="deck">U.S. President Donald Trump said on Friday that Russian President Vladimir Putin had agreed to two holiday ceasefires in the war in Ukraine, running from December 31 through January 2 and from January 6 to January 8, covering the New Year period and Orthodox Christmas on January 7, while a further pause from December 24 to December 26 is being considered by both sides. Trump also announced a prisoner swap involving 3,404 people, with equal numbers coming from each country. Ukrainian President Volodymyr Zelensky, after a 50-minute phone call with Trump and senior U.S. officials, backed the attempt to broker a ceasefire and said Ukraine would really like to avoid having to return to war after the truce. If the arrangement holds, it would be a rare sign of de-escalation as the war approaches its five-year mark in February and could open a window for negotiations in the New Year, yet deadly attacks in Zaporizhzhia and Kyiv on the very day of the announcement underline how fragile any pause will be and why its real restraining force remains to be tested on the ground.</p>
+      <div class="byline"><span>Source <b>The Wall Street Journal · Reuters</b></span></div>
+      <div class="lead-cols"><p>The timing of the pauses is tied directly to the two countries' holiday calendars. Russian Orthodox Christmas falls on January 7, while Ukraine celebrates Christmas on December 25, which is why a third ceasefire covering December 24 to December 26 has been proposed separately and is still being considered by both sides. Trump said he hoped the people of Russia and Ukraine would be able to welcome the New Year and celebrate Orthodox Christmas in peace, and that the momentum could usher in a new era of peace, stability and prosperity for Russia, Ukraine, Europe and the entire world. Putin confirmed the call and said Trump had agreed to release Mikhail Akinchenko, a reporter for state-run Channel One held in immigration detention, as part of the deal, adding a concrete humanitarian element to the announcement.
+
+Yet the day of the announcement was far from quiet on the ground. Earlier in the day, Russia struck two buses in the city of Zaporizhzhia, killing at least 25 people and injuring more than 20, and a car bomb in central Kyiv killed a senior Ukrainian army commander and three other people in what Ukrainian officials said was a Russian assassination operation. Those attacks followed an escalation of bombings and drone strikes against Ukraine that threatens to plunge the country deeper into darkness during a brutal winter. Zelensky touted the largest prisoner exchange of the war while also accusing the United States of not wanting Ukraine to win, citing a lack of American intelligence support and delays in shipments of air defenses. Whether the ceasefires move from paper to the front line, and whether the prisoner exchange is completed as announced, will determine whether this diplomatic push becomes a turning point or only a brief interlude.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.wsj.com/world/trump-announces-ukraine-ceasefire-over-russias-christmas-after-putin-call-17106290" target="_blank" rel="noopener noreferrer">Read original →</a> · <a class="readmore" href="https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Israel Politics</div>
+        <h2 class="mini-head">Eisenkot Meets Netanyahu on First Day in Power, Vows to Bolster Israel's Military</h2>
+        <p class="body-text">Prime Minister Gadi Eisenkot spent his first full day in office on Friday at a memorial for his son killed in Gaza and met predecessor Benjamin Netanyahu. He took power Thursday night after parliament approved his minority coalition of right-wing, ultra-Orthodox, centrist and left-wing factions. Eisenkot, 66, vowed to expand the military and reservist ranks and held a two-hour handover meeting. The change capped four weeks of post-election negotiations and could shift policy on Iran and the Palestinians.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Gaza War</div>
+        <h2 class="mini-head">Israeli Strikes in Gaza Kill at Least 10, Including Palestinian Basketball Player</h2>
+        <p class="body-text">Israeli airstrikes killed at least 10 people across Gaza on Friday, including Palestinian basketball player Musa Khaled Musa in the Maghazi refugee camp, Palestinian health officials said. The Palestine Olympic Committee said 1,023 people from Palestinian sporting, youth and scouting movements have been killed since the war began. Israel's military did not immediately comment. The strikes came as Eisenkot was sworn in; more than 1,700 Palestinians and 5 Israeli soldiers have died since the October 2025 ceasefire.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/palestinian-basketball-player-among-10-killed-israeli-strikes-gaza-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Trump says Putin agreed to two holiday ceasefires and a 3,404-prisoner exchange, with Zelensky backing the plan.</li><li>Israel's new prime minister Eisenkot meets Netanyahu on his first day and vows to expand the military, as Gaza strikes kill at least 10.</li><li>Japan sets a five-year 66.3 trillion yen defence plan, while China's three exchanges issue bond-financing guidelines for developers.</li><li>Chip stocks rebound Friday and lift the Nasdaq 1.09%, but the major indexes still fall about 3% for the week as Brent settles down 6%.</li><li>DeepSeek reportedly targets a $250 billion Shanghai listing valuation, and Broadcom raises its fiscal 2027 AI revenue forecast to $125 billion.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Iran Energy</div>
+        <h4>Iran Announces Second Saturday Shutdown to Face Gas Shortages and Flu Spread</h4>
+        <p class="body-text">Iran will close public institutions and schools on Saturday, after similar closures on Wednesday, to curb gas use and control influenza amid shortages worsened by war damage and U.S. sanctions. The government spokesperson said a 20% cut in energy consumption was needed to prevent disruptions, especially in the north. Schools in Tehran and most provinces will teach online until December 21. The national gas company blamed damage to four processing plants in the war with the U.S. and Israel.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/iran-announces-second-shutdown-saturday-face-gas-shortages-flu-spread-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: a Ukraine holiday ceasefire and prisoner exchange lead the page, Israel completes a change of government while Gaza airstrikes continue, and Iran shuts institutions again over gas shortages, leaving turning points and risks side by side.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · Japan Defence</div>
+    <h3>Japan Sets $410 Billion Defence Plan as U.S. Presses Allies for More</h3>
+    <p>Japan will spend 66.3 trillion yen ($410 billion) on its military over five years, up 54% from the previous plan but short of Washington's 3.5% of GDP target for allies. Average annual spending of 13.3 trillion yen equals about 1.9% of projected GDP this fiscal year. The figure followed weeks of wrangling between defence officials and the finance ministry. Japan also plans larger munitions stocks, military drones and artificial intelligence to counter China's growing military might.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/japan-sets-410-billion-defence-plan-us-presses-allies-more-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · China Property</div>
+    <h3>China's Stock Exchanges Release Bond Financing Guidelines for Home Developers</h3>
+    <p>China's Beijing, Shanghai and Shenzhen exchanges issued guidelines Friday for developers raising bond funds, clarifying proceeds may fund project development and repay existing debt. Proceeds can build or acquire residential projects, repay project-related interest-bearing debt and replenish working capital, subject to a 20% cap. Developers issuing bonds to repay borrowing must disclose net profit, net assets and first- and second-tier city exposure; bonds over three years need instalment schedules leaving no more than 50% of principal at maturity.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/asia/chinas-stock-exchanges-release-bond-financing-guidelines-home-developers-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Autonomous Driving</div>
+    <h3>China's Momenta Joins Mercedes-Benz and LUMO to Launch Robolimousine Service in Abu Dhabi</h3>
+    <p>Chinese autonomous driving firm Momenta will partner with Mercedes-Benz and Abu Dhabi ride-hailing app LUMO to launch an autonomous luxury limousine service in the UAE capital, it said Friday. The three companies plan commercial operations in selected areas in the first half of 2027, using the Mercedes-Benz S-Class as the robotaxi platform with bookings through LUMO. Abu Dhabi's Integrated Transport Centre said pilot operations of the emirate's first such passenger service have begun under the partnership.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/chinas-momenta-joins-mercedes-benz-lumo-launch-robolimousine-service-abu-dhabi-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · U.S. Stocks</div>
+    <h3>Nasdaq and S&amp;P 500 End Higher With Pause in Tech Selling and Decline in Oil</h3>
+    <p>The Nasdaq Composite gained 253.62 points, or 1.09%, to 23,587.96 on Friday, the S&amp;P 500 rose 19.60 points, or 0.28%, to 7,066.17, and the Dow fell 154.71 points, or 0.31%, to 48,993.88. A chip rebound and falling oil lifted risk appetite, yet the S&amp;P 500 still fell about 3.2% for the week. Brent crude futures settled down 6%, while United Airlines finished up 10.8% as lower fuel costs eased concerns.</p>
+    <p class="src">Source: Reuters via SRN News · <a href="https://srnnews.com/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">1.09%</div><div class="small">Nasdaq Composite gain on Friday · closed at 23,587.96</div><div class="note">A chip-stock rebound lifted the Nasdaq and the S&amp;P 500 added 0.28%, but the major indexes still fell about 3% for the week as plunging oil lifted airlines.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Central Banks</div>
+    <h3>Fed's Waller Says He Supported Quarter-Point Hike as Projections Sent Hawkish Signal</h3>
+    <p>Fed Governor Christopher Waller said he backed this week's quarter-point hike rather than dissenting for more, because projections sent a hawkish message of two to three further hikes in 2027. Nine policymakers saw two hikes next year and 8 saw a further quarter-point rise. After more than 5 years missing its inflation target, the Fed cannot count on price shocks subsiding, Waller said, calling the December 8-9 projections the signal he needed.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/us/feds-waller-says-he-supported-quarter-point-hike-with-projections-sending-right-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · Fund Flows</div>
+    <h3>Global Equity Funds See Renewed Outflows on AI Concerns and Fed Rate Hike Bets</h3>
+    <p>Global equity funds saw net outflows of $7.31 billion in the week to December 9, the second outflow in three weeks, as investors withdrew $20.92 billion from U.S. equity funds. Nvidia's delayed filing and reports OpenAI missed internal revenue targets weighed on AI stocks. Goldman Sachs Asset Management said 2027 global AI capital expenditure should exceed $1.8 trillion with debt filling the gap, while investors parked $33.56 billion in money market funds.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/global-markets-flows-graphic-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · AI Listing</div>
+    <h3>DeepSeek Weighs $250 Billion IPO Valuation, Filing by Early February</h3>
+    <p>DeepSeek is seeking a valuation of around $250 billion in an IPO and aims to file for a Shanghai listing by early February, targeting February 6, people with knowledge said. That would be nearly triple its valuation of over 600 billion yuan ($90 billion) after raising over 100 billion yuan in October. A faster review could allow a STAR Market debut around mid-2027, though the timetable and valuation are not finalised.</p>
+    <p class="src">Source: Reuters via WTBX · <a href="https://wtbx.com/2026/12/10/exclusive-deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · AI Chips</div>
+    <h3>Broadcom Raises Fiscal 2027 AI Revenue Forecast to $125 Billion on Strong Chip Demand</h3>
+    <p>Broadcom raised its fiscal 2027 AI semiconductor revenue forecast to $125 billion from $115 billion as custom-chip demand from major tech firms outstripped supply. It expects high-volume XPU shipments to four frontier AI model customers in fiscal 2027 and first-quarter AI revenue of $26 billion. Quarterly AI revenue rose to $22.3 billion versus a $21.7 billion forecast, and fourth-quarter revenue of $35.44 billion beat the $34.88 billion analyst estimate.</p>
+    <p class="src">Source: Reuters via SRN News · <a href="https://srnnews.com/broadcom-forecasts-first-quarter-revenue-above-estimates-on-ai-demand/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Data Centers</div>
+    <h3>Dell Shares Slide as Nscale Financing Woes Put AI Data Center Project on Hold</h3>
+    <p>Dell shares fell 7% Friday on exposure to Nvidia-backed Nscale, which paused its West Virginia data center amid financing challenges. Dell supplies servers and networking gear, with equipment leases involving about $2.54 billion in initial-term rent. Nscale said it paused the Monarch Compute Campus to secure financing and denied considering a site sale. The 8-gigawatt project, with over $69 billion in planned investment, should resume once financing closes in the first quarter of 2027.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/dell-shares-slide-nscale-financing-woes-put-ai-data-center-project-hold-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Capital</div>
+    <h3>Anthropic Headlines Slimmed-Down Russell Indexes Reshuffle</h3>
+    <p>Anthropic will join the FTSE Russell indexes after Friday's close, the first time in over three decades Russell has reconstituted more than once in a year. About $12.5 trillion is benchmarked to Russell, with reconstitution-day trade estimated at $88 billion versus $150 billion in June. Anthropic's entry was delayed after its November 19 debut over Thanksgiving timing and liquidity concerns; its style classification is 100% growth, with heavy closing volume expected.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/europe/anthropic-headlines-slimmed-down-russell-indexes-reshuffle-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · AI Regulation</div>
+    <h3>Funding Bill Would Give Trump Control Over U.S. Copyright Office in Potential Boon for AI Firms</h3>
+    <p>A U.S. funding-bill provision would let the president appoint the Copyright Office director, potentially clearing Trump to replace Shira Perlmutter and paving the way for AI-friendly copyright policy. Perlmutter remains in post despite a nearly 19-month removal campaign; her office's May 2025 report said AI training on copyrighted works may not always be legal. The office is monitoring the stopgap bill meant to avert a Saturday shutdown as the Senate moves to pass it.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/potential-boon-ai-firms-funding-bill-would-give-trump-control-over-us-copyright-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 16 · Sports Media</div>
+    <h3>Netflix Wins Rights to Stream FIFA World Cup, Report Says</h3>
+    <p>Netflix won the rights to stream the next two FIFA World Cup tournaments in a deal valued at $3.75 billion to $4 billion, The New York Post reported on Friday citing sources familiar with the matter. The report covers the next two tournaments but gives a valuation range rather than a single confirmed price. If confirmed, the World Cup would move further toward streaming platforms and Netflix would extend into top-tier live sports; the report rests on sources familiar with the matter, with deal details still to be disclosed.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/media-telecom/netflix-wins-rights-stream-fifa-world-cup-ny-post-reports-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>16 stories in this edition, as of 07:30 Beijing time on December 12, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>To watch next week: the European Central Bank, the Bank of Japan and the Bank of England will deliver rate decisions with further tightening expected, earnings from Oracle and Micron will test the health of the AI boom, and the G20 summit in Miami may feature a Trump-Xi meeting on the sidelines.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 12, 2026 · Saturday</span>
+        <span>No. 036 · 16 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 036</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>16 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月12日</strong>　星期六</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 16 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 周五收盘</div><div class="val">7,066.17</div><div class="chg up">涨0.28%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 周五收盘</div><div class="val">23,587.96</div><div class="chg up">涨1.09%</div></div><div class="cell"><div class="label">道琼斯工业指数 · 周五收盘</div><div class="val">48,993.88</div><div class="chg down">跌0.31%</div></div><div class="cell"><div class="label">布伦特原油 · 周五11:40 GMT</div><div class="val">$85.38/桶</div><div class="chg down">跌5.3%</div></div><div class="cell"><div class="label">英伟达 · 周五</div><div class="val">涨1.4%</div><div class="chg up">全周跌逾8%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 俄乌停火</div>
+      <h1>特朗普称普京同意两段节日停火，俄乌将交换3404名战俘</h1>
+      <p class="deck">美国总统特朗普周五表示，俄罗斯总统普京已同意在乌克兰战场实行两段节日停火：12月31日至1月2日、1月6日至1月8日，覆盖新年与1月7日的东正教圣诞节；双方还在考虑12月24日至26日的第三段停火。特朗普同时宣布一项涉及3404人的战俘交换，两国人数相等。乌克兰总统泽连斯基与特朗普通话50分钟后表示支持停火尝试，并称希望停火后不必重返战争。这项安排若能落实，将是俄乌战争接近五年之际罕见的降温信号，也为新年谈判留出窗口；但宣布当天，扎波罗热与基辅仍发生致命袭击，停火的实际约束力仍待检验。</p>
+      <div class="byline"><span>来源 <b>华尔街日报 · 路透社</b></span></div>
+      <div class="lead-cols"><p>停火的时间安排与两国的节日历法直接相关。俄方东正教圣诞节在1月7日，乌克兰则在12月25日庆祝圣诞节，因此12月24日至26日的第三段停火被单独提出、尚在双方考虑之中。特朗普表示希望俄乌民众能在和平中迎接新年并庆祝东正教圣诞节，并希望以此势头在新年开启和平、稳定与繁荣的新阶段。普京方面确认了通话，并称特朗普同意释放被移民拘留的俄罗斯第一频道记者米哈伊尔·阿金琴科，作为协议的一部分。
+
+然而，宣布当天的前线与后方并不平静。俄罗斯当天袭击了扎波罗热市的两辆巴士，造成至少25人死亡、20多人受伤；基辅市中心一枚汽车炸弹还炸死一名乌克兰高级陆军指挥官和另外三人，乌方称这是俄方的暗杀行动。袭击此前已呈升级之势，轰炸与无人机打击威胁让乌克兰在严冬中陷入更深的黑暗。泽连斯基一方面称此次战俘交换为战争中最大规模的一次，一方面也指责美国不愿让乌克兰获胜，提到美方情报支持不足与防空系统交付延迟。停火能否从纸面走向前线、战俘交换能否顺利完成，将决定这轮外交努力是转折点还是短暂插曲。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.wsj.com/world/trump-announces-ukraine-ceasefire-over-russias-christmas-after-putin-call-17106290" target="_blank" rel="noopener noreferrer">阅读原文 →</a> · <a class="readmore" href="https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">以色列政局</div>
+        <h2 class="mini-head">艾森科特上任首日会见内塔尼亚胡，誓言扩充以色列军力</h2>
+        <p class="body-text">以色列新总理艾森科特周五上任首日出席阵亡儿子的纪念活动，并会见前任内塔尼亚胡。他周四晚经议会批准组建由右翼、极端正统派、中间派与左翼组成的少数派联盟后掌权。66岁的艾森科特誓言扩充军队与预备役，并与内塔尼亚胡举行两小时交接会谈。此次更替结束了10月大选后四周组阁谈判，可能改变以色列对伊朗与巴勒斯坦问题的政策。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">加沙战事</div>
+        <h2 class="mini-head">以色列空袭加沙至少10人死亡，包括巴勒斯坦男篮国手</h2>
+        <p class="body-text">巴勒斯坦卫生官员称，以色列周五在加沙多地空袭造成至少10人死亡，包括在迈加齐难民营丧生的男篮国手穆萨。巴勒斯坦奥委会称，战争以来加沙体育、青年与童军相关人员死亡已达1023人。以军未立即置评。袭击发生在艾森科特宣誓就任当天；自2025年10月停火以来，已有1700多名巴勒斯坦人与5名以色列士兵丧生。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/palestinian-basketball-player-among-10-killed-israeli-strikes-gaza-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>特朗普称普京同意两段节日停火，俄乌将交换3404名战俘，泽连斯基表示支持。</li><li>以色列新总理艾森科特上任首日会见内塔尼亚胡，誓言扩充军力；同日加沙空袭至少10人死亡。</li><li>日本公布五年66.3万亿日元防卫计划，中国三大交易所发布房企债券融资指引。</li><li>美股周五芯片股反弹、纳指涨1.09%，但三大指数全周仍跌约3%，布伦特原油结算价跌6%。</li><li>DeepSeek据报瞄准2500亿美元估值赴上海上市，博通上调2027财年AI收入预期至1250亿美元。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">伊朗能源</div>
+        <h4>伊朗周六再度停工停课，应对天然气短缺与流感扩散</h4>
+        <p class="body-text">伊朗宣布周六关闭公共机构与学校，为继周三后的第二次停工停课，以减少天然气消耗并控制流感扩散；该国天然气短缺因战争破坏与美国制裁加剧。政府发言人称需削减20%能源消耗以防供应中断，北部尤其紧迫。德黑兰及多数省份学校将停课并线上教学至12月21日。国家天然气公司称，与美以战争中四座处理厂受损加剧了短缺。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/iran-announces-second-shutdown-saturday-face-gas-shortages-flu-spread-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：俄乌节日停火与战俘交换成为头条，以色列完成政权交替而加沙空袭未停，伊朗则因天然气短缺再度停工停课，中东与欧洲两条战线同日出现转折与风险。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 日本防卫</div>
+    <h3>日本公布五年66.3万亿日元防卫计划，仍低于美国所求水平</h3>
+    <p>日本周五宣布未来五年投入66.3万亿日元（约4100亿美元）军费，较上一计划增加54%，但低于华盛顿要求盟友达到的占国内生产总值3.5%。年均开支13.3万亿日元，约占本财年预计国内生产总值的1.9%。日本还计划扩充弹药库存、引进军用无人机并应用人工智能，以应对中国军力增长。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/japan-sets-410-billion-defence-plan-us-presses-allies-more-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中国地产</div>
+    <h3>中国三大交易所发布房企债券融资指引，明确资金用途</h3>
+    <p>北京、上海与深圳三大交易所周五发布房企债券融资指引，明确募集资金可用于项目开发与偿还现有债务。资金可用于建设或收购住宅项目、偿还项目相关有息债务及补充营运资金，其中补充营运资金上限为20%。拟发债偿还存量借款的房企须披露净利润、净资产及一二线城市业务占比；期限逾三年的债券须分期偿还，确保到期未偿本金不超过50%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/asia/chinas-stock-exchanges-release-bond-financing-guidelines-home-developers-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 自动驾驶</div>
+    <h3>中国Momenta携手奔驰与LUMO，在阿布扎比推自动驾驶豪华接送</h3>
+    <p>中国自动驾驶公司Momenta周五表示，将与梅赛德斯-奔驰及阿布扎比网约车应用LUMO合作，在阿联酋首都推出自动驾驶豪华接送服务。三方计划2027年上半年在阿布扎比选定区域商业运营，采用奔驰S级为自动驾驶平台，乘客可通过LUMO应用订车。阿布扎比综合交通中心称，已启动该酋长国首个自动驾驶豪华客运服务的试点运营。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/chinas-momenta-joins-mercedes-benz-lumo-launch-robolimousine-service-abu-dhabi-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股收盘</div>
+    <h3>纳指与标普500周五收高，芯片股反弹而油价大跌</h3>
+    <p>纳指涨253.62点、涨幅1.09%，收于23587.96点；标普500涨19.60点、涨幅0.28%，收于7066.17点；道指跌154.71点、跌幅0.31%，收于48993.88点。芯片股反弹与油价下跌提振风险偏好，但全周标普500仍跌约3.2%。布伦特原油期货结算价跌6%，联合航空股价涨10.8%。</p>
+    <p class="src">来源：路透社（经SRN News转载） · <a href="https://srnnews.com/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">1.09%</div><div class="small">纳斯达克综合指数周五涨幅 · 收于23,587.96点</div><div class="note">芯片股反弹推高纳指，标普500涨0.28%，但三大指数全周仍跌约3%，油价大跌则提振航空股。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 就业与央行</div>
+    <h3>沃勒称支持美联储加息四分之一个百分点，预测释放鹰派信号</h3>
+    <p>美联储理事沃勒周五称，他支持本周加息四分之一个百分点而非以更大幅度异议，因为利率预测释放了足够鹰派的信号，指向2027年再加息两到三次。9名决策者预计明年加息两次，另有8人预计再上调四分之一个百分点。沃勒称美联储五年多来未达通胀目标，不能指望价格冲击自行消退，12月8日至9日会议的预测正是他希望看到的。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/us/feds-waller-says-he-supported-quarter-point-hike-with-projections-sending-right-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 资金流向</div>
+    <h3>全球股票基金再度流出73.1亿美元，AI担忧与加息预期压制情绪</h3>
+    <p>截至12月9日一周，全球股票基金净流出73.1亿美元，为三周内第二次流出，其中美国股票基金被撤资209.2亿美元。英伟达延迟提交季度文件与OpenAI收入未达目标的报道拖累AI股票。高盛资产管理称2027年全球AI资本开支有望超过1.8万亿美元，债务正填补缺口；投资者向货币市场基金投入335.6亿美元避险。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/global-markets-flows-graphic-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · AI上市</div>
+    <h3>DeepSeek据报瞄准2500亿美元估值，拟2月初提交上海上市申请</h3>
+    <p>知情人士称，DeepSeek寻求在首次公开募股中实现约2500亿美元估值，计划明年2月初提交上海上市文件，目标2月6日前递交。该估值较其10月逾1000亿元融资后逾6000亿元人民币（约900亿美元）的估值增长近两倍。知情人士预计审查较快，有望2027年年中登陆科创板，但时间表与估值尚未最终确定。</p>
+    <p class="src">来源：路透社（经WTBX转载） · <a href="https://wtbx.com/2026/12/10/exclusive-deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · AI芯片</div>
+    <h3>博通上调2027财年AI半导体收入预期至1250亿美元</h3>
+    <p>博通将2027财年AI半导体收入预期从1150亿美元上调至1250亿美元，因定制芯片需求超过供应能力。预计2027财年向四家前沿AI模型客户大批量出货定制处理器，第一季度AI收入达260亿美元。其季度AI收入增至223亿美元，高于217亿美元预期；第四季度总收入354.4亿美元，高于预期的348.8亿美元。</p>
+    <p class="src">来源：路透社（经SRN News转载） · <a href="https://srnnews.com/broadcom-forecasts-first-quarter-revenue-above-estimates-on-ai-demand/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI数据中心</div>
+    <h3>Nscale融资受阻暂停数据中心建设，戴尔股价周五跌7%</h3>
+    <p>戴尔股价周五跌7%，因英伟达支持的Nscale面临融资挑战，已暂停西弗吉尼亚州数据中心建设。戴尔为Nscale供应服务器与网络设备，设备租赁涉及约25.4亿美元初始租期租金。Nscale称暂停建设以落实融资，并否认考虑出售地块；该项目规划8吉瓦算力、投资逾690亿美元，预计2027年第一季度融资完成后复工。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/dell-shares-slide-nscale-financing-woes-put-ai-data-center-project-hold-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI资本</div>
+    <h3>Anthropic将纳入罗素指数，罗素三十多年来首次一年内两次重构</h3>
+    <p>Anthropic将于周五收盘后加入富时罗素指数，为三十多年来罗素指数首次一年内重构超过一次。罗素指数基准资产约12.5万亿美元，本次重构交易规模估计约880亿美元，低于6月的1500亿美元。Anthropic于11月19日上市后纳入曾因感恩节与流动性担忧推迟，风格分类为100%成长型。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/europe/anthropic-headlines-slimmed-down-russell-indexes-reshuffle-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · AI监管</div>
+    <h3>美国拨款法案拟让特朗普掌控版权局，或利好AI企业</h3>
+    <p>美国政府拨款法案一项条款拟赋予总统任命版权局局长的权力，可能让特朗普撤换局长珀尔穆特，为更友善AI的版权政策铺路。珀尔穆特尽管政府近19个月试图免职仍在任，其办公室2025年5月报告称AI训练使用受版权作品未必总是合法。版权局称正跟进法案；该临时拨款法案旨在避免政府周六停摆，参议院正推动通过。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/potential-boon-ai-firms-funding-bill-would-give-trump-control-over-us-copyright-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 16 条 · 体育传媒</div>
+    <h3>据报Netflix赢得未来两届世界杯流媒体转播权，交易价值约37.5亿至40亿美元</h3>
+    <p>《纽约邮报》周五援引知情人士报道，Netflix赢得未来两届世界杯流媒体转播权，交易价值37.5亿至40亿美元。报道涵盖接下来两届赛事，但只给出价值区间、未给出单一确认价格。若交易属实，世界杯将进一步转向流媒体平台，Netflix也将扩展到顶级体育直播；该报道以知情人士为消息来源，交易细节仍待进一步披露。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/media-telecom/netflix-wins-rights-stream-fifa-world-cup-ny-post-reports-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 16 条，截至北京时间2026年12月12日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>下周值得跟踪：欧洲央行、日本央行与英格兰银行将相继公布利率决定，市场预期进一步收紧；甲骨文与美光的财报将检验AI景气，迈阿密G20峰会期间还可能出现特朗普与习近平的场边会晤。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月12日 · 星期六</span>
+        <span>第 036 期 · 共 16 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
