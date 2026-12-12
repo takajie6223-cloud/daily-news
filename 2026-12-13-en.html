@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 13, 2026 · No. 037</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 037</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>15 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 13, 2026</strong> &nbsp;·&nbsp; Sunday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>15 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Friday close</div><div class="val">7,066.17</div><div class="chg up">Up 0.28%, down 3.16% on week</div></div><div class="cell"><div class="label">Nasdaq Composite · Friday close</div><div class="val">23,587.96</div><div class="chg up">Up 1.09%</div></div><div class="cell"><div class="label">Brent crude · Friday settlement</div><div class="val">$84.77/barrel</div><div class="chg down">Down 6%, lowest since August</div></div><div class="cell"><div class="label">Gold futures · Friday afternoon</div><div class="val">About $3,753/oz</div><div class="chg up">Up 0.20%</div></div><div class="cell"><div class="label">Dollar-yen · Friday</div><div class="val">161.20</div><div class="chg flat">Yen wobbles, Tokyo intervention worries rise</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · G20 and U.S.-China Ties</div>
+      <h1>Trump to Host Xi at G20 Dinner as Trade Truce Extension Looms</h1>
+      <p class="deck">The Group of 20 leaders' summit will take place on Monday and Tuesday at Trump National Doral Miami, near Miami, and U.S. President Donald Trump is scheduled to host Chinese President Xi Jinping for a small bilateral dinner on Tuesday night, their fourth meeting this year. The White House says no announcement on U.S.-China ties is expected after the dinner, but Trump has said he expects to extend the current trade truce, which limits the tariffs he has imposed on China during his second term to 20%, with the current terms ending on January 10. U.S. officials say China's stepped-up agricultural purchases and efforts to ensure the flow of critical minerals are reasons to extend the truce, and the two leaders are also likely to discuss artificial intelligence, economics and geopolitics in broad terms and take stock of the current trade deal. The meeting is therefore the summit's most closely watched diplomatic moment.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>White House spokeswoman Anna Kelly said Trump will hold bilateral meetings with Turkish President Tayyip Erdogan and Chinese President Xi Jinping during the two-day gathering at his Trump National Doral Miami golf resort near Miami. Another U.S. official said Trump and Xi were likely to discuss artificial intelligence, economics and geopolitics in broad terms, and take stock of the current trade deal. Trump has said he expects to extend the truce that is limiting U.S.-China tariffs imposed during his second term to 20%, but no giant negotiation was expected before the current terms end on January 10, the official added. Kelly said she expected that no announcement would be made after Trump's dinner on Tuesday with Xi, their fourth meeting this year, and that the two leaders will continue to set the tone for a fair and reciprocal economic relationship between the two countries.
+
+The dinner is aimed at paying Xi back for a friendly lunch the two leaders had in November, when Trump visited Shenzhen, China, for an Asia-Pacific summit. Friction remains, including over U.S. restrictions on exports of advanced AI chips made by Nvidia and other suppliers, as well as what Washington describes as Chinese industrial overcapacity, and rare earths in supply chains are among the topics. During the summit, Trump also plans to sign a trade agreement with Vietnam, and negotiators could announce substantial completion of a trade deal with India, a U.S. official said, adding that discussions will continue in coming days.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/china/trump-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says-2026-12-12/" target="_blank" rel="noopener noreferrer">Read original →</a> · <a class="readmore" href="https://www.reuters.com/world/us/trump-host-xi-for-dinner-end-g20-summit-2026-12-12/" target="_blank" rel="noopener noreferrer">Related report →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Serbia Blast</div>
+        <h2 class="mini-head">Blasts at Serbian Arms Plant Kill at Least 11, Injure More Than 1,600</h2>
+        <p class="body-text">Powerful blasts tore through a major Serbian explosives factory in Barič, a town of 6,600 on the outskirts of Belgrade, beginning at 3:40 a.m. local time on Saturday. Authorities reported at least 11 people killed and more than 1,600 injured and ordered the town evacuated. The plant has supplied Ukraine, and the disaster appears to be the biggest to hit Europe's armaments industry since Russia's full-scale invasion in 2022, with the death toll possibly rising.</p>
+        <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/world/europe/blasts-at-serbian-arms-plant-kill-seven-injure-more-than-1-300-662e497f" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Trump hosts Xi for dinner on Tuesday, with the U.S.-China trade truce likely to be extended.</li><li>Blasts at a Serbian arms plant kill at least 11 and injure more than 1,600.</li><li>China's Central Economic Work Conference puts domestic demand and employment first for 2027.</li><li>The Fed hikes unanimously as oil falls to its lowest since August.</li><li>AI financing worries mount as Chinese open-weight models gain share.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Red Sea</div>
+        <h4>Houthis Claim Attacks on Jeddah Port and Saudi Oil Pipeline</h4>
+        <p class="body-text">Yemen's Houthis said on Saturday they had carried out five operations against Saudi targets, including Jeddah's port and a pumping station on the kingdom's East-West oil pipeline, according to the group's military spokesperson. There was no immediate comment from Saudi Arabia. The pipeline transports crude from Saudi Arabia's eastern oilfields to the Red Sea port of Yanbu, bypassing the Strait of Hormuz, and the report did not confirm actual damage.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/yemens-houthis-claim-attacks-jeddah-port-saudi-oil-pipeline-2026-12-12/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: Washington and Beijing signal a trade-truce extension ahead of the G20, while a Serbian arms-plant disaster and reports on Ukraine peace talks add fresh uncertainty to European security.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 05 · China Economy</div>
+    <h3>China Puts Domestic Demand and Employment First for 2027</h3>
+    <p>China has laid out its economic priorities for 2027 in pursuit of innovation-driven, high-quality and sound development at the annual Central Economic Work Conference in Beijing, attended by Xi Jinping. For 2027, the meeting said it is essential to give priority to expanding domestic demand and putting employment first, and it called for better monitoring and assessment of the impact of artificial intelligence on employment and a more effective response. It also called for an employment-friendly development model and stable employment for key groups such as college graduates and migrant workers.</p>
+    <p class="src">Source: Xinhua · <a href="http://eng.mod.gov.cn/2025xb/N/T/16505139.html" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Japan Defence</div>
+    <h3>Japan Sets 66.3 Trillion Yen Five-Year Defence Plan, Up 54%</h3>
+    <p>Japan said on Friday it will spend 66.3 trillion yen ($410 billion) on its military over the next five years, up 54% from the previous plan but short of the 3.5% of GDP that Washington has asked its allies to spend on defence. Average annual spending of 13.3 trillion yen equals about 1.9% of Japan's projected GDP this fiscal year, and broader security spending will total around 90 trillion yen including the defence industry and civilian infrastructure. Prime Minister Sanae Takaichi accelerated the buildup after taking office last year and angered Beijing with remarks on Taiwan.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/japan-sets-410-billion-defence-plan-us-presses-allies-more-2026-12-11/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 07 · Federal Reserve</div>
+    <h3>Fed Raises Rates to 4.00%-4.25%, Signals More Hikes Next Year</h3>
+    <p>The Federal Reserve on Wednesday hiked interest rates by a quarter of a percentage point, pushing the central bank's overnight interest rate to the 4.00%-4.25% range in a unanimous decision, and signaled more increases next year. New projections show the Fed hiking rates by at least another half of a percentage point in 2027, and 8 of 18 officials see a third quarter-percentage-point increase over the year. Chairman Kevin Warsh said inflation is too high and bringing it down is the Fed's job, noting that 52% of the components of the Personal Consumption Expenditures Price Index were still rising at annual rates exceeding 3%, above the 2% target.</p>
+    <p class="src">Source: Reuters · <a href="https://wncy.com/2026/12/09/fed-raises-rates-by-quarter-percentage-point-sees-multiple-hikes-in-2027/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">4.00%–4.25%</div><div class="small">Overnight rate range after the Fed's hike</div><div class="note">The Fed unanimously raised rates by a quarter percentage point and signaled at least another half-point of hikes in 2027.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 08 · Oil Prices</div>
+    <h3>Oil Falls to Lowest Since August as Brent Settles at $84.77</h3>
+    <p>Crude oil futures fell to their lowest level since August on Friday, pressured by rising inventories and concerns about a slowing U.S. economy, while political developments in Israel and Washington raised the prospect of easing tensions with Iran. Brent crude futures settled at $84.77 a barrel, down $5.41, or 6%, and U.S. West Texas Intermediate crude finished at $77.20 a barrel, down $4.71, or 5.75%. In Israel, former army chief Gadi Eisenkot succeeded Benjamin Netanyahu as prime minister on Thursday.</p>
+    <p class="src">Source: Reuters via Euronext · <a href="https://live.euronext.com/en/financial-news/oil-falls-us-house-vote-curb-iran-war-netanyahu-departure" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 09 · Global Stocks</div>
+    <h3>AI Financing Worries Hit Stocks; KOSPI Drops 5.4%, Nikkei 3.8%</h3>
+    <p>Global stocks tumbled on Friday as renewed financing concerns shook the AI sector, triggering a rout in technology shares and driving investors to the safety of U.S. bonds. Nvidia-backed Nscale said on Wednesday it was pausing work at its West Virginia data centre while it sought financing, exacerbating fears about the durability and profitability of the AI trade. South Korea's tech-heavy KOSPI dropped 5.4% while Japan's Nikkei lost 3.8%, leaving MSCI's broadest index of Asia-Pacific shares down more than 3%, and the yen wobbled at 161.20 per U.S. dollar.</p>
+    <p class="src">Source: Reuters · <a href="https://wtbx.com/2026/12/10/stocks-slide-on-ai-financing-worries-bonds-and-dollar-gain/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · AI Financing</div>
+    <h3>Anthropic's West Virginia Data Center Pauses as AI Credit Strain Emerges</h3>
+    <p>A mammoth AI data-center project in West Virginia for Anthropic is on pause, Nvidia is getting choosier about which players it supports, initial public offerings for high-profile names in the AI trade have been delayed, and indicators suggest some of the riskiest neocloud companies could default on their debt. At the Monarch Compute Campus, Anthropic had agreed to spend up to $45 billion to access Nvidia chips from Nscale in the coming years. The U.K. company needs Nvidia's backstop to raise broader project financing to help cover the roughly $10.5 billion in expected construction costs.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/tech/ai/the-warnings-signs-flashing-red-about-americas-unprecedented-bet-on-ai-63324a4b" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · Open Models</div>
+    <h3>Cheap Chinese Open-Weight Models Take Share From OpenAI and Anthropic</h3>
+    <p>AI marketplace OpenRouter allows more than 15 million developers and companies across the world to access different AI models, and research just released by the company shows that, while overall artificial-intelligence use is booming, U.S. AI labs went from dominating the share of tokens used to being a minority of it. At the start of 2025, about 80% of tokens flowing through OpenRouter were for closed-weight models like Anthropic's Claude, OpenAI's ChatGPT and SpaceX's Grok, while the remaining 20% were for open-weight models, primarily from Chinese companies such as DeepSeek, Moonshot and Alibaba. By November, the ratio had completely flipped.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/tech/ai/openai-anthropic-china-ai-model-competition-7ae7665b" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · AI Models</div>
+    <h3>OpenAI Releases GPT-6.3 Astra, Tripling Usage Limits</h3>
+    <p>OpenAI released GPT-6.3 Astra, a new artificial-intelligence model it said outperforms other leading models on most benchmarks at a lower cost. The AI lab said it is tripling usage limits for the new model compared with GPT-6.2 Astra for subscribers to its ChatGPT Plus, Pro and Business plans, and it is also increasing the service speed of its API by 25%. GPT-6.3 is priced the same as its predecessor and is OpenAI's first model that can directly perceive motion and sound.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/tech/ai/openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-revenue-push-02b055e9" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · AI and Math</div>
+    <h3>AI Tackles Long-Standing Math Problems, Reshaping the Field</h3>
+    <p>In May, an OpenAI model solved an 80-year-old mathematical puzzle known as the planar unit distance problem. In September, another model cracked the Navier-Stokes existence and smoothness problem, one of seven Millennium Prize Problems carrying $1 million rewards. In October, OpenAI released more than 300 new mathematical findings in a single day, and the following month a mathematician at Anthropic, working with the company's Claude chatbot, announced a proof of the Riemann hypothesis, a celebrated problem concerning the distribution of prime numbers.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-2026-12-12/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Funding</div>
+    <h3>Jeff Dean's Discovery Loop Closes $1.2 Billion Seed Round</h3>
+    <p>AI startup Discovery Loop, co-founded by former Google chief scientist Jeff Dean, has closed a $1.2 billion seed round led by Radical Ventures and Khosla Ventures. Lightspeed, Kleiner Perkins, Doerr Capital and Alphabet also participated, along with more than 200 individual investors. Discovery Loop said it has run more than 5,000 automated improvement loops, in which AI agents work to improve its models and infrastructure, and the founding team now has 43 people.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/technology/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-12-billion-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 15 · NBA Cup</div>
+    <h3>Celtics Beat Spurs 94-84 to Win NBA Cup</h3>
+    <p>The Boston Celtics lifted their first trophy of the season on Friday night, beating the San Antonio Spurs in the NBA Cup final, 94-84. George led Boston with 22 points, and the Celtics held San Antonio to just 84 points, nine fewer than their season low, while making 15 3-pointers. Boston has sprinted to a 16-8 record, the second-best in the Eastern Conference, Tatum is averaging 26.3 points per game, and Boston boasts the second-stingiest defense in the entire league.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/sports/basketball/nba-cup-celtics-spurs-27b4578a" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>15 stories in this edition, as of 07:30 Beijing time on December 13, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Coming next: the G20 leaders' summit opens Monday in Miami with trade, energy and AI regulation atop the agenda, and Oracle reports earnings on Monday afternoon.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 13, 2026 · Sunday</span>
+        <span>No. 037 · 15 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 037</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>15 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月13日</strong>　星期日</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 15 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500指数 · 周五收盘</div><div class="val">7,066.17</div><div class="chg up">涨0.28%，本周跌3.16%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 周五收盘</div><div class="val">23,587.96</div><div class="chg up">涨1.09%</div></div><div class="cell"><div class="label">布伦特原油 · 周五结算</div><div class="val">$84.77/桶</div><div class="chg down">跌6%，8月以来最低</div></div><div class="cell"><div class="label">黄金期货 · 周五午后</div><div class="val">约$3,753/盎司</div><div class="chg up">涨0.20%</div></div><div class="cell"><div class="label">美元兑日元 · 周五</div><div class="val">161.20</div><div class="chg flat">日元徘徊，东京干预担忧升温</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · G20与中美关系</div>
+      <h1>特朗普将在G20晚宴会晤习近平，贸易休战有望延长</h1>
+      <p class="deck">二十国集团领导人峰会将于周一至周二在迈阿密附近的特朗普国家多拉尔高尔夫度假村举行，美国总统特朗普定于周二晚与中国国家主席习近平共进小型双边晚宴，这是两人今年第四次会面。白宫表示预计晚宴后不会发布中美关系方面的公告，但特朗普已表明预计延长现行贸易休战；该休战把他第二任期内对华关税限制在20%，现行条款将于1月10日到期。美方官员称，中国增加农产品采购并确保关键矿物流动，是延长休战的理由；双方还可能广泛讨论人工智能、经济与地缘政治，并盘点现行贸易协议。此次会晤因此成为峰会最受关注的外交节点。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>白宫发言人安娜·凯利表示，特朗普将在为期两天的峰会期间分别会见土耳其总统埃尔多安和习近平；另一名美国官员说，两位领导人可能讨论人工智能、经济和地缘政治，并盘点现行贸易协议。特朗普预计延长贸易休战，但官员称不预计在1月10日到期前进行“大型谈判”。
+
+晚宴也被视为回请习近平今年11月在深圳亚太峰会期间为特朗普举行的友好午餐。摩擦点依然存在，包括美国限制英伟达等供应商的先进人工智能芯片出口，以及华盛顿所称的中国工业产能过剩；供应链中的稀土也是议题之一。峰会期间，特朗普还计划与越南签署贸易协议，与印度的协议也可能宣布“实质完成”。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/china/trump-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says-2026-12-12/" target="_blank" rel="noopener noreferrer">阅读原文 →</a> · <a class="readmore" href="https://www.reuters.com/world/us/trump-host-xi-for-dinner-end-g20-summit-2026-12-12/" target="_blank" rel="noopener noreferrer">相关报道 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">塞尔维亚爆炸</div>
+        <h2 class="mini-head">塞尔维亚军工厂爆炸至少11人死亡、逾1,600人受伤</h2>
+        <p class="body-text">塞尔维亚首都贝尔格莱德郊外巴里奇一家国有炸药厂周六凌晨3时40分起发生连环爆炸，当局报告至少11人死亡、逾1,600人受伤，并下令疏散这个人口6,600的小镇。该厂曾为乌克兰供货，报道称这似乎是2022年俄罗斯全面入侵乌克兰以来欧洲军工行业最大的灾难，死亡人数仍可能上升。</p>
+        <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/world/europe/blasts-at-serbian-arms-plant-kill-seven-injure-more-than-1-300-662e497f" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>特朗普周二晚宴习近平，中美贸易休战有望延长。</li><li>塞尔维亚军工厂爆炸至少11人死亡、逾1,600人受伤。</li><li>中央经济工作会议把扩内需与就业优先列为2027年重点。</li><li>美联储全票加息，油价跌至8月以来最低。</li><li>AI融资忧虑升温，中国开源模型加速抢占份额。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">红海局势</div>
+        <h4>胡塞武装称袭击沙特吉达港与输油管道泵站</h4>
+        <p class="body-text">也门胡塞武装周六称对沙特目标发动五次行动，包括吉达港和沙特东西输油管道的一座泵站，消息来自该组织军事发言人；沙特方面暂无立即评论。该管道把沙特东部油田原油送往红海港口延布，绕过霍尔木兹海峡，报道未确认实际损害。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/yemens-houthis-claim-attacks-jeddah-port-saudi-oil-pipeline-2026-12-12/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：G20峰会前中美释放延长贸易休战信号，塞尔维亚军工厂爆炸与乌克兰和平谈判报道则令欧洲安全局势再添变数。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 05 条 · 中国经济</div>
+    <h3>中央经济工作会议：2027年扩内需、就业优先</h3>
+    <p>中央经济工作会议本周在北京举行，习近平出席并讲话，会议为2027年定下创新驱动、高质量与稳健发展的经济优先事项。会议要求优先实施扩大内需和就业优先两大战略，强化就业优先政策，并加强人工智能对就业影响的监测评估和有效应对；同时倡导就业友好型发展模式，保障高校毕业生、农民工等重点群体就业稳定。</p>
+    <p class="src">来源：新华社 · <a href="http://eng.mod.gov.cn/2025xb/N/T/16505139.html" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 日本防卫</div>
+    <h3>日本五年防卫开支66.3万亿日元，较前计划增54%</h3>
+    <p>日本周五宣布未来五年军费开支为66.3万亿日元，约合4,100亿美元，较上一计划增加54%，但仍低于华盛顿要求盟友达到的国内生产总值3.5%。年均开支13.3万亿日元，约占本财年预计国内生产总值的1.9%；含防卫产业与民用基础设施的广义安全开支五年约90万亿日元。首相高市早苗加速扩军，其台海相关表态曾激怒北京。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/japan-sets-410-billion-defence-plan-us-presses-allies-more-2026-12-11/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 07 条 · 美联储</div>
+    <h3>美联储一致加息至4.00%–4.25%，预示明年再加</h3>
+    <p>美联储周三将利率上调四分之一个百分点，隔夜利率升至4.00%至4.25%区间，决定获一致通过，并预示2027年至少再加息半个百分点，18名官员中有8人预计年内第三次加息四分之一个百分点。主席沃什称“通胀太高，把它降下来是我们的职责”，并指出个人消费支出价格指数52%的分项年涨幅仍超过3%，高于2%的目标。</p>
+    <p class="src">来源：路透社 · <a href="https://wncy.com/2026/12/09/fed-raises-rates-by-quarter-percentage-point-sees-multiple-hikes-in-2027/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">4.00%–4.25%</div><div class="small">美联储加息后的隔夜利率区间</div><div class="note">美联储一致通过加息四分之一个百分点，并预示2027年至少再加息半个百分点。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 08 条 · 原油价格</div>
+    <h3>油价跌至8月以来最低，布伦特结算84.77美元</h3>
+    <p>原油期货周五跌至8月以来最低，受库存上升和美国经济放缓担忧压制，华盛顿与以色列的政治进展也令伊朗局势缓和前景升温。布伦特原油结算价每桶84.77美元，跌5.41美元、跌幅6%；美国西得克萨斯中质原油收于77.20美元，跌4.71美元、跌幅5.75%。以色列前参谋长艾森科特周四接替内塔尼亚胡任总理。</p>
+    <p class="src">来源：路透社（Euronext转载） · <a href="https://live.euronext.com/en/financial-news/oil-falls-us-house-vote-curb-iran-war-netanyahu-departure" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 09 条 · 全球股市</div>
+    <h3>AI融资忧虑冲击股市，韩股跌5.4%、日经跌3.8%</h3>
+    <p>全球股市周五下挫，人工智能板块融资忧虑再起引发科技股抛售，投资者涌入美国国债避险。英伟达支持的Nscale周三称暂停西弗吉尼亚数据中心工程以寻求融资，加剧市场对AI交易持久性与盈利能力的担忧。韩国KOSPI指数跌5.4%，日本日经指数跌3.8%，MSCI亚太股指跌逾3%；日元在161.20日元兑1美元附近徘徊。</p>
+    <p class="src">来源：路透社 · <a href="https://wtbx.com/2026/12/10/stocks-slide-on-ai-financing-worries-bonds-and-dollar-gain/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · AI融资</div>
+    <h3>Anthropic西弗吉尼亚数据中心暂停，AI扩张信用压力浮现</h3>
+    <p>为Anthropic建设的西弗吉尼亚州大型AI数据中心项目已经暂停，英伟达对所支持企业的选择也更趋谨慎，AI交易相关企业的上市计划被推迟，风险较高的“新云”公司债务违约指标引发警惕。在Monarch Compute Campus，Anthropic原同意未来数年花费至多450亿美元从Nscale获取英伟达芯片；这家英国公司需要英伟达担保，才能为约105亿美元的预计建设成本筹集更广泛的项目融资。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/tech/ai/the-warnings-signs-flashing-red-about-americas-unprecedented-bet-on-ai-63324a4b" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · 开源模型</div>
+    <h3>廉价中国开源模型抢份额，OpenAI与Anthropic承压</h3>
+    <p>AI市场平台OpenRouter让全球逾1,500万开发者和企业使用不同AI模型，其新研究显示，尽管AI总体使用蓬勃增长，美国AI实验室已从主导令牌使用份额变为占少数。2025年初，OpenRouter约80%的令牌用于Claude、ChatGPT和Grok等闭源权重模型，20%用于开源权重模型，主要来自DeepSeek、Moonshot和阿里巴巴等中国企业；到11月，这一比例已完全逆转。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/tech/ai/openai-anthropic-china-ai-model-competition-7ae7665b" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · 大模型</div>
+    <h3>OpenAI发布GPT-6.3 Astra，用量上限增至三倍</h3>
+    <p>OpenAI发布新AI模型GPT-6.3 Astra，称其在多数基准测试中以更低成本胜过其他领先模型。与GPT-6.2 Astra相比，ChatGPT Plus、Pro和Business订阅用户的新模型用量上限增至三倍，API服务速度提高25%，定价与前代相同。该模型也是OpenAI首款能直接感知运动和声音的模型。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/tech/ai/openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-revenue-push-02b055e9" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · AI与数学</div>
+    <h3>AI接连攻克数学难题，学科格局被改写</h3>
+    <p>今年5月，一个OpenAI模型解决了有80年历史的平面单位距离问题；9月，另一个模型攻克纳维-斯托克斯存在性与光滑性问题，这是七个千禧年大奖难题之一，奖金100万美元。10月，OpenAI单日发布逾300项新的数学发现；次月，Anthropic一名数学家借助Claude宣布证明黎曼猜想，这一关于素数分布的著名问题震动学界。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-2026-12-12/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI融资</div>
+    <h3>杰夫·迪恩的Discovery Loop完成12亿美元种子轮</h3>
+    <p>由谷歌前首席科学家杰夫·迪恩共同创办的AI初创公司Discovery Loop宣布完成12亿美元种子轮融资，由Radical Ventures和Khosla Ventures领投，Lightspeed、Kleiner Perkins、Doerr Capital和Alphabet参与，另有逾200名个人投资者。公司称已运行逾5,000次自动化改进循环，由AI智能体改进其模型与基础设施；创始团队现为43人。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/technology/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-12-billion-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 15 条 · NBA杯</div>
+    <h3>凯尔特人94比84胜马刺，夺得NBA杯冠军</h3>
+    <p>波士顿凯尔特人周五晚在NBA杯决赛以94比84击败圣安东尼奥马刺，拿下本季首座奖杯。保罗·乔治领衔凯尔特人得到22分，球队把马刺压到84分，比马刺本季此前最低得分还少9分，并投进15记三分。凯尔特人战绩16胜8负，排名东部第二；塔图姆场均26.3分，球队防守为联盟第二严密。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/sports/basketball/nba-cup-celtics-spurs-27b4578a" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 15 条，截至北京时间2026年12月13日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>下期关注：G20领导人峰会周一在迈阿密开幕，贸易、能源与人工智能监管居议程前列；甲骨文将于周一下午公布财报。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月13日 · 星期日</span>
+        <span>第 037 期 · 共 15 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
