@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 15, 2026 · No. 039</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 039</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>16 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 15, 2026</strong> &nbsp;·&nbsp; Tuesday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>16 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">Dow Jones · Monday close</div><div class="val">48499.55</div><div class="chg down">down 1.01%</div></div><div class="cell"><div class="label">S&amp;P 500 · Monday close</div><div class="val">6984.58</div><div class="chg down">down 1.15%</div></div><div class="cell"><div class="label">Nasdaq Composite · Monday close</div><div class="val">23308.75</div><div class="chg down">down 1.18%</div></div><div class="cell"><div class="label">Brent crude · Monday</div><div class="val">$84.78/barrel</div><div class="chg up">up 0.1%</div></div><div class="cell"><div class="label">Gold · Monday</div><div class="val">$3667.30/ounce</div><div class="chg down">down 1.4%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · G20 Summit</div>
+      <h1>Xi and Trump split on tariffs on G20 opening day, with Tuesday talks to decide trade truce</h1>
+      <p class="deck">On the first day of the Group of 20 summit in Florida, the Chinese and US leaders publicly split over tariffs. President Donald Trump defended tariffs, tax cuts and deregulation as drivers of US growth and manufacturing investment, while President Xi Jinping immediately followed by arguing that protectionism cannot protect or nurture new industries or new jobs and that trade imbalances should be addressed through greater cooperation, not new restrictions. The two are due to meet bilaterally on Tuesday to discuss extending a year-old US-China trade truce. The truce, due to expire on January 10, has capped Trump's second-term tariffs on Chinese imports at 20% and restored some flows of Chinese rare earths. Whether it is extended will decide if trade relations enter the new year with stability or return to tariff escalation and retaliation, with direct consequences for global supply chains and market expectations.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>The back-to-back opening remarks put the disagreement on full display. Trump cited trillions of dollars of new manufacturing investments, including a major new chip plant being built in Arizona by Taiwan Semiconductor Manufacturing Co, and told leaders that businesses building in the United States face no tariff, while those that do not face a penalty. Xi called for countries to work together to keep industrial supply chains stable and unimpeded, saying China's growth was being driven by innovation and would provide the world with more investment, market and cooperation opportunities.
+
+Tuesday's bilateral meeting is therefore the summit's focal point. With the truce expiring in less than a month, failure to extend it could change both the tariff cap and rare-earth supply arrangements, leaving companies unable to plan orders and investment. Trump also mentioned a potential arrangement for US crude oil to be sold to China for refining there, calling it a tremendous deal for both countries, without specifying where the resulting products would be sold. US sanctions have limited the availability of crude from Iran and Russia to Chinese refiners, making energy cooperation a new variable beyond the trade talks.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/xi-trump-split-tariffs-ahead-trade-talks-g20-summit-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Middle East</div>
+        <h2 class="mini-head">Iran orders strikes on approaching US ships to break naval blockade</h2>
+        <p class="body-text">Tehran has issued orders aimed at breaking a US naval blockade that tell its armed forces to strike US ships if they come closer than a certain distance, top Iranian security official Mohsen Rezaei said in a state TV interview broadcast on Monday, without specifying the distance. He called it the first order issued by the General Staff, with subsequent phases to follow. Washington reimposed the blockade after an interim agreement to end the war stalled in July, and visible Iranian crude exports have decreased to near zero in recent months, raising risks around the Strait of Hormuz.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/iran-issues-orders-aimed-breaking-us-naval-blockade-top-security-official-says-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Trade Order</div>
+        <h2 class="mini-head">Lula warns tariff discrimination amounts to weaponizing trade</h2>
+        <p class="body-text">Brazil's President Luiz Inacio Lula da Silva said on Monday that accepting tariff discrimination among countries is equivalent to weaponizing trade, adding that trade relations should be guided by mutual benefits, not geopolitical disputes. Speaking to the plenary session of the Group of 20 summit in Miami, he warned unilateral actions bring supply shortages, inflation and unemployment and violate international rules. He also criticized the US decision to exclude South Africa, Africa's largest economy, while Brazil-US disagreements over energy abundance and trade deregulation initiatives could threaten consensus on a final communique.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/americas/brazils-lula-warns-against-weaponizing-trade-through-discriminatory-tariffs-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Lead: Xi and Trump split on tariffs at the G20, with Tuesday talks to decide the trade truce.</li><li>World: Iran orders strikes on US ships that come within a certain distance to break the blockade.</li><li>Asia: China's new yuan loans rebounded to 220 billion yuan in November, while household loans kept falling.</li><li>Markets: The three major US indexes fell sharply on Monday amid AI worries and a hawkish Fed shift.</li><li>Tech: Google launches a Gemini agent and Cloudflare signs an AI deal worth more than $8.6 billion.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">United Nations</div>
+        <h4>UN leadership deadlock heads to an 11th straw poll on Wednesday</h4>
+        <p class="body-text">The contest to succeed Antonio Guterres as UN chief remains deadlocked after ten rounds of inconclusive voting, with an 11th Security Council secret poll of seven candidates planned for Wednesday. Emirati diplomat Lana Nusseibeh reduced opposition from permanent members to a single veto in an informal poll on November 30, but Britain has not lifted its opposition because of the UAE's alleged role in Sudan's civil war. Guterres has ruled out staying beyond December 31, and failure to agree could leave the UN leaderless for the first time in over 60 years.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/what-could-come-next-un-leadership-crisis-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: beyond the G20 tariff clash, Iran orders strikes on approaching US ships, Lula warns against weaponizing trade, and the UN leadership contest nears a leaderless outcome.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China Credit</div>
+    <h3>China new yuan loans rebound to 220 billion yuan as household borrowing falls</h3>
+    <p>China's banks extended 220 billion yuan ($33 billion) in new yuan loans in November, rebounding from this year's third contraction in October and exceeding a Reuters poll forecast of 145 billion yuan, helped by seasonal factors and targeted monetary support. Household loans, including mortgages, fell by 340 billion yuan, while company loans rose by 410 billion yuan. New loans for the first 11 months stood at 11.64 trillion yuan versus 15.36 trillion yuan a year earlier; outstanding yuan loans grew 4.6% to a record low and broad M2 expanded 7.1%, showing borrowing demand remains weak.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/asia/chinas-new-yuan-loans-rebound-more-than-expected-policy-support-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Export Curbs</div>
+    <h3>China vows to protect its interests over new US quantum and chip curbs</h3>
+    <p>China's commerce ministry said on Monday it would assess the impact of new US export controls on quantum and semiconductor technologies and take necessary measures to safeguard its legitimate rights and interests. The US announced last week a worldwide export licensing requirement on certain critical quantum and semiconductor commodities, amid concern over technology that could threaten the security of commonly used encryption. Beijing criticised Washington for generalizing national security, abusing export restrictions and politicizing trade and technology issues, urging it to correct its erroneous actions.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/china-vows-protect-interests-over-new-us-quantum-chip-export-curbs-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Sovereign Fund</div>
+    <h3>CIC posts 8.6% ten-year overseas return as assets reach $1.81 trillion</h3>
+    <p>China Investment Corporation said in its 2025 annual report released on Monday that its cumulative annualized 10-year net return on overseas investments stood at 8.6% in dollar terms at the end of 2025, beating its target by 223 basis points. Total assets reached $1.81 trillion, up from $1.57 trillion a year earlier. Information technology had the biggest weighting at 24% in its global public equity portfolio, followed by financials at 19.5%, while Central Huijin directly held equity in 26 Chinese financial institutions and stewarded 7.51 trillion yuan, up 4.2%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/asia/chinese-sovereign-wealth-fund-cic-says-10-year-return-overseas-investment-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · US Stocks</div>
+    <h3>US stocks fall broadly as tech fears and Fed outlook weigh</h3>
+    <p>US stocks ended broadly lower on Monday despite a strong start, as worries over the artificial intelligence trade and a hawkish shift by monetary policy officials weighed on sentiment. The Dow Jones Industrial Average fell 494.33 points, or 1.01%, to 48499.55; the S&amp;P 500 dropped 81.59 points, or 1.15%, to 6984.58; and the Nasdaq Composite declined 279.21 points, or 1.18%, to 23308.75. Technology and banking stocks led losses, with Microsoft down 2.7% and Meta Platforms down 4%, while Brent crude rose 0.1% to $84.78 per barrel and gold shed 1.4% to $3,667.30 per troy ounce.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-tech-fears-fed-outlook-cast-long-shadow-343d9dfa" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">-1.15%</div><div class="small">S&amp;P 500 closed Monday at 6984.58</div><div class="note">All three major US indexes fell sharply amid AI worries and a hawkish Fed shift.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Metals</div>
+    <h3>LME aluminium stocks cover barely a day as exchange steps in again</h3>
+    <p>The London Metal Exchange is battling a historic aluminium squeeze and stepped in again on Monday to alleviate pain for short-position holders, its second lending-rule adjustment in three weeks. Registered inventory of 208,675 metric tons is barely enough to cover one day of global primary aluminium demand, and what remains is almost all Russian metal many buyers cannot or will not take. Cash still traded at a $290-per-ton premium over the three-month date on Monday morning, while Gulf production fell by 1.6 million tons in the first 10 months of this year relative to 2025, so turbulence is likely until warehouses refill.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/commentary/reuters-open-interest/aluminium-market-has-sleepwalked-into-current-lme-crisis-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · Debt Finance</div>
+    <h3>IMF board set to consider $2.2 billion Senegal loan on December 22</h3>
+    <p>The International Monetary Fund's executive board is set to consider a $2.2 billion loan package for Senegal on December 22, three people familiar with the matter said on Monday, a crucial step toward helping the debt-laden country restore its finances. Senegal slid into a debt crisis in late 2024 after its newly elected government revealed previously misreported debt estimated by ratings agencies at around $13 billion, and in September Dakar reached a three-year staff-level agreement. Approval still requires a waiver for past misreporting, financing assurances from bilateral lenders, and approval of a supplementary budget and the 2027 budget.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/africa/imf-board-set-consider-senegal-loan-program-december-22-sources-say-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · AI Agents</div>
+    <h3>Google launches Gemini agent to handle emails, schedules and errands</h3>
+    <p>Alphabet's Google on Monday launched a Gemini agent that flags urgent emails, manages schedules and carries out errands in the background as it pushes deeper into AI assistants that can act on their own. Available in a new Agent tab in the Gemini app, it is free for eligible users in the US, Canada, Australia and South Korea, with more countries to follow early next year. The agent can draft Gmail replies, compare prices and track deals, and US users can complete purchases via Google Pay, though Google said users must approve actions like sending messages or purchases. Gemini Live also gains agentic features in more than 70 languages.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/google-launches-gemini-ai-assistant-handle-emails-errands-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · AI Compute</div>
+    <h3>Cloudflare signs $8.6 billion seven-year AI deal and raises forecasts</h3>
+    <p>Cloudflare said on Monday it signed a seven-year agreement worth more than $8.6 billion with an unnamed US-based AI company to meet surging demand for computing power needed to run AI agents at scale. The deal includes a $7.9 billion contract for CPU computing infrastructure and an expanded commitment of more than $750 million for cloud services. Cloudflare plans to deliver about 45% of the capacity by the end of the second quarter next year and be fully deployed by the end of 2027, spending about $2.3 billion on new equipment. Shares rose more than 3% in extended trading as it raised its fourth-quarter revenue target to $875 million to $876 million.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/technology/cloudflare-signs-86-billion-ai-deal-raises-revenue-forecasts-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Cloud</div>
+    <h3>Oracle beats revenue estimates and guides above Wall Street forecasts</h3>
+    <p>Oracle on Monday forecast third-quarter revenue above Wall Street estimates, suggesting AI cloud demand is holding up after a selloff driven by worries over infrastructure delays. Revenue in the second quarter ended November 30 rose 38% to $22.1 billion, compared with analysts' estimate of $21.32 billion, and the company forecast third-quarter growth of 36% to 40%, or $23.38 billion to $24.07 billion. Oracle said it had completed its AI data center campus in Abilene, Texas, completed a $20 billion raise of stock and senior notes, and is fully funded through fiscal 2030 excluding refinancing of existing debt.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/oracle-forecasts-third-quarter-revenue-above-estimates-ai-cloud-demand-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Privacy</div>
+    <h3>Apple indefinitely delays smartwatch AI listening features over privacy</h3>
+    <p>Apple is indefinitely delaying the launch of AI-based listening and conversation analysis features on its smartwatches over privacy implication concerns, Bloomberg News reported on Monday, citing a company spokesperson. The two features, Siri Recap and Live Rewind, were expected in a smartwatch update released on Monday. A beta version that listens to conversations and generates bullet-point summaries or a transcript of the prior 15 seconds underperformed similar features from Otter and Amazon. Apple said it was delaying release to refine the features and address feedback, and both will remain in developer and public betas.</p>
+    <p class="src">Source: Reuters · Bloomberg · <a href="https://www.reuters.com/business/retail-consumer/apple-indefinitely-delays-launch-some-ai-powered-smartwatch-features-bloomberg-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · AI Regulation</div>
+    <h3>Florida joins states investigating Meta Muse agent over privacy</h3>
+    <p>Florida Attorney General James Uthmeier said on Monday his office had sent Meta Platforms a subpoena over its new AI agent Muse, joining other states investigating whether the platform improperly accessed users' personal data. The investigation follows reports Muse accessed users' text messages without clear permission. Last month, Montana Attorney General Austin Knudsen said he was leading a multistate investigation over concerns it collected information about contacts who had never signed up for Muse. Meta said safety and security are a huge priority and that it had strengthened Muse through employee testing, agentic red teaming and its private bug bounty program.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/florida-joins-states-investigating-metas-muse-ai-agent-over-privacy-concerns-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 16 · Premier League</div>
+    <h3>Hull beat Tottenham 2-0 to climb into Premier League top six</h3>
+    <p>Tottenham Hotspur gifted Hull City two goals that took the promoted side into the top six of the Premier League with a 2-0 win at the MKM Stadium on Monday. Goalkeeper Antonin Kinsky bundled a low cross into his own net under no pressure, and Mohammed Kudus handled the ball to concede a penalty converted by Oli McBurnie. Hull move to 24 points from 15 games, the best start by a promoted side since Reading 20 years ago, while Tottenham are winless in three and stay 12th. Hull had only 21% possession but did not need much of the ball.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/soccer/hull-climb-into-premier-league-top-six-after-win-over-tottenham-2026-12-14/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>16 stories in this edition, as of 07:30 Beijing time on December 15, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: whether Tuesday's Xi-Trump bilateral meeting extends the trade truce, and China's November industrial, retail and investment data testing domestic demand.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 15, 2026 · Tuesday</span>
+        <span>No. 039 · 16 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 039</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>16 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月15日</strong>　星期二</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 16 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">道琼斯指数 · 周一收盘</div><div class="val">48499.55</div><div class="chg down">跌1.01%</div></div><div class="cell"><div class="label">标普500指数 · 周一收盘</div><div class="val">6984.58</div><div class="chg down">跌1.15%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 周一收盘</div><div class="val">23308.75</div><div class="chg down">跌1.18%</div></div><div class="cell"><div class="label">布伦特原油 · 周一</div><div class="val">84.78美元/桶</div><div class="chg up">涨0.1%</div></div><div class="cell"><div class="label">黄金 · 周一</div><div class="val">3667.30美元/盎司</div><div class="chg down">跌1.4%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · G20峰会</div>
+      <h1>G20首日习近平与特朗普就关税交锋，周二会谈决定贸易休战去留</h1>
+      <p class="deck">在佛罗里达举行的二十国集团峰会首日，中美领导人就关税公开交锋：特朗普称关税与减税、放松监管正推动美国增长和制造业投资，习近平则紧随其后表示，保护主义不能保护或培育新产业与就业，解决贸易失衡应靠扩大合作而非限制贸易。两人定于周二举行双边会谈，讨论延长为期一年的中美贸易休战；该休战将于1月10日到期，此前把特朗普第二任期对华进口关税上限压在20%，并恢复了部分中国稀土流动。会谈结果将决定新年贸易关系是延续稳定，还是重回加税与反制，也牵动全球供应链与市场预期。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>峰会开幕环节的先后发言，把分歧摆到了台面上。特朗普列举数万亿美元制造业投资，包括台积电在亚利桑那州建设的大型芯片厂，并对各国领导人说，在美国建厂就没有关税，不建厂则要受惩罚。习近平呼吁各国共同保持产业链稳定畅通，称中国增长由创新驱动，将为世界提供更多投资、市场与合作机会。
+
+周二的双边会谈因此成为峰会焦点。休战到期只剩不到一个月，若不能延长，关税上限与稀土供应安排都可能生变，企业也难以规划订单与投资。特朗普还提到一项潜在安排：美国原油运往中国炼制，他称这对两国都是极好的交易，但未说明成品油最终销往何处。美国制裁已限制伊朗和俄罗斯原油对中国炼厂的供应，使能源合作成为贸易谈判之外的新变量。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/xi-trump-split-tariffs-ahead-trade-talks-g20-summit-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">中东局势</div>
+        <h2 class="mini-head">伊朗下令打击靠近的美舰，称要打破美国海上封锁</h2>
+        <p class="body-text">伊朗最高国家安全委员会秘书穆赫森·礼萨伊周一在国家电视台采访中称，德黑兰已下令武装力量打击靠近到一定距离以内的美国军舰，以打破美国海上封锁，但未说明具体距离。他称这是总参谋部发出的第一道命令，后续还有阶段行动。华盛顿在7月临时停战协议停滞后恢复封锁，伊朗可见原油出口近月降至接近零，霍尔木兹海峡风险上升。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/iran-issues-orders-aimed-breaking-us-naval-blockade-top-security-official-says-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">贸易秩序</div>
+        <h2 class="mini-head">卢拉警告关税歧视等于把贸易武器化</h2>
+        <p class="body-text">巴西总统卢拉周一在迈阿密G20峰会全体会议上警告，接受国家间关税歧视等于把贸易武器化，贸易关系应由互利而非地缘争端主导。他称单边行动会带来供应短缺、通胀和失业，也违反国际规则，并批评美国把非洲最大经济体南非排除在峰会之外。巴西与美国在能源充裕和贸易放松监管两项倡议上的分歧，可能威胁最终公报共识。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/americas/brazils-lula-warns-against-weaponizing-trade-through-discriminatory-tariffs-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>头条：习近平与特朗普在G20就关税交锋，周二会谈决定贸易休战去留。</li><li>国际：伊朗下令打击靠近到一定距离以内的美国军舰，以打破海上封锁。</li><li>亚太：中国11月新增人民币贷款2200亿元反弹，但居民贷款继续减少。</li><li>市场：美股三大指数周一齐跌逾1%，AI担忧与美联储鹰派转向施压。</li><li>科技：谷歌推出Gemini智能体，Cloudflare签下逾86亿美元AI协议。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">联合国</div>
+        <h4>联合国秘书长之争僵持，周三第十一轮摸底投票</h4>
+        <p class="body-text">联合国秘书长继任者之争陷入僵局：安理会已进行十轮无结果投票，周三将对七名候选人进行第十一轮秘密摸底。阿联酋外交官拉娜·努赛贝11月30日把常任理事国反对降至一张否决票，但英国因阿联酋被指涉入苏丹内战仍未解除反对。古特雷斯已排除12月31日后留任，若无法达成一致，联合国可能六十多年来首次没有秘书长。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/what-could-come-next-un-leadership-crisis-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：G20关税交锋之外，伊朗下令打击靠近的美舰、卢拉警告贸易武器化，联合国秘书长之争也逼近无首局面。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中国信贷</div>
+    <h3>中国11月新增贷款2200亿元反弹，居民贷款仍减少</h3>
+    <p>中国11月新增人民币贷款2200亿元，高于路透社调查预测的1450亿元，从10月收缩中反弹。但居民贷款含房贷减少3400亿元，企业贷款增加4100亿元；前11个月新增贷款11.64万亿元，低于去年同期15.36万亿元。未偿贷款同比增长4.6%创纪录低点，M2同比增长7.1%，借款需求仍弱。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/asia/chinas-new-yuan-loans-rebound-more-than-expected-policy-support-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 出口管制</div>
+    <h3>中方誓言维护权益，回应美国量子与芯片新管制</h3>
+    <p>中国商务部周一表示，将评估美国对量子与半导体技术新出口管制的影响，并采取必要措施维护合法权益。美国上周宣布对某些关键量子和半导体商品实施全球出口许可要求，涉及可能威胁常用加密安全的技术。中方批评华盛顿泛化国家安全、滥用出口限制并把贸易与科技问题政治化，敦促美方纠正错误做法，科技摩擦在峰会期间再度升温。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/china-vows-protect-interests-over-new-us-quantum-chip-export-curbs-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 主权基金</div>
+    <h3>中投十年境外年化收益8.6%，总资产达1.81万亿美元</h3>
+    <p>中投周一发布2025年年报称，截至2025年底境外投资十年年化净收益率以美元计为8.6%，高于目标223个基点；总资产1.81万亿美元，高于一年前1.57万亿美元。全球公开股票中信息技术权重24%居首，金融占19.5%。中央汇金持有26家金融机构股权，所管理国有金融资本7.51万亿元，增长4.2%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/asia/chinese-sovereign-wealth-fund-cic-says-10-year-return-overseas-investment-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股收盘</div>
+    <h3>美股三大指数齐跌逾1%，AI担忧与美联储鹰派转向施压</h3>
+    <p>美股周一高开后全线收跌，AI担忧与美联储鹰派转向施压。道指跌1.01%至48499.55点，标普500跌1.15%至6984.58点，纳指跌1.18%至23308.75点。科技与银行股领跌，微软跌2.7%、Meta跌4%；布伦特原油涨0.1%至每桶84.78美元，黄金跌1.4%至每盎司3667.30美元。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-tech-fears-fed-outlook-cast-long-shadow-343d9dfa" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">-1.15%</div><div class="small">标普500指数周一收于6984.58点</div><div class="note">AI交易担忧与美联储鹰派转向下，美股三大指数齐跌逾1%。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 金属市场</div>
+    <h3>伦敦铝库存仅够一天需求，交易所再出手缓解挤仓</h3>
+    <p>伦敦金属交易所应对历史性铝挤仓，周一再出手缓解空头压力，三周内第二次调整借贷规则。注册库存仅208675吨，仅够一天全球原铝需求，剩余多为买家不愿接受的俄罗斯金属；现货对三个月期溢价周一上午达每吨290美元。海湾产量今年前10个月较2025年减少160万吨，库存补回前动荡料持续。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/commentary/reuters-open-interest/aluminium-market-has-sleepwalked-into-current-lme-crisis-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 债务融资</div>
+    <h3>IMF执董会12月22日审议塞内加尔22亿美元贷款</h3>
+    <p>三名知情人士称，国际货币基金组织执董会定于12月22日审议塞内加尔22亿美元贷款，这是帮助该国恢复财政的关键一步。塞内加尔2024年底陷入债务危机，误报债务估计约130亿美元；9月已达成三年期工作人员协议。批准前仍需误报豁免、双边融资保证及2027年预算获批。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/africa/imf-board-set-consider-senegal-loan-program-december-22-sources-say-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · AI智能体</div>
+    <h3>谷歌推出Gemini智能体，代办邮件日程与购物</h3>
+    <p>谷歌周一推出Gemini智能体，可标记紧急邮件、管理日程并在后台代办事务。该智能体位于Gemini应用Agent标签页，对美国、加拿大、澳大利亚和韩国符合条件用户免费，明年初扩展更多国家。它可起草Gmail回复、比价追踪优惠，美国用户还能经Google Pay购物，但发送或购买须用户批准。Gemini Live新增70多种语言功能。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/google-launches-gemini-ai-assistant-handle-emails-errands-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · AI算力</div>
+    <h3>Cloudflare签逾86亿美元七年AI协议并上调收入预期</h3>
+    <p>Cloudflare周一称与一家未具名美国AI公司签署七年协议，价值逾86亿美元。协议包括79亿美元CPU基础设施合同和逾7.5亿美元云服务承诺；明年第二季度末交付约45%算力，2027年底全面部署，设备投入约23亿美元。股价盘后涨逾3%，四季度收入目标上调至8.75亿至8.76亿美元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/technology/cloudflare-signs-86-billion-ai-deal-raises-revenue-forecasts-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI云财报</div>
+    <h3>甲骨文收入超预期，第三财季指引高于华尔街估计</h3>
+    <p>甲骨文周一预测第三财季收入高于华尔街预期，显示AI云需求仍具韧性。截至11月30日的第二财季收入增长38%至221亿美元，高于预期的213.2亿美元；第三财季预计增长36%至40%，达233.8亿至240.7亿美元。公司已完成得州阿比林AI数据中心，并完成200亿美元融资。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/oracle-forecasts-third-quarter-revenue-above-estimates-ai-cloud-demand-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI隐私</div>
+    <h3>苹果无限期推迟手表AI聆听功能，称需处理隐私反馈</h3>
+    <p>据彭博社援引苹果发言人报道，苹果因隐私担忧无限期推迟手表AI聆听与对话分析功能。Siri Recap与Live Rewind原定随周一更新推出；测试版可生成要点摘要或此前15秒记录，但表现不及Otter与亚马逊。苹果称推迟为完善功能并处理反馈，功能继续留在测试版。</p>
+    <p class="src">来源：路透社 · 彭博社 · <a href="https://www.reuters.com/business/retail-consumer/apple-indefinitely-delays-launch-some-ai-powered-smartwatch-features-bloomberg-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · AI监管</div>
+    <h3>佛罗里达加入多州调查Meta的Muse智能体隐私问题</h3>
+    <p>佛罗里达州总检察长乌斯迈尔周一称，已就Meta的Muse智能体发出传票，加入多州调查其是否不当访问个人数据。调查源于Muse被指未经明确许可访问短信；蒙大拿州上月牵头调查其收集未注册联系人信息。Meta称安全是重中之重，已通过测试与红队强化Muse。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/florida-joins-states-investigating-metas-muse-ai-agent-over-privacy-concerns-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 16 条 · 英超</div>
+    <h3>赫尔城2比0胜热刺升入前六，升班马15场积24分</h3>
+    <p>英超升班马赫尔城周一主场2比0击败托特纳姆热刺，升入前六。热刺门将金斯基无压力下把低平传中扑入自家球门，库杜斯又手球送点，麦克伯尼罚入。赫尔城15场积24分，是20年前雷丁以来升班马最佳开局；热刺三场不胜停留在第12位。赫尔城控球率仅21%，却凭对手两次失误取胜，克鲁克斯称球队付出了大量努力。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/soccer/hull-climb-into-premier-league-top-six-after-win-over-tottenham-2026-12-14/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 16 条，截至北京时间2026年12月15日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明天值得跟踪：习近平与特朗普周二双边会谈是否延长贸易休战；中国11月工业、零售与投资数据也将公布，检验内需成色。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月15日 · 星期二</span>
+        <span>第 039 期 · 共 16 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
