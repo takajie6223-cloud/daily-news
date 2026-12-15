@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 16, 2026 · No. 040</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 040</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>16 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 16, 2026</strong> &nbsp;·&nbsp; Wednesday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>16 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">Dow Jones Industrial Average · Tuesday close</div><div class="val">47713.51</div><div class="chg down">down 1.62%</div></div><div class="cell"><div class="label">Nasdaq Composite · Tuesday close</div><div class="val">23106.43</div><div class="chg down">down 0.87%</div></div><div class="cell"><div class="label">S&amp;P 500 · Tuesday close</div><div class="val">6893.46</div><div class="chg down">down 1.3%</div></div><div class="cell"><div class="label">Gold · per troy ounce</div><div class="val">$3716.10</div><div class="chg up">up 1.33%</div></div><div class="cell"><div class="label">Brent crude · per barrel</div><div class="val">$83.17</div><div class="chg down">down 1.9%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · G20 Summit in Florida</div>
+      <h1>G20 Summit Ends With Russia Back on Stage, a Fragile U.S.-China Truce and Little Progress on AI</h1>
+      <p class="deck">U.S. President Donald Trump hosted world leaders at his Florida golf resort for a second day on Tuesday, with discussions over how to regulate artificial intelligence and a fourth meeting this year with Chinese President Xi Jinping on the agenda. Russian President Vladimir Putin did not travel to Florida, yet at Trump's invitation he was granted a direct platform before the world's leading economies by video, and European leaders challenged his account of the war in Ukraine. Trump made Xi his guest of honor, and the two leaders planned to meet over dinner on Tuesday night. Their main achievement has been to maintain a fragile trade truce, while on artificial intelligence the two leading AI powers reiterated a willingness to cooperate but offered little indication of how they might agree on rules governing the technology.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>Foreign Minister Sergei Lavrov led the Russian delegation, and after years of Western efforts to isolate Russia, Trump personally welcomed Lavrov to a lavish reception at his Mar-a-Lago resort on Monday night. Russian state media and diplomatic accounts later circulated photographs of Lavrov in apparently cordial conversations with Secretary of State Marco Rubio, Vice President JD Vance and special envoy Steve Witkoff, who is leading peace talks. Asked whether he thought Russia had invaded Ukraine, Witkoff declined to answer. German Chancellor Friedrich Merz said Moscow alone could stop the bloodshed that began with Putin's full-scale invasion in 2022, while Trump stressed that Ukrainian President Volodymyr Zelenskiy had to move toward a peace deal.
+
+On the U.S.-China track, Trump personally greeted Xi on the red carpet, entered Monday night's gala dinner side by side with him and seated him to his right during the summit's plenary sessions. The two leaders had already met in May, September and November, yet their countries remain far from resolving differences over trade, technology and security. The fragile trade truce expires on January 10, and trade chief Jamieson Greer said an extension would not necessarily be announced after their dinner but that there was still time to agree on one. Trump would also raise the need for China to improve the flow of critical minerals. On AI, Trump rejected international oversight, Xi highlighted a China-led coalition involving dozens of countries, and no new agreements were announced.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/china/g20-takeaways-boost-russia-warm-welcome-xi-little-progress-ai-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Ukraine War</div>
+        <h2 class="mini-head">Zelenskiy Says He Is Ready to Step Aside if Russia Stops the War</h2>
+        <p class="body-text">President Volodymyr Zelenskiy said on Tuesday that he was ready to step aside and not contest future elections if Russia agrees to stop its war. In an interview with Reuters, Zelenskiy disputed Russian President Vladimir Putin's claims that the Ukrainian government is illegitimate, describing this as an excuse for Moscow to prolong the conflict. Putin repeated them on Monday at the G20 summit. Zelenskiy said U.S. President Donald Trump had asked him last week to visit Moscow for talks with Putin, but the Ukrainian leader had ruled that out, saying instead that he was open to talks in any neutral venue.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/europe/zelenskiy-says-he-is-ready-step-aside-if-russia-stops-war-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">U.S.-Turkey Defense</div>
+        <h2 class="mini-head">Trump Tells Erdogan F-35s Are Set to Go to Turkey</h2>
+        <p class="body-text">U.S. President Donald Trump on Tuesday told Turkish President Tayyip Erdogan that the F-35 and F-16 fighter jets Ankara wanted to buy were all set to go, adding that Turkey fully qualified and they would be delivered quickly. A day earlier he said Turkey had made a deal to get rid of its Russian S-400 missile defenses, paving the way for the long-anticipated U.S. sale of F-35 fighter jets, though neither side said where the systems would be sent. Turkey's acquisition of the S-400 triggered U.S. sanctions and its removal from the F-35 program, and a law Congress passed in 2019 prohibits F-35 sales while it retains the S-400s.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/trump-tells-erdogan-f-35s-are-set-go-turkey-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>The G20 ended with Russia back on stage, a fragile U.S.-China trade truce and no substantive progress on AI governance.</li><li>Zelenskiy said he is ready to step aside and not contest future elections if Russia agrees to stop its war.</li><li>China's retail sales grew only 0.5% in November as fixed-asset investment kept contracting, leaving growth more dependent on exports.</li><li>The Dow and Nasdaq lost all their gains for the year as investors worried about AI demand and inflation.</li><li>Oracle's cloud growth accelerated while Nvidia was reported to finance its equipment, putting AI funding chains in focus.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">U.S. Health Care</div>
+        <h4>Trump Administration to Extend Affordable Care Act Enrollment, WSJ Reports</h4>
+        <p class="body-text">The Trump administration will extend the enrollment period for Affordable Care Act plans after health-insurance agents and insurers complained of problems with technology used in the sign-up process for some customers, the Wall Street Journal reported on Tuesday, citing people familiar with the matter. The deadline for coverage taking effect January 1 will be pushed back to December 22 from December 15, while the deadline for coverage taking effect in February will be extended to the end of January. The U.S. Department of Health and Human Services did not immediately respond to a request for comment, and Reuters could not independently verify the report.</p>
+        <p class="src">Source: Reuters · The Wall Street Journal · <a href="https://www.reuters.com/world/trump-administration-will-extend-affordable-care-act-enrollment-period-wsj-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: the G20 put Russia back before the world's leading economies while Washington and Beijing preserved a fragile truce; Zelenskiy's offer to step aside and Turkey's fighter-jet deal show several diplomatic tracks moving at once, each still uncertain.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China Economy</div>
+    <h3>China's Economy Sputters Further, Leaving Exports as the Only Plus</h3>
+    <p>China's November data showed further domestic weakness: fixed-asset investment fell 8.9% during the first 11 months of the year, compared with an 8.1% drop in the first 10 months, while retail sales grew 0.5% in November from a year earlier, ticking up from October's 0.4% increase. Property investment fell 22.1% in the January-to-November period and home prices fell. By contrast, exports jumped more than 30% in November, shipments to Europe rose by nearly 18% and to the U.S. by 14.5%, and industrial production rose 4.6%. China is on track to exceed last year's $1.19 trillion trade surplus, creating friction with trading partners.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/world/china/chinas-economy-sputters-further-leaving-exports-as-the-only-plus-eeb3710f" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Treasury Holdings</div>
+    <h3>Foreign Treasury Holdings Rise in October as China Cuts Exposure Further</h3>
+    <p>Foreign holdings of U.S. Treasuries rose in October, led by gains from Japan, Treasury Department data showed on Tuesday. Holdings increased to $9.326 trillion in October from $9.241 trillion in September. Japan's holdings rose to $1.094 trillion, up nearly 3% from $1.063 trillion in September, rising for the first time in six months and remaining the largest non-U.S. holder. China's Treasuries fell nearly 1% to $558.7 billion from $563.9 billion in September, falling for a fifth consecutive month to the lowest since $550 billion in July 2008, while China remained the third-largest non-U.S. holder.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/foreign-us-treasury-holdings-rise-october-china-cuts-exposure-further-data-show-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · U.S.-China Trade</div>
+    <h3>U.S. Trade Chief Eyes Short-Term China Truce Extension Ahead of Trump-Xi Dinner</h3>
+    <p>U.S. Trade Representative Jamieson Greer said in an interview at the G20 leaders' summit that U.S.-China trade ties were on the right trajectory and that should make it possible to extend their tariff-capping agreement for a short period before it expires on January 10. President Donald Trump would raise with Chinese President Xi Jinping the need to improve the flow of rare earths and critical minerals. The truce agreed in Busan was meant to restore rare earths flows to levels before the restrictions, but despite some positive movement reported by U.S. companies, further progress is needed. Greer said he prefers shorter extensions to maintain focus on implementation.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/us-trade-chief-eyes-short-term-china-truce-extension-ahead-trump-xi-dinner-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · U.S. Stocks</div>
+    <h3>Dow and Nasdaq Lose 2026 Gains Amid Tech, Inflation Fears</h3>
+    <p>The Dow Jones Industrial Average fell 786.04 points, or 1.62%, to 47713.51, the first time it has closed lower year-to-date since April 10. The Nasdaq Composite dropped 202.32 points, or 0.87%, to 23106.43 and also ended lower for the year, while the S&amp;P 500 lost 91.12 points, or 1.3%, to 6893.46 but is still slightly higher for 2026. Oracle's stock gained 9.9% on quarterly results that included an 80% jump in cloud revenue, yet that was not enough to offset deeper fears about the longevity of AI demand and inflation. New York Federal Reserve President John Williams said interest rates will likely need to go higher next year.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/stocks/dow-and-nasdaq-lose-2026-gains-amid-tech-inflation-fears-a0a638a8" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">-1.62%</div><div class="small">Tuesday's fall in the Dow Jones Industrial Average, to 47713.51</div><div class="note">The Dow and Nasdaq lost all their gains for the year, while the S&amp;P 500 remained slightly higher.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · U.S. Inflation</div>
+    <h3>U.S. Producer Prices Ease in November Amid Lower Energy Prices</h3>
+    <p>The Producer Price Index for final demand fell 0.1% in November after a downwardly revised 0.1% gain in October, the Labor Department's Bureau of Labor Statistics said on Tuesday; economists polled by Reuters had forecast a decline of 0.2%. In the 12 months through November, the PPI advanced 5.7% after rising 6.3% in October. Lower energy prices brought relief, but an increase in the cost of services suggested inflation could remain elevated for a while. The Federal Reserve last week raised its benchmark rate by 25 basis points to the 4.00%-4.25% range, and new projections show at least another half a percentage point of hikes in 2027.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/us/us-producer-prices-ease-november-amid-lower-energy-prices-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · Investor Survey</div>
+    <h3>Global Investors Stay Bullish in December Despite AI Fears, BofA Survey Shows</h3>
+    <p>Global investors stayed bullish in December, with expectations of a soft economic landing rising and equity allocations increasing despite concerns about an AI bubble and credit risks linked to AI hyperscalers, Bank of America's monthly fund manager survey showed on Tuesday. Some 59% of investors expected a soft landing, up from 50% in November, while just 4% anticipated a hard landing, and cash holdings fell to 3.5%. The survey drew 161 participants with $464 billion in assets under management between December 4-10. The two biggest tail risks were both AI-related: an AI bubble forms at 35% and an AI hyperscaler credit event at 34%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/global-investors-stay-bullish-december-despite-ai-fears-bofa-survey-shows-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · Oracle Earnings</div>
+    <h3>Oracle Rises as Cloud Growth Eases Funding Worries, but AI Fears Linger</h3>
+    <p>Shares of Oracle climbed 5.4% in premarket trading on Tuesday as investors focused on an acceleration in its cloud business and clearer funding plans for its AI build-out, shrugging off a dip in contracted backlog. The stock had declined about 49% this year through the last close and was set to add more than $16 billion in market value if the gains held. Oracle reported on Monday that contracted backlog fell to $638 billion in the second quarter from $664 billion in the previous three months, even as it signed $42 billion in new cloud contracts, while free cash flow was negative $24.4 billion. Analysts called the results a solid start, but broader AI jitters were likely to overshadow the setup.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/oracle-rises-cloud-growth-eases-funding-worries-ai-fears-linger-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · AI Financing</div>
+    <h3>Nvidia Provided Oracle's $15.7 Billion Equipment Financing, Semafor Reports</h3>
+    <p>Nvidia is the supplier behind a $15.7 billion financing facility that Oracle disclosed this week, Semafor reported on Tuesday, a deal that would deepen the chipmaker's role in funding the AI build-out it supplies. Nvidia and Oracle did not immediately respond to requests for comment, and Reuters could not independently verify the report. Oracle disclosed the secured facility on Monday during its second-quarter earnings call without naming the supplier; its chief financial officer said the borrowing would carry a 5.5% fixed rate, be repaid over five years and be backed by the financed equipment, and that Oracle is not required to use it. Nvidia has increasingly financed customers that buy its chips, fueling concerns about circular financing.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/retail-consumer/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Copyright</div>
+    <h3>New York Times Signs Expanded AI Content Deal With Google</h3>
+    <p>The New York Times said on Tuesday it would allow Google to use its content in the tech company's AI products and services under an expanded licensing agreement, the latest in a series of deals between AI developers and publishers seeking compensation for the use of their journalism. The Times said the new AI content agreement aligns with its approach to engaging in partnerships when they are consistent with its strategy and recognize the value of its journalism. Google said in October it had partnered with more than 400 publishers, including CNN and Axios, for its News AI pilot program. The announcement comes as publishers step up legal efforts to prevent AI companies from using their content without authorization to train large language models.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/new-york-times-signs-expanded-ai-content-deal-with-google-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Misuse</div>
+    <h3>Russian Firm Used AI to Lure Foreign Men to Fight in Ukraine, AI Companies Say</h3>
+    <p>A Russian software firm misused AI models and other products from Anthropic, OpenAI and Meta in a scheme to lure men from Africa, Asia and South America into fighting for Russia in Ukraine, the AI companies said on Tuesday. The campaign targeted economically vulnerable people in as many as 20 countries with promises of large signing bonuses and monthly salaries for noncombat roles, but records indicate the recruiters never intended to pay the bonuses. OpenAI said the operation appeared to have limited success, with only about 70 claimed recruits since 2025. Anthropic said at least 190 people entered the recruitment pipeline in September, 61 of whom were processed for visas and at least 15 of whom were recorded as arriving in Russia.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · AI Financial Risk</div>
+    <h3>Vulnerabilities in AI Financing Could Amplify a Market Correction, Says Bank of Canada</h3>
+    <p>Vulnerabilities in the way artificial intelligence projects are being financed could amplify a market correction, Bank of Canada Governor Tiff Macklem said on Tuesday in a Vancouver speech. As AI becomes more deeply embedded in finance, it also brings risks that could have implications for financial stability, he said. Tech companies investing in AI supply chains are sometimes creating circular financing between those companies, chipmakers and AI labs, while AI projects increasingly rely on debt and long-term commitments, including contracts for capacity at data centers that have not yet been built, raising the prospect of leverage on leverage. The direct exposure of Canadian banks to AI financing is still modest but is growing quickly.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/americas/vulnerabilities-ai-financing-could-amplify-market-correction-says-bank-canada-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 16 · NBA Honor</div>
+    <h3>Knicks' Jalen Brunson Named AP Male Athlete of Year</h3>
+    <p>Jalen Brunson was named the 2026 Associated Press Male Athlete of the Year on Tuesday after leading the New York Knicks to their first title in 53 years. Brunson, 30, became just the sixth NBA player to win the award since it was founded in 1931, and the first since LeBron James won it for the fourth time in 2020. The three-time All-Star point guard averaged 28.4 points, 6.1 assists, 3.2 rebounds and 1.2 steals in 19 postseason starts and was named the Finals MVP following a five-game series win against the San Antonio Spurs. Brunson received 18 votes from a panel of 58 sports journalists.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/knicks-jalen-brunson-named-ap-male-athlete-year--flm-2026-12-15/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>16 stories in this edition, as of 07:30 Beijing time on December 16, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow to watch: whether the Trump-Xi dinner produces news on extending the trade truce, while global purchasing managers' indexes and U.S. retail sales will help markets reassess the Federal Reserve's rate path.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 16, 2026 · Wednesday</span>
+        <span>No. 040 · 16 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 040</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>16 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月16日</strong>　星期三</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 16 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">道琼斯工业平均指数 · 周二收盘</div><div class="val">47713.51</div><div class="chg down">跌1.62%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 周二收盘</div><div class="val">23106.43</div><div class="chg down">跌0.87%</div></div><div class="cell"><div class="label">标普500指数 · 周二收盘</div><div class="val">6893.46</div><div class="chg down">跌1.3%</div></div><div class="cell"><div class="label">黄金 · 每金衡盎司</div><div class="val">$3716.10</div><div class="chg up">涨1.33%</div></div><div class="cell"><div class="label">布伦特原油 · 每桶</div><div class="val">$83.17</div><div class="chg down">跌1.9%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 佛罗里达G20峰会</div>
+      <h1>G20峰会落幕：俄罗斯重返舞台，中美贸易休战仍脆弱，AI治理无进展</h1>
+      <p class="deck">美国总统特朗普周二在佛罗里达州的高尔夫度假村主持二十国集团峰会第二天会议，议程包括如何监管人工智能，以及他今年与中国国家主席习近平的第四次会面。俄罗斯总统普京虽未亲赴佛罗里达，却应特朗普邀请以视频方式向主要经济体领导人发表讲话，欧洲领导人随即当面挑战其乌克兰战争叙事；特朗普则把习近平奉为贵宾，两人计划周二晚共进晚餐。峰会最实在的成果仍是维系脆弱的中美贸易休战，而在人工智能治理上，中美只重申合作意愿，没有拿出规则。这场峰会因此既展示了特朗普的个人外交，也暴露了主要经济体在贸易、战争与新技术规则上的深刻分歧。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>俄罗斯外交部长拉夫罗夫率团出席，周一晚还受到特朗普在海湖庄园盛大招待会的亲自欢迎。俄方随后发布拉夫罗夫与美国国务卿鲁比奥、副总统万斯和特使威特科夫看似融洽交谈的照片；威特科夫周二被问及俄罗斯是否入侵乌克兰时拒绝回答。德国总理默茨则表示，只有莫斯科能停止始于2022年全面入侵的流血冲突，特朗普事后还打趣说默茨当天对某人火力全开，并强调乌克兰总统泽连斯基必须走向和平协议。
+
+中美方面，习近平感谢特朗普的欢迎晚宴，特朗普也把他安排在全体会议自己右侧就座。两人此前已分别在5月、9月和11月会面，但贸易、技术与安全分歧仍远未解决。贸易休战将于1月10日到期，美国贸易代表格里尔表示，延期未必会在晚餐后宣布，但在到期前仍有时间达成一致；特朗普还会提出改善关键矿产流动的需要。人工智能议题上，特朗普拒绝国际监督，习近平则介绍由中国牵头、数十国参与的AI联盟，双方没有宣布新协议。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/china/g20-takeaways-boost-russia-warm-welcome-xi-little-progress-ai-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">乌克兰战争</div>
+        <h2 class="mini-head">泽连斯基：若俄罗斯停战，愿让位且不再竞选</h2>
+        <p class="body-text">乌克兰总统泽连斯基周二接受路透社采访时表示，如果俄罗斯同意停止战争，他准备让位，并且不再参加未来选举。他驳斥俄罗斯总统普京关于乌克兰政府不合法的说法，称这只是莫斯科拖延冲突的借口；普京周一在G20峰会上重复了这一说法。泽连斯基还透露，美国总统特朗普上周曾请他前往莫斯科与普京会谈，但他已拒绝，表示愿意在任何中立地点举行会谈。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/europe/zelenskiy-says-he-is-ready-step-aside-if-russia-stops-war-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">美土防务</div>
+        <h2 class="mini-head">特朗普对埃尔多安称，F-35与F-16战机已准备就绪</h2>
+        <p class="body-text">美国总统特朗普周二在G20会议间隙的签署仪式上告诉土耳其总统埃尔多安，安卡拉想购买的F-35和F-16战斗机已全部准备就绪，并称土耳其完全符合资格、战机将快速交付。此前一天他表示，土耳其已达成协议处理其俄罗斯S-400防空系统，为美国出售F-35铺路，但双方都没有说明该系统将送往何处。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/trump-tells-erdogan-f-35s-are-set-go-turkey-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>G20峰会落幕，俄罗斯重返舞台，中美贸易休战仍脆弱，AI治理没有实质进展。</li><li>泽连斯基表示，若俄罗斯同意停战，他愿意让位且不再竞选未来选举。</li><li>中国11月零售销售仅增长0.5%，固定投资继续收缩，增长更依赖出口。</li><li>道指与纳指跌去今年全部涨幅，投资者担忧AI需求与通胀前景。</li><li>甲骨文云业务加速、英伟达被曝为其设备融资，AI建设的资金链成为焦点。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">美国医保</div>
+        <h4>美政府据报延长平价医疗法案投保期</h4>
+        <p class="body-text">据《华尔街日报》周二援引知情人士报道，特朗普政府将延长《平价医疗法案》计划的投保期，此前健康保险代理人与保险公司抱怨部分客户在报名技术上遇到问题。按新时间表，明年1月1日生效保障的报名截止日将从12月15日推迟到12月22日，2月生效保障的截止日则延至1月底。</p>
+        <p class="src">来源：路透社 · 华尔街日报 · <a href="https://www.reuters.com/world/trump-administration-will-extend-affordable-care-act-enrollment-period-wsj-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：G20峰会让俄罗斯重返主要经济体舞台，中美则守住脆弱休战；泽连斯基表态愿让位、土耳其战机交易推进，显示多条外交线同时松动又充满变数。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中国经济</div>
+    <h3>中国经济动能再弱，出口成唯一亮点</h3>
+    <p>中国11月数据再显内需疲弱：前11个月固定投资同比下降8.9%，降幅大于前10个月的8.1%；11月零售销售同比仅增长0.5%，略高于10月的0.4%。房地产投资在1月至11月下降22.1%，房价继续下跌。与之相对，11月出口同比增长超过30%，对欧洲发货增长近18%，对美国增长14.5%，工业生产同比增长4.6%。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/world/china/chinas-economy-sputters-further-leaving-exports-as-the-only-plus-eeb3710f" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 美债持仓</div>
+    <h3>外国持有美债10月回升，中国连续五个月减持</h3>
+    <p>美国财政部周二数据显示，外国持有美国国债10月增至9.326万亿美元，高于9月的9.241万亿美元。日本持仓升至1.094万亿美元，增长近3%，仍为最大外国持有者；中国持仓下降近1%至5587亿美元，连续第五个月减少，为2008年7月以来最低。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/foreign-us-treasury-holdings-rise-october-china-cuts-exposure-further-data-show-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 中美贸易</div>
+    <h3>美贸易代表：中美休战或短期延长，稀土仍是焦点</h3>
+    <p>美国贸易代表格里尔在G20峰会期间接受路透社采访时表示，中美贸易关系走在正确轨道上，这应使双方能在1月10日到期前短期延长关税上限协议。他称特朗普周二将向习近平提出改善稀土和关键矿产流动的需要；釜山达成的休战本应把稀土供应恢复到限制前水平，尽管美国企业报告有所改善，仍需进一步进展。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/us-trade-chief-eyes-short-term-china-truce-extension-ahead-trump-xi-dinner-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股收盘</div>
+    <h3>道指与纳指跌去今年全部涨幅，AI与通胀忧虑压盘</h3>
+    <p>美股周二收跌，道琼斯工业平均指数下跌786.04点或1.62%，报47713.51点，为4月10日以来首次年内转跌；纳斯达克综合指数下跌202.32点或0.87%，报23106.43点，也跌去今年涨幅；标普500指数下跌91.12点或1.3%，报6893.46点，年内仍略有上涨。甲骨文股价大涨9.9%、云收入跃升80%，仍不足以抵消市场对AI需求持续性和通胀的担忧，纽约联储主席威廉姆斯称利率明年可能仍需上调。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/stocks/dow-and-nasdaq-lose-2026-gains-amid-tech-inflation-fears-a0a638a8" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">-1.62%</div><div class="small">道琼斯工业平均指数周二跌幅，收于47713.51点</div><div class="note">道指与纳指均跌去今年全部涨幅，标普500指数仍略高于年初水平。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 美国通胀</div>
+    <h3>美国11月生产者价格回落，服务成本仍推高通胀</h3>
+    <p>美国劳工部周二公布，11月最终需求生产者价格指数环比下降0.1%，10月为下修后的增长0.1%；路透社调查的经济学家原预计下降0.2%。截至11月的12个月，生产者价格上涨5.7%，低于10月的6.3%。能源价格回落带来缓解，但服务成本上升显示通胀可能在一段时间内保持高位。美联储上周已加息25个基点至4.00%至4.25%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/us/us-producer-prices-ease-november-amid-lower-energy-prices-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 投资者调查</div>
+    <h3>美银调查：全球投资者12月仍乐观，AI是最大尾部风险</h3>
+    <p>美国银行月度基金经理调查显示，尽管担忧AI泡沫及与AI超大规模企业相关的信贷风险，全球投资者12月仍保持乐观，软着陆预期上升，股票配置增加。59%的受访者预计经济软着陆，高于11月的50%，只有4%预计硬着陆；现金持有降至3.5%。调查于12月4日至10日进行，共有161名参与者，管理资产规模4640亿美元。两大尾部风险均与AI有关。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/global-investors-stay-bullish-december-despite-ai-fears-bofa-survey-shows-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · 甲骨文财报</div>
+    <h3>甲骨文云业务加速缓和融资忧虑，AI阴霾仍在</h3>
+    <p>甲骨文股价周二盘前上涨5.4%，投资者聚焦其云业务加速和AI建设融资计划更清晰，暂时忽略合同积压订单回落。该股今年截至上一交易日已下跌约49%，若涨幅保持，市值将增加超过160亿美元。公司周一报告，第二季度合同积压订单从前三个月的6640亿美元降至6380亿美元，尽管同期新签420亿美元云合同；自由现金流为负244亿美元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/oracle-rises-cloud-growth-eases-funding-worries-ai-fears-linger-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · AI融资</div>
+    <h3>英伟达据报为甲骨文提供157亿美元设备融资</h3>
+    <p>据Semafor周二报道，英伟达是甲骨文本周披露的157亿美元融资安排背后的供应商，这将加深这家芯片制造商为其所供应的AI建设提供资金的角色。英伟达与甲骨文未立即回应置评请求，路透社也未能独立核实。甲骨文周一在第二季度财报电话会上披露该担保融资时未点名供应商，财务总监称借款固定利率为5.5%、五年偿还并由所融资设备担保，公司并非必须动用。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/retail-consumer/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI版权</div>
+    <h3>纽约时报与谷歌扩大AI内容授权协议</h3>
+    <p>《纽约时报》周二表示，将允许谷歌在扩大的授权协议下把其内容用于这家科技公司的AI产品和服务，这是AI开发者与寻求新闻作品补偿的出版商之间一系列协议的最新一例。该报称，新协议符合其参与此类合作的方式，并认可其新闻的价值。谷歌10月表示已与包括CNN和Axios在内的400多家出版商合作其新闻AI试点项目。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/new-york-times-signs-expanded-ai-content-deal-with-google-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI滥用</div>
+    <h3>AI公司称俄企用AI诱骗外国男子赴乌克兰作战</h3>
+    <p>Anthropic、OpenAI和Meta周二表示，一家俄罗斯软件公司滥用其AI模型和其他产品，诱骗来自非洲、亚洲和南美洲的男子为俄罗斯在乌克兰作战。该活动针对多达20个国家的经济弱势人群，以大额签约奖金和月薪承诺非战斗岗位，但记录显示招募者从未打算支付奖金。OpenAI称自2025年以来约70人被招募，Anthropic称9月至少190人进入流程、至少15人抵达俄罗斯。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · AI金融风险</div>
+    <h3>加拿大央行警告AI融资脆弱性或放大市场回调</h3>
+    <p>加拿大央行行长麦克勒姆周二在温哥华演讲时警告，人工智能项目融资方式的脆弱性可能放大市场回调。他表示，AI越深入嵌入金融，带来的风险越可能影响金融稳定；投资AI供应链的科技公司有时在彼此、芯片制造商和AI实验室之间形成循环融资。AI项目日益依赖债务和长期承诺，包括尚未建成的数据中心容量合同，带来杠杆叠加杠杆的前景。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/americas/vulnerabilities-ai-financing-could-amplify-market-correction-says-bank-canada-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 16 条 · NBA荣誉</div>
+    <h3>布伦森当选美联社年度最佳男运动员</h3>
+    <p>尼克斯后卫布伦森周二当选2026年美联社年度最佳男运动员，此前他带领球队夺得53年来首冠。30岁的他是该奖1931年设立以来第六位获奖的NBA球员；季后赛场均28.4分、6.1次助攻，并当选总决赛最有价值球员。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/knicks-jalen-brunson-named-ap-male-athlete-year--flm-2026-12-15/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 16 条，截至北京时间2026年12月16日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日值得跟踪：中美晚餐后贸易休战延期是否有新说法，全球采购经理人指数与美国零售销售数据也将公布，市场将据此再判美联储加息路径。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月16日 · 星期三</span>
+        <span>第 040 期 · 共 16 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
