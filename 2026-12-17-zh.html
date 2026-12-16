@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月17日 · 第 041 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 041</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>15 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 17, 2026</strong> &nbsp;·&nbsp; Thursday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>15 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">Dow · Wednesday</div><div class="val">+0.4%</div><div class="chg up">Rose</div></div><div class="cell"><div class="label">S&amp;P 500 · Wednesday</div><div class="val">+1.2%</div><div class="chg up">Rose</div></div><div class="cell"><div class="label">Nasdaq · Wednesday</div><div class="val">+1.5%</div><div class="chg up">Rose</div></div><div class="cell"><div class="label">Oil · Wednesday</div><div class="val">+3%</div><div class="chg up">Rose</div></div><div class="cell"><div class="label">New York gold · Wednesday</div><div class="val">$3,617.80</div><div class="chg down">Fell 2.6%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page Lead · China-U.S. and AI</div>
+      <h1>Trump says he and Xi discussed AI guardrails, with joint or separate action possible</h1>
+      <p class="deck">U.S. President Donald Trump told Reuters on Wednesday that he discussed artificial intelligence guardrails over dinner with Chinese President Xi Jinping on Tuesday, saying Xi was inclined to do something on safeguards and that the two nations would decide whether to act together or separately. At the Group of 20 summit on Tuesday, Trump rejected international oversight of artificial intelligence but left open the possibility of agreeing safeguards with China, even as Beijing and European leaders pressed for broader cooperation to control the rapidly advancing technology. The two leaders also discussed chip cooperation and trade, while it remained unclear whether they had made progress toward extending a trade truce before its January 10 expiry, linking the dinner signals to both technology competition and China-U.S. economic ties.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>Speaking by phone, Trump told Reuters that if Xi put guardrails in place, he wanted to do the same. Asked about cooperation in the chip sector, he said the United States would love to cooperate on non-elite chips. Xinhua said the two countries had agreed to cooperate in the chip sector for mutual benefit, but it remained unclear whether they had made progress toward extending the trade truce before its January 10 expiry. Trump confirmed that he had discussed trade with Xi but did not elaborate on the details.
+
+The two leaders also discussed the case of Nvidia founder Jensen Huang, who has acknowledged an affair with Alice Huang, a former executive of Singaporean cloud firm Megaspeed. U.S. officials have accused her of having links to Chinese intelligence, an allegation Beijing denies. Jensen Huang stepped down on November 12 following reports about the affair, sending Nvidia shares lower. Trump urged the board to reinstate him, and he returned to his post on November 23. Trump said Xi had a lot of respect for Jensen Huang.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/trump-tells-reuters-that-he-xi-discussed-ai-guardrails-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">U.S. Congress</div>
+        <h2 class="mini-head">Senate Republican leader sees no path on Iran war restrictions</h2>
+        <p class="body-text">U.S. Senate Majority Leader John Thune said on Wednesday that there did not appear to be a path toward bipartisan agreement on language to limit President Donald Trump's Iran war. Democrats have said they would oppose the National Defense Authorization Act without restrictions, and the House had failed to advance it for a second time in less than a week, raising the possibility that Congress might not pass it for the first time in 65 years. This year's bill authorizes $1.15 trillion in military spending and includes three measures aimed at tightening China's access to AI chips.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/top-us-senate-republican-sees-no-path-iran-war-restrictions-funding-talks-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">U.S.-Cuba</div>
+        <h2 class="mini-head">Cuba says there is still no dialogue with the U.S. and rejects political change</h2>
+        <p class="body-text">Cuba's Deputy Minister of Foreign Affairs Carlos Fernandez de Cossio said on Wednesday that Cuba and the United States were still not talking, even as Washington has ramped up pressure in recent weeks. Cuba remained open to talks only if they did not involve a change in the island's political system, and he said there was no specific dialogue at the moment, although embassies and communication channels exist in both countries. The United States earlier this year cut off Cuba's fuel supply and ratcheted up sanctions, and tensions have soared in recent months.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/americas/cuba-says-no-talks-happening-with-us-even-trump-administration-ramps-up-pressure-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Trump says he discussed AI guardrails with Xi, with chips and the trade truce in focus.</li><li>The Philippine Senate is set to rule in Vice President Duterte's impeachment trial.</li><li>U.S. tech stocks rebound as an $8.5 billion Apple-Micron chip deal lifts AI shares.</li><li>Anthropic is in talks on about $17 billion in financing to buy Nvidia chips.</li><li>Five states sue U.S. and Chinese AI giants, seeking independent safety oversight.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Sanctions</div>
+        <h4>U.S. sanctions 17 people and six entities over alleged Bahamas drug ring</h4>
+        <p class="body-text">The U.S. Treasury Department on Wednesday sanctioned 17 individuals and six entities it said make up a Bahamas-based drug trafficking network responsible for smuggling cocaine from South America to the United States. The State Department also imposed visa restrictions on 20 Bahamian family members and business associates. Treasury estimated that the network has been responsible for the acquisition, transportation and distribution of approximately 15,000 kilograms of cocaine annually, relying on corrupt law enforcement and government officials to move drugs through regional airports and seaports and launder proceeds through government contracts.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us/us-sanctions-17-people-six-firms-alleging-ties-bahamas-drug-ring-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: as Beijing and Washington signal possible movement on AI guardrails and chips, deadlock over Iran war limits and U.S.-Cuba tensions show pressure on several diplomatic fronts.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · Philippines</div>
+    <h3>Philippine Senate to deliver verdict in Duterte impeachment trial on Thursday</h3>
+    <p>The Philippine Senate is set to deliver a verdict on Thursday in the impeachment trial of Vice President Sara Duterte, in the final act of a politically charged, 23-week spectacle. Duterte, 48, is accused of accumulating unexplained wealth as vice president; she denies wrongdoing and has described the trial as political persecution. A conviction could remove her from office, bar her from future public office and derail her bid to succeed President Ferdinand Marcos Jr in 2028. Voting is expected to begin at 1 p.m.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/philippines-vp-duterte-faces-make-or-break-ruling-impeachment-trial-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Indonesia</div>
+    <h3>Indonesia's central bank surprises with a 25-basis-point hike to defend the rupiah</h3>
+    <p>Indonesia's central bank raised its benchmark interest rate on Wednesday for a second consecutive month, lifting the 7-day reverse repurchase rate by 25 basis points to 6.25% and defying expectations among most economists surveyed by Reuters. Bank Indonesia has raised the benchmark by 150 basis points since May to defend the rupiah, this year's worst-performing emerging Asian currency, which sank to a fresh record low of 18,440 per dollar on Tuesday. Governor Destry Damayanti described the rupiah as too cheap compared with its fundamentals and said the bank wanted to guard against imported inflation in 2027.</p>
+    <p class="src">Source: Reuters via KRRO · <a href="https://krro.com/2026/12/16/indonesia-central-bank-hikes-rates-again-to-defend-rupiah/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Hong Kong Listings</div>
+    <h3>A.S. Watson reportedly aims to file for Hong Kong and London listings by year-end</h3>
+    <p>Hong Kong-based CK Hutchison's retail unit A.S. Watson Group was aiming to file for listings in Hong Kong and London this year, Bloomberg News reported on Wednesday, citing people familiar with the matter. The health and beauty retailer is working to submit applications to both exchanges this month, though timing may vary pending regulatory approval. Reuters reported earlier this year that the firm was seeking a valuation of around $30 billion. A.S. Watson operates chains including Watsons and Superdrug across Asia and Europe, with more than 17,000 stores in 31 markets.</p>
+    <p class="src">Source: Reuters · Bloomberg · <a href="https://www.reuters.com/business/retail-consumer/ck-hutchisons-watson-eyes-dual-listing-filing-by-year-end-bloomberg-news-reports-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · U.S. Stocks</div>
+    <h3>Tech rebound lifts U.S. stocks as Apple-Micron deal aids AI shares</h3>
+    <p>Tech stocks bounced back on Wednesday, sending the Nasdaq Composite higher, with all three U.S. stock indexes up. Nvidia and Anthropic rose in midday trading, while an $8.5 billion deal between Apple and Micron Technology to manufacture memory chips sent Micron's stock up more than 6% and aided AI-related shares from Intel to Sandisk. The rally came a day after the Dow industrials slid into negative territory for 2026 for the first time since April. The dollar strengthened against the euro and yen, and Bitcoin fell to about $43,000.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/commodities-futures/u-s-futures-rebound-as-investor-sentiment-remains-mixed-ef3e3ec2" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">$8.5 billion</div><div class="small">Size of the Apple-Micron memory chip deal</div><div class="note">The deal sent Micron shares up more than 6% and aided AI-related shares from Intel to Sandisk.</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">No. 09 · U.S. Consumer</div>
+    <h3>U.S. retail sales flat in November as core sales rise 0.7%</h3>
+    <p>U.S. retail sales were unchanged in November as lower gasoline prices weighed on receipts at service stations, offsetting strong gains elsewhere, the Commerce Department said on Wednesday. The flat reading followed an upwardly revised 0.3% increase in October, while the national average gasoline price declined by about 11% in November. Retail sales excluding automobiles, gasoline, building materials and food services increased 0.7%, above economists' forecast of 0.4%, showing resilience in the measure that corresponds most closely with the consumer spending component of gross domestic product.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/us-retail-sales-unchanged-november-expected-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · AI Financing</div>
+    <h3>Anthropic in talks on about $17 billion financing to buy Nvidia chips</h3>
+    <p>Anthropic is in talks with lenders to raise about $17 billion to buy chips from Nvidia, Bloomberg News reported on Wednesday, with Goldman Sachs, Apollo Global Management and Blackstone in talks to arrange the deal, citing people familiar with the matter. It would be the first such deal out of a $500 billion partnership that Nvidia announced earlier this year. The financing is at an early stage and details including its size and structure may change. Anthropic declined to comment, while the other companies did not immediately respond to requests for comment.</p>
+    <p class="src">Source: Reuters · Bloomberg · <a href="https://www.reuters.com/legal/transactional/goldman-apollo-talks-anthropics-17-billion-chip-financing-bloomberg-news-reports-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · AI Credit</div>
+    <h3>OpenAI faces bank resistance in bid for additional credit ahead of IPO</h3>
+    <p>OpenAI is facing resistance from some banks as it seeks additional credit ahead of a planned initial public offering, two people familiar with the matter said. Some banks are wary of increasing exposure as investors grow more cautious about companies facing a prolonged path to profitability. OpenAI plans to expand an existing, unused revolving credit facility secured in March that had grown to approximately $5.2 billion by July. The ChatGPT maker is expected to burn through $45 billion in cash in 2026 and another $40 billion in 2027, underscoring the cost of AI infrastructure.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/openai-faces-resistance-banks-bid-additional-credit-sources-say-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · AI Regulation</div>
+    <h3>Google to pay $1 billion and let schools opt out of AI search mode in FTC settlement</h3>
+    <p>Alphabet's Google has agreed to pay $1 billion and let parents and schools use its online search engine without AI mode to settle claims by the U.S. Federal Trade Commission, an FTC official told Reuters. Google came under fire this year when it announced it would turn off AI tools by default on school accounts but provided no way for schools to turn off the AI chatbot interface embedded in its search engine. Under the settlement, Google must let parents and schools switch to web search mode without AI features, and parents will also be able to disable Gemini.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · AI Lawsuit</div>
+    <h3>Five U.S. states sue American and Chinese AI giants, demanding independent safety oversight</h3>
+    <p>Attorneys general of Kentucky, New Mexico, New Hampshire, Louisiana and Rhode Island sued OpenAI, Anthropic, Alphabet's Google, Meta, SpaceX and Chinese rivals including Alibaba and DeepSeek in Rhode Island District Court on Wednesday. Rather than seeking monetary damages, the five states want an injunction preventing the companies from developing or releasing high-risk AI models without independent safety oversight, arguing that the systems pose unacceptable risks to children and public safety.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Health</div>
+    <h3>OpenAI Foundation commits $200 million to fight TB and newborn deaths</h3>
+    <p>The non-profit that controls OpenAI will give $200 million to researchers in the U.S., UK and South Africa tackling tuberculosis and newborn mortality, it announced on Wednesday, as it seeks to show that artificial intelligence can help humanity. The two largest grants are $77.2 million to the University of Cape Town for work on TB vaccines, including AI-designed candidates, and $37.4 million to Northwestern University in the U.S. to use AI to build an early-warning system to identify newborn babies at high risk for health problems.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/healthcare-pharmaceuticals/openai-foundation-commits-200-million-grants-fight-tb-newborn-deaths-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 15 · Football</div>
+    <h3>FIFA rejects calls for independent investigation into aborted investment plan</h3>
+    <p>FIFA has rejected calls for an independent investigation into its aborted multi-billion-dollar World Cup investment project, according to a document seen by Reuters. In a 16-page response circulated to Council members on December 12 ahead of a Wednesday meeting in Doha, world soccer's governing body said President Gianni Infantino's apology in October did not extend to shortcomings in the development of the FIFA Forward Enterprise project itself, but related to the timing of communications after the proposal was leaked to the media.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/media-telecom/fifa-rejects-calls-independent-investigation-into-aborted-investment-plan-2026-12-16/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>15 stories in this edition, as of 07:30 Beijing time on December 17, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow, watch the European Central Bank and Bank of England rate decisions, U.S. jobless claims, and the Philippine Senate vote in Duterte's impeachment trial.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 17, 2026 · Thursday</span>
+        <span>No. 041 · 15 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 041</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>15 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月17日</strong>　星期四</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 15 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">道指 · 周三</div><div class="val">+0.4%</div><div class="chg up">上涨</div></div><div class="cell"><div class="label">标普500 · 周三</div><div class="val">+1.2%</div><div class="chg up">上涨</div></div><div class="cell"><div class="label">纳斯达克 · 周三</div><div class="val">+1.5%</div><div class="chg up">上涨</div></div><div class="cell"><div class="label">油价 · 周三</div><div class="val">+3%</div><div class="chg up">上涨</div></div><div class="cell"><div class="label">纽约金价 · 周三</div><div class="val">$3,617.80</div><div class="chg down">下跌2.6%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 中美与AI</div>
+      <h1>特朗普称与习近平谈AI护栏，中美或各自或共同行动</h1>
+      <p class="deck">美国总统特朗普周三告诉路透社，他周二与中国国家主席习近平共进晚餐时讨论了人工智能护栏，并称习近平倾向于在这方面有所行动，两国将决定共同行动还是各自行动。特朗普同日在二十国集团峰会上拒绝了对人工智能的国际监督，却为与中国达成保障措施留下了空间；北京与欧洲领导人则推动更广泛合作，以管控快速发展的人工智能技术。双方还谈及芯片合作与贸易，贸易休战将于1月10日到期，是否取得延长进展仍不明确，这使晚餐释放的信号同时牵动科技竞争与中美经贸关系。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>特朗普在电话中对路透社说，如果习近平设置护栏，他也想这样做；被问及芯片领域合作时，他表示愿意在非高端芯片方面合作。新华社称，两国已同意本着互利原则在芯片领域开展合作，但报道指出，贸易休战在1月10日到期前能否延长仍不清楚，特朗普只确认与习近平讨论了贸易，没有展开细节。
+
+两名领导人还讨论了英伟达创始人黄仁勋的个案。黄仁勋承认与新加坡云计算公司Megaspeed前高管Alice Huang有婚外情，美方官员指她与中国情报机构有关，北京否认这一指控。黄仁勋11月12日离职，英伟达股价随之下跌；特朗普敦促董事会恢复其职务，他已于11月23日复职。特朗普称，习近平对黄仁勋颇为尊重。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/trump-tells-reuters-that-he-xi-discussed-ai-guardrails-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">美国国会</div>
+        <h2 class="mini-head">参议院共和党领袖称伊朗战争限制条款无达成路径</h2>
+        <p class="body-text">美国参议院多数党领袖图恩周三表示，围绕限制特朗普伊朗战争的条款，暂看不到两党达成协议的路径。民主党人称，没有限制条款便反对国防授权法案；众议院此前一周内第二次未能推进该法案，僵局使国会可能65年来首次无法通过该法案。今年法案授权1.15万亿美元军费，并包含三项收紧中国获取AI芯片的措施。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/top-us-senate-republican-sees-no-path-iran-war-restrictions-funding-talks-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">美古关系</div>
+        <h2 class="mini-head">古巴称与美国仍无对话，拒绝改变政治制度</h2>
+        <p class="body-text">古巴驻美最高外交官、副外长费尔南德斯·德科西奥周三表示，尽管美国近几周加大施压，两国仍未展开对话。古巴愿谈判，但前提是不涉及改变岛内政治制度；他称目前没有具体对话，双方虽有使馆和沟通渠道。美国今年早些时候切断古巴燃料供应并加强制裁，紧张关系近月显著升温。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/americas/cuba-says-no-talks-happening-with-us-even-trump-administration-ramps-up-pressure-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>特朗普称与习近平讨论AI护栏，芯片合作与贸易休战成焦点。</li><li>菲律宾参议院将就副总统杜特尔特弹劾案作出裁决。</li><li>美股科技股反弹，苹果与美光85亿美元芯片交易提振AI相关股份。</li><li>Anthropic洽谈约170亿美元融资，用于购买英伟达芯片。</li><li>五州起诉中美AI巨头，要求高风险模型接受独立安全监督。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">制裁缉毒</div>
+        <h4>美国制裁17人与6家实体，指涉巴哈马贩毒网络</h4>
+        <p class="body-text">美国财政部周三制裁17名个人和6家实体，称其构成巴哈马贩毒网络，负责将可卡因从南美走私至美国；国务院另对20名家属及商业伙伴实施签证限制。财政部估计，该网络每年获取、运输和分销约15,000公斤可卡因，并依赖腐败执法与政府官员，经地区机场和港口运毒、利用政府合同洗钱。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us/us-sanctions-17-people-six-firms-alleging-ties-bahamas-drug-ring-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：中美在AI护栏与芯片合作上释放信号之际，华盛顿的伊朗战争授权僵局与美古紧张关系，显示美国外交同时面临多线压力。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 菲律宾政局</div>
+    <h3>菲律宾参议院周四裁决杜特尔特弹劾案</h3>
+    <p>菲律宾参议院周四将就副总统萨拉·杜特尔特弹劾案作出裁决，为长达23周的政治风波画上句号。48岁的杜特尔特被指任副总统期间积累不明财富，她否认不当行为，并称弹劾是政治迫害。若被定罪，她可能被免职并禁止再任公职，其2028年接替总统马科斯的竞选前景也将受挫；投票预计下午1时开始。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/philippines-vp-duterte-faces-make-or-break-ruling-impeachment-trial-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 印尼央行</div>
+    <h3>印尼央行意外加息25个基点捍卫印尼盾</h3>
+    <p>印度尼西亚央行周三连续第二个月加息，将7天逆回购利率上调25个基点至6.25%，出乎多数受访经济学家预料。自5月以来，该行累计加息150个基点，以捍卫今年表现最差的新兴亚洲货币印尼盾；印尼盾周二跌至每美元18,440的纪录低点。行长称印尼盾相对基本面太便宜，并希望防范2027年输入性通胀。</p>
+    <p class="src">来源：路透社（KRRO转引） · <a href="https://krro.com/2026/12/16/indonesia-central-bank-hikes-rates-again-to-defend-rupiah/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 港股上市</div>
+    <h3>屈臣氏据报拟年底前申请香港伦敦双重上市</h3>
+    <p>彭博新闻周三引述知情人士报道，香港长和旗下零售业务屈臣氏集团拟今年内申请在香港和伦敦上市，正争取本月向两地交易所提交申请，但时间可能因监管批准而变。路透社此前报道，该公司曾寻求约300亿美元估值。屈臣氏在亚洲和欧洲31个市场经营逾17,000家门店，旗下包括屈臣氏与Superdrug。</p>
+    <p class="src">来源：路透社 · 彭博社 · <a href="https://www.reuters.com/business/retail-consumer/ck-hutchisons-watson-eyes-dual-listing-filing-by-year-end-bloomberg-news-reports-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股反弹</div>
+    <h3>科技股反弹推高美股，苹果美光交易提振AI股份</h3>
+    <p>周三科技股反弹，纳斯达克综合指数走高，三大股指均上涨。英伟达与Anthropic午盘上涨；苹果与美光科技达成85亿美元存储芯片制造交易，带动美光股价涨逾6%，并提振英特尔至闪迪等AI相关股份。此前一天，道指自4月以来首次跌入2026年负收益区间；美元兑欧元和日元走强，比特币跌至约43,000美元。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/commodities-futures/u-s-futures-rebound-as-investor-sentiment-remains-mixed-ef3e3ec2" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">$8.5 billion</div><div class="small">苹果与美光存储芯片交易规模</div><div class="note">消息带动美光股价涨逾6%，并提振英特尔至闪迪等AI相关股份。</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">第 09 条 · 美国消费</div>
+    <h3>美国11月零售销售持平，核心销售增0.7%</h3>
+    <p>美国商务部周三称，11月零售销售持平，汽油价格下跌拖累加油站收入，抵消其他领域强劲增长；10月数据上修为增长0.3%。全国平均汽油价格11月下跌约11%。剔除汽车、汽油、建材和餐饮的核心零售销售增长0.7%，高于经济学家预期的0.4%，显示与国内生产总值消费部分最相关的支出仍具韧性。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/us-retail-sales-unchanged-november-expected-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · AI融资</div>
+    <h3>Anthropic洽谈约170亿美元融资购买英伟达芯片</h3>
+    <p>彭博新闻周三引述知情人士报道，Anthropic正与贷款机构洽谈筹集约170亿美元，用于购买英伟达芯片，高盛、阿波罗全球管理和黑石正商讨安排交易。这将是英伟达今年早些时候宣布的5,000亿美元合作计划下的首笔此类交易。融资仍处早期，规模与结构可能变化；Anthropic拒绝置评，其他公司未立即回应。</p>
+    <p class="src">来源：路透社 · 彭博社 · <a href="https://www.reuters.com/legal/transactional/goldman-apollo-talks-anthropics-17-billion-chip-financing-bloomberg-news-reports-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · AI信贷</div>
+    <h3>OpenAI扩大信贷遇银行阻力，IPO前融资承压</h3>
+    <p>两名知情人士称，OpenAI在计划首次公开募股前寻求扩大数十亿美元循环信贷额度，却遭部分银行阻力，银行担忧在投资者对盈利路径漫长企业更谨慎时增加敞口。现有未动用额度3月取得、7月增至约52亿美元。报道称，OpenAI预计2026年烧掉450亿美元现金，2027年再烧400亿美元，凸显AI基础设施投入压力。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/openai-faces-resistance-banks-bid-additional-credit-sources-say-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · AI监管</div>
+    <h3>谷歌同意付10亿美元和解，学校可退出AI搜索模式</h3>
+    <p>美国联邦贸易委员会官员告诉路透社，Alphabet旗下谷歌同意支付10亿美元，并允许家长和学校使用不带AI模式的搜索引擎，以和解委员会索赔。谷歌今年因宣布学校账户默认关闭AI工具、却不让学校关闭搜索内嵌AI聊天界面而受批评。和解要求提供不含AI功能的网页搜索模式，家长也可停用Gemini。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · AI诉讼</div>
+    <h3>美国五州起诉中美AI巨头，要求独立安全监督</h3>
+    <p>肯塔基、新墨西哥、新罕布什尔、路易斯安那和罗德岛五州总检察长周三在罗德岛联邦地区法院起诉OpenAI、Anthropic、谷歌、Meta、SpaceX以及阿里巴巴和DeepSeek等中国企业。五州不求赔偿，要求法院禁止企业在没有独立安全监督时开发或发布高风险AI模型，称相关系统对儿童和公共安全构成不可接受风险。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI医疗</div>
+    <h3>OpenAI基金会承诺2亿美元资助结核病与新生儿研究</h3>
+    <p>控制OpenAI的非营利机构周三宣布，将向美国、英国和南非研究人员提供2亿美元，攻克结核病和新生儿死亡问题。最大两笔资助为南非开普敦大学7,720万美元，用于包括AI设计候选疫苗在内的结核病疫苗研究；以及美国西北大学3,740万美元，用AI建立高风险新生儿早期预警系统。基金会希望展示AI造福人类的潜力。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/healthcare-pharmaceuticals/openai-foundation-commits-200-million-grants-fight-tb-newborn-deaths-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 15 条 · 足球治理</div>
+    <h3>国际足联拒绝就夭折投资计划展开独立调查</h3>
+    <p>路透社看到的文件显示，国际足联已拒绝就其夭折的数十亿美元世界杯投资项目展开独立调查。国际足联在12月12日传阅理事会成员的16页回应中称，主席因凡蒂诺10月的道歉并非针对FIFA Forward Enterprise项目本身的不足，而是针对提案泄露后沟通时机的失误；理事会周三在多哈开会。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/media-telecom/fifa-rejects-calls-independent-investigation-into-aborted-investment-plan-2026-12-16/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 15 条，截至北京时间2026年12月17日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注欧洲央行与英格兰银行利率决定、美国初请失业金数据，以及菲律宾参议院对杜特尔特弹劾案的投票结果。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月17日 · 星期四</span>
+        <span>第 041 期 · 共 15 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
