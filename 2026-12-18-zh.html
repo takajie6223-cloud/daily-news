@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月18日 · 第 042 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 042</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>15 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 18, 2026</strong> &nbsp;·&nbsp; Friday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>15 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">Dow Jones · Thursday</div><div class="val">+2.2%</div><div class="chg up">Wall Street rebounded strongly</div></div><div class="cell"><div class="label">S&amp;P 500 · Thursday</div><div class="val">+3.2%</div><div class="chg up">All 11 sectors rose</div></div><div class="cell"><div class="label">Nasdaq · Thursday</div><div class="val">+4.1%</div><div class="chg up">Tech shares led gains</div></div><div class="cell"><div class="label">Oil · Thursday</div><div class="val">+4%</div><div class="chg up">Tanker attacks lifted prices</div></div><div class="cell"><div class="label">Gold · Thursday</div><div class="val">+1.5%</div><div class="chg up">Safe-haven demand rose</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front page · Middle East war and energy</div>
+      <h1>Iran hits at least eight oil tankers in a day, sources say</h1>
+      <p class="deck">Iran hit at least eight oil tankers in incidents across the Middle East in the last 24 hours, maritime security sources said on Thursday, marking the biggest number of strikes in a single day since the US-Israeli war with Iran began in February, with six of the tankers carrying crude oil. The attacks came as Washington imposed an oil blockade on Iran to pile economic pressure on Tehran to reach a deal to end the conflict, while Gulf producers rushed cargoes through channels on the Omani side of the Strait of Hormuz before transferring oil in open waters in the Gulf of Oman. Iran Revolutionary Guards Navy said four oil tankers were on fire in the strait and declared a new phase of management of the waterway, sharply raising risks to energy shipping. Analysts said the increase in attacks indicated the oil blockade was having substantial negative effects on Iran economy, as Tehran sought to press Gulf states to persuade Washington to end the blockade.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>The attacks were spread across several waters. Drone attacks hit two oil tankers near Iraq Basra port on Wednesday, setting one ablaze and prompting the evacuation of both vessels crews, security and port officials said, while at least two tankers were damaged near ship-to-ship transfer areas off the United Arab Emirates hub of Fujairah in the Gulf of Oman, maritime security sources said. A further tanker was struck by an unknown projectile early on Thursday while trying to cross the Strait of Hormuz, according to British navy affiliated agency UKMTO, and Iranian officials did not immediately respond to a request for comment.
+
+Corey Ranslem, CEO of maritime intelligence group Dryad Global, said Iran will continue direct attacks on maritime, oil infrastructure and land-based strategic targets to exert pressure on Gulf states to persuade the United States to end the oil blockade, and that the increase in attacks indicated the blockade was having substantial negative effects on Iran and its economy. In a separate incident, Djibouti said on Thursday that 19 people had been rescued from an oil tanker that caught fire in the Gulf of Aden, while seven people were missing; the Dominica-flagged tanker Lilac, carrying 23 sailors and three security personnel, caught fire on Wednesday evening more than 30 nautical miles off Djibouti coast, and maritime security sources said Yemen Iran-backed Houthi movement may have carried out the attack.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/business/energy/iran-hits-least-eight-oil-tankers-day-sources-say-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">US politics</div>
+        <h2 class="mini-head">Congress overrides Trump veto of Epstein files bill</h2>
+        <p class="body-text">Congress voted overwhelmingly on Thursday to override President Donald Trump veto of legislation involving convicted sex offender Jeffrey Epstein, with the House voting 415-5 and the Senate 98-1. It was the first override of Trump second term, as Republicans joined Democrats and exposed his weakening grip on the party after the November midterm elections, with two years left in office.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/day-republican-defiance-exposes-limits-trumps-power-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Ukraine war</div>
+        <h2 class="mini-head">Russia says holiday ceasefires will extend to Black Sea</h2>
+        <p class="body-text">Temporary truces between Russia and Ukraine over Christmas and the New Year will include the Black Sea, Kremlin spokesman Dmitry Peskov said on Thursday, provided the Ukrainian side does not carry out strikes there. Russia and Ukraine are due to observe three separate 48-hour ceasefires between December 24 and January 8, marking Western Christmas, the New Year and Orthodox Christmas.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/russia-says-holiday-ceasefires-with-ukraine-will-extend-black-sea-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Iran hit at least eight oil tankers in a day, the most since the war began in February.</li><li>Congress overrode the Trump Epstein veto by 415-5 in the House and 98-1 in the Senate.</li><li>Philippine Vice President Duterte was convicted and barred from office, ending her 2028 bid.</li><li>The Bank of England held rates at 4% in a 5-4 vote as the ECB raised rates.</li><li>Nvidia rose 10% as Lutnick defended chip controls, and Micron guided revenue above estimates.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">US-Cuba ties</div>
+        <h4>Cuba bolsters defenses as US surveillance intensifies</h4>
+        <p class="body-text">Cuba said on Thursday it had updated its defense plans and stepped up military preparations, warning it is preparing for possible airstrikes or other attacks. General Roberto Legra told the National Assembly that US military reconnaissance flights around the island had increased from February to mid-December, and Cuba has carried out more than 1,700 local defense exercises.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/americas/cuba-bolsters-defenses-us-military-surveillance-intensifies-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: tanker attacks in the Middle East hit a daily high, Republicans in Washington joined Democrats to override a presidential veto, and Russia-Ukraine holiday truces are set to extend to the Black Sea.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 05 · Philippines</div>
+    <h3>Philippine Senate convicts VP Duterte, bars her from office</h3>
+    <p>The Philippine Senate, sitting as an impeachment court, barred Vice President Sara Duterte from government on Thursday over unexplained wealth, ending her ambitions to succeed President Ferdinand Marcos Jr in the 2028 election. Prosecutors alleged discrepancies of more than $12 million in her financial records, and she is the first vice president in Philippine history to be impeached, convicted and removed from office.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/sara-duterte-out-2028-race-takeaways-philippines-impeachment-trial-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · China-US trade</div>
+    <h3>US House approves Chinese car ban through at least 2042</h3>
+    <p>The US House on Thursday passed legislation that would ban Chinese cars until at least 2042 in the United States, approving it on a 405-7 vote after unanimous Senate approval on Wednesday, and sent it to President Donald Trump. The bill would allow the Commerce Department to extend the ban indefinitely on national security grounds and extend prohibitions to Chinese heavy-duty trucks and buses by 2032.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us-house-votes-overwhelmingly-approve-chinese-car-ban-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 07 · Central banks</div>
+    <h3>Bank of England pauses as ECB raises rates</h3>
+    <p>The Bank of England unexpectedly kept interest rates steady on Thursday, voting 5-4 to hold its main rate at 4% while lowering its inflation outlook for next year to 4% from 5%, and said a hike was possible in February as it battles to bring inflation back to its 2% target. The European Central Bank raised its main interest rate by a quarter of a percentage point, as expected, but signaled it may be on hold after the hike.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/europe/boe-rate-pause-ecb-hike-open-door-possible-policy-divergence-fed-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">5-4</div><div class="small">Bank of England holds rates at 4%</div><div class="note">The ECB raised rates by a quarter point the same day, as synchronous tightening by major central banks began to diverge.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 08 · Bank stocks</div>
+    <h3>US bank stocks endure longest rout in at least two decades</h3>
+    <p>US bank stocks just suffered their longest losing streak in at least two decades, with two of the biggest funds tracking US banks falling for 12 straight sessions through Tuesday close, their first such streak since the funds were set up in 2005 and 2006. Shares of JPMorgan Chase, Bank of America, Morgan Stanley and Goldman Sachs have fallen at least 20% from recent highs amid questions over cybersecurity, economic growth and the viability of the AI trade.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/finance/us-bank-stocks-endure-worst-rout-decades-pitfalls-multiply-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 09 · Bank of Japan</div>
+    <h3>Bank of Japan set to raise rates to 31-year high</h3>
+    <p>The Bank of Japan is set to raise its policy rate to 1.5% from 1.25% at its two-day meeting ending on Friday, taking rates to a 31-year high unseen since 1995 and stressing its resolve to keep pushing up borrowing costs. The yen has slid well below the 160 level seen as heightening intervention risk, while the policy rate would remain well below the Federal Reserve 4.00-4.25% range.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/bank-japan-raise-rates-31-year-high-signal-more-hikes-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · AI chips</div>
+    <h3>Nvidia shares jump as Lutnick defends China chip controls</h3>
+    <p>Nvidia shares rose 10% on Thursday as Commerce Secretary Howard Lutnick forcefully defended US chip-export controls at a Senate hearing, saying he did not believe CEO Jensen Huang had endangered national security or should face indictment. Lutnick said Nvidia has sold about 127,000 H200 chips to Chinese entities with department approval, and the company was set to add over $300 billion in market value if the gains held.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/nvidia-shares-jump-as-lutnick-defends-china-chip-controls-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · Memory chips</div>
+    <h3>Micron forecasts revenue above estimates on AI memory demand</h3>
+    <p>Micron Technology forecast second-quarter revenue of $68 billion, plus or minus $1.5 billion, above the analysts average estimate of $67.64 billion compiled by LSEG, indicating strong demand for memory chips used in AI data centers. The company also unveiled a $25 billion investment in a New York chip packaging facility, a day after expanding its partnership with Apple in an $8.5 billion deal for US-made memory chips.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/retail-consumer/micron-forecasts-second-quarter-revenue-above-estimates-steady-memory-chip-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · Chip security</div>
+    <h3>Foxconn cooperates with police after reported Nvidia chip theft</h3>
+    <p>Foxconn said on Thursday it had reported irregularities to police and dismissed staff after a Taiwanese media report that nearly 100 Nvidia chips had been stolen from a subsidiary factory and sold to Hong Kong and China. Broadcaster TVBS reported the chips were worth more than T$20 million ($604,833) and at least 10 people, including managers and employees, were suspected of involvement, details Reuters could not independently verify.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/foxconn-cooperating-with-police-after-reported-nvidia-chip-theft-taiwan-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · AI copyright</div>
+    <h3>Newsweek sues OpenAI over AI training on its articles</h3>
+    <p>US news magazine Newsweek filed a proposed class action lawsuit against OpenAI in Manhattan federal court on Thursday, alleging misuse of its work to train large language models, in the first class action brought by a news organization over AI training. The complaint said OpenAI scraped tens of thousands of articles to train the models behind ChatGPT and requested damages of up to $150,000 per work, while OpenAI has said its training is legal under fair use.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/newsweek-files-class-action-against-openai-over-ai-training-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI security</div>
+    <h3>AI startup Mercor confirms second cyberattack this year</h3>
+    <p>AI startup Mercor confirmed on Thursday that it faced a cyberattack, a second security breach this year, a day after Forbes reported Anthropic had suspended work with the company. The incident happened in late November, likely affected prominent customers including OpenAI and Google, and caused Google to pause its work, while Mercor said its systems contained the incident within 24 hours; it was valued at $20 billion after its November funding round.</p>
+    <p class="src">Source: Reuters · Forbes · <a href="https://www.reuters.com/legal/litigation/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 15 · Basketball</div>
+    <h3>NBA to hold annual preseason game in Doha from 2027</h3>
+    <p>The National Basketball Association will hold an annual preseason game in Doha beginning in 2027, the league and Qatar Sports Investments announced on Thursday, marking the first time the country will host NBA games. The multi-year collaboration will include interactive fan events and basketball experiences to grow the sport in Qatar, with the inaugural game and teams to be announced later; NBA games have aired in Qatar since the 2008-09 season.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/nba-plans-first-ever-games-doha-2026-12-17/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>15 stories in this edition, as of 07:30 Beijing time on December 18, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow, watch the yen and markets after the Bank of Japan rate decision, and security preparations ahead of protests in France on December 19.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 18, 2026 · Friday</span>
+        <span>No. 042 · 15 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 042</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>15 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月18日</strong>　星期五</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 15 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">道琼斯指数 · 周四</div><div class="val">+2.2%</div><div class="chg up">华尔街强劲反弹</div></div><div class="cell"><div class="label">标普500指数 · 周四</div><div class="val">+3.2%</div><div class="chg up">11个板块全部上涨</div></div><div class="cell"><div class="label">纳斯达克指数 · 周四</div><div class="val">+4.1%</div><div class="chg up">科技股领涨</div></div><div class="cell"><div class="label">原油 · 周四</div><div class="val">+4%</div><div class="chg up">油轮袭击推高油价</div></div><div class="cell"><div class="label">黄金 · 周四</div><div class="val">+1.5%</div><div class="chg up">避险需求升温</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 中东战争与能源</div>
+      <h1>伊朗一天袭击至少八艘油轮，创战争以来单日最高</h1>
+      <p class="deck">海上安全消息人士周四称，伊朗在过去24小时内袭击了中东各地至少八艘油轮，为今年2月美国与以色列对伊朗开战以来单日袭击数量最多的一次，其中六艘载有原油。袭击发生在美国对伊朗实施石油封锁、施压德黑兰达成结束冲突协议的背景下，海湾产油国正借道霍尔木兹海峡阿曼一侧水道抢运原油，再在阿曼湾开阔水域转运。伊朗革命卫队海军周三称霍尔木兹海峡有四艘油轮起火，并宣布进入水道管理新阶段，能源运输风险骤然升温。分析人士称，袭击增加表明石油封锁正对伊朗经济造成重大负面影响，德黑兰正试图迫使海湾国家劝说华盛顿结束封锁。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>袭击分布在多个海域。安全与港口官员称，周三无人机袭击伊拉克巴士拉港附近两艘油轮，其中一艘起火，两船船员均已疏散；海上安全消息人士称，阿联酋富查伊拉外海船对船转运区附近至少两艘油轮受损；英国海军关联机构UKMTO称，周四清晨另有一艘油轮在试图穿越霍尔木兹海峡时被不明投射物击中。伊朗官员周四未立即回应置评请求。
+
+海事智能公司Dryad Global首席执行官科里·兰斯勒姆表示，伊朗将继续直接袭击海上、石油基础设施与陆上战略目标，试图迫使海湾国家劝说美国结束石油封锁，袭击增加表明封锁正对伊朗及其经济造成重大负面影响。另一起事件中，吉布提周四称19人从亚丁湾一艘起火油轮获救、7人失踪；悬挂多米尼加旗的利拉克号载有23名船员与3名安保人员，周三晚在距吉布提海岸逾30海里处起火，消息人士称也门胡塞武装可能发动了袭击。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/business/energy/iran-hits-least-eight-oil-tankers-day-sources-say-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">美国政治</div>
+        <h2 class="mini-head">美国国会推翻特朗普否决，爱泼斯坦文件法案成法</h2>
+        <p class="body-text">美国国会周四以压倒性票数推翻总统特朗普对爱泼斯坦文件立法的否决，众议院415比5、参议院98比1，这是特朗普第二任期首次否决被推翻。共和党人与民主党人联手，显示11月中期选举后特朗普对本党掌控减弱，剩余两年任期议程面临更大阻力。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/day-republican-defiance-exposes-limits-trumps-power-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">俄乌战争</div>
+        <h2 class="mini-head">俄称节日停火将延伸至黑海，前提是乌方不袭击</h2>
+        <p class="body-text">克里姆林宫发言人佩斯科夫周四表示，俄乌在圣诞节和新年期间的临时停火将包括黑海，前提是乌方不在该区域发动袭击，否则俄军将立即回应。双方定于12月24日至1月8日间实施三次各48小时停火，分别对应西方圣诞节、新年和东正教圣诞节。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/russia-says-holiday-ceasefires-with-ukraine-will-extend-black-sea-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>伊朗一天袭击至少八艘油轮，创2月开战以来单日最高。</li><li>美国国会以415比5和98比1推翻特朗普对爱泼斯坦文件法案的否决。</li><li>菲律宾副总统杜特尔特被弹劾定罪并终身禁止从政，2028年总统梦碎。</li><li>英格兰银行5比4维持利率4%不变，欧洲央行如期加息。</li><li>卢特尼克为对华芯片管制辩护后英伟达涨10%，美光营收指引超预期。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">美古关系</div>
+        <h4>古巴加强战备，称美军侦察飞行自2月以来增加</h4>
+        <p class="body-text">古巴周四称已更新防御计划并加强军事准备，防范可能发生的空袭或其他攻击。武装部队第一副部长莱格拉对全国人民政权代表大会表示，美军在古巴周边侦察飞行自2月至12月中旬增加；古方已强化防区、动员预备役与民兵，并开展逾1700次地方防御演习。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/americas/cuba-bolsters-defenses-us-military-surveillance-intensifies-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：中东油轮袭击创单日新高之际，华盛顿共和党人罕见联手推翻总统否决，俄乌节日停火则将延伸至黑海。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 05 条 · 菲律宾政局</div>
+    <h3>菲副总统杜特尔特被弹劾定罪，终身禁止从政</h3>
+    <p>菲律宾参议院周四以弹劾法庭身份裁定副总统萨拉·杜特尔特不明财富罪名成立，立即免职并永久禁止担任公职，终结其2028年竞选总统的计划。检方指其财务记录与资产申报存在逾1200万美元差异；她是菲律宾史上首位被弹劾、定罪并免职的副总统。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/sara-duterte-out-2028-race-takeaways-philippines-impeachment-trial-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中美贸易</div>
+    <h3>美国众议院通过中国汽车禁令，至少持续至2042年</h3>
+    <p>美国众议院周四以405比7通过立法，禁止中国汽车进入美国市场至少至2042年，并将法案送交总统特朗普批准，参议院此前已一致通过。法案允许商务部以国家安全为由无限期延长禁令，并拟在2032年前把禁令扩大至中国重型卡车和巴士，路透社称这是数十年来最重大的汽车立法。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us-house-votes-overwhelmingly-approve-chinese-car-ban-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 07 条 · 央行政策</div>
+    <h3>英格兰银行意外按兵不动，欧洲央行如期加息</h3>
+    <p>英格兰银行周四意外以5比4投票维持主要利率在4%不变，同时下调明年通胀展望至4%，此前预期为5%，并称2月可能加息以使通胀回到2%目标。欧洲央行则如期加息0.25个百分点，但暗示此后可能暂停，与仍倾向继续加息的美联储形成政策分化。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/europe/boe-rate-pause-ecb-hike-open-door-possible-policy-divergence-fed-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">5比4</div><div class="small">英格兰银行维持利率4%不变</div><div class="note">欧洲央行同日加息0.25个百分点，主要央行同步紧缩出现分化。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 08 条 · 银行股</div>
+    <h3>美国银行股连跌12个交易日，为至少二十年最长跌势</h3>
+    <p>美国银行股刚经历至少二十年来最长连跌，两只主要银行ETF截至周二连跌12个交易日，为2005年和2006年设立以来首次。摩根大通、美国银行、摩根士丹利和高盛等大行股价均自近期高点跌去至少20%，网络安全、经济增长与AI交易可行性的疑问共同压制板块。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/finance/us-bank-stocks-endure-worst-rout-decades-pitfalls-multiply-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 09 条 · 日本央行</div>
+    <h3>日本央行料周五加息至1.5%，创31年新高</h3>
+    <p>日本央行料在周五结束的两天会议上把政策利率由1.25%上调至1.5%，为1995年以来最高水平，并强调继续推高借贷成本的决心。日元再度走弱、跌破被视为干预风险上升的160关口，令央行承压；但其利率仍远低于美联储4.00%至4.25%的区间。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/bank-japan-raise-rates-31-year-high-signal-more-hikes-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · AI芯片</div>
+    <h3>卢特尼克为对华芯片管制辩护，英伟达股价涨10%</h3>
+    <p>英伟达股价周四上涨10%，美国商务部长卢特尼克在参议院听证会上强力为芯片出口管制辩护，称不认为首席执行官黄仁勋危害国家安全或应被起诉。卢特尼克称英伟达已获批向中国实体售出约12.7万颗H200芯片；若当日涨幅保持，公司市值将增加逾3000亿美元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/nvidia-shares-jump-as-lutnick-defends-china-chip-controls-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · 存储芯片</div>
+    <h3>美光下季营收指引680亿美元，高于市场预期</h3>
+    <p>美光科技周四预计第二财季营收680亿美元，上下浮动15亿美元，高于LSEG汇总的分析师平均预期676.4亿美元，显示AI数据中心所用存储芯片需求强劲。公司同日宣布在纽约投资250亿美元建芯片封装厂，此前一天还与苹果扩大合作，达成85亿美元美国产存储芯片协议。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/retail-consumer/micron-forecasts-second-quarter-revenue-above-estimates-steady-memory-chip-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · 芯片安全</div>
+    <h3>富士康配合警方调查近100颗英伟达芯片被盗报道</h3>
+    <p>富士康周四称已就违规情况报警并开除相关员工，此前台湾媒体报道其子公司工厂近100颗英伟达芯片被盗并售往香港和中国大陆。TVBS称芯片价值逾2000万新台币，约60.4833万美元，涉案者至少10人，包括管理人员与员工；路透社未能独立核实盗窃细节。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/foxconn-cooperating-with-police-after-reported-nvidia-chip-theft-taiwan-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · AI版权</div>
+    <h3>《新闻周刊》起诉OpenAI，指其抓取数万篇文章训练模型</h3>
+    <p>美国《新闻周刊》周四在曼哈顿联邦法院对OpenAI提起拟议集体诉讼，指控其滥用该刊作品训练大语言模型，这是新闻机构就AI训练提起的首起集体诉讼。诉状称OpenAI抓取了数万篇文章训练ChatGPT背后的模型，要求每件作品最高15万美元赔偿；OpenAI此前称其训练属合理使用。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/newsweek-files-class-action-against-openai-over-ai-training-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI安全</div>
+    <h3>AI初创Mercor确认年内第二次遭网络攻击</h3>
+    <p>AI初创公司Mercor首席执行官周四确认公司遭到网络攻击，这是其年内第二次安全事件，此前《福布斯》报道Anthropic已暂停与该公司的合作。事件发生在11月下旬，可能影响OpenAI和谷歌等重要客户，谷歌已暂停合作；Mercor称安全系统在24小时内控制了事件，公司11月融资后估值200亿美元。</p>
+    <p class="src">来源：路透社 · 福布斯 · <a href="https://www.reuters.com/legal/litigation/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 15 条 · 篮球</div>
+    <h3>NBA将于2027年起在多哈办年度季前赛</h3>
+    <p>NBA与卡塔尔体育投资公司周四宣布，联盟将自2027年起在多哈举办年度季前赛，这将是卡塔尔首次承办NBA比赛。多年合作还包括互动球迷活动与篮球体验，旨在推动卡塔尔篮球发展，首届卡塔尔赛的日期与参赛球队稍后公布；NBA比赛自2008至09赛季起已在卡塔尔播出。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/nba-plans-first-ever-games-doha-2026-12-17/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 15 条，截至北京时间2026年12月18日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注日本央行利率决定公布后日元与市场反应，以及法国12月19日抗议活动前的安全部署。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月18日 · 星期五</span>
+        <span>第 042 期 · 共 15 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
