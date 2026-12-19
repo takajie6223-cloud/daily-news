@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 20, 2026 · No. 044</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 044</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>15 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 20, 2026</strong> &nbsp;·&nbsp; Sunday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>15 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Friday close</div><div class="val">7301.33</div><div class="chg up">Up 104.73 points, or 1.46%</div></div><div class="cell"><div class="label">Nasdaq Composite · Friday close</div><div class="val">24888.18</div><div class="chg up">Up 468 points, or 1.92%</div></div><div class="cell"><div class="label">Dow Jones Industrial · Friday close</div><div class="val">49574.63</div><div class="chg up">Up 600.84 points, or 1.23%</div></div><div class="cell"><div class="label">Brent crude · Friday</div><div class="val">$90.02</div><div class="chg up">Up 0.4%, gaining over 6% for the week</div></div><div class="cell"><div class="label">Gold · Friday</div><div class="val">$3,659.10</div><div class="chg down">Down 1.49% per troy ounce</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page Lead · Ukraine War Spillover</div>
+      <h1>US intelligence links Russia's GRU to Serbia explosives plant blasts that killed 14</h1>
+      <p class="deck">The US intelligence community has assessed that the GRU, Russia's military intelligence directorate, was behind the explosions at a Serbian explosives plant, according to a New York Times report citing unnamed American officials and an allied intelligence official familiar with the investigation. The December 12 blasts at a plant run by Prva Iskra-Namenska Proizvodnja, a state-owned Serbian defense and chemical manufacturing company, killed 14 people and ruined hundreds of homes. Security agencies have warned in recent months about threats to European companies supplying arms and munitions to Ukraine, though Serbia denies sending weapons directly to the Ukrainians. The CIA and the Office of the Director of National Intelligence did not immediately respond to a Reuters request for comment, Kremlin spokesman Dmitry Peskov could not be reached, and the Serbian president's office did not immediately respond.</p>
+      <div class="byline"><span>Source <b>Reuters · The New York Times</b></span></div>
+      <div class="lead-cols"><p>The explosions took place on December 12 at a plant operated by Prva Iskra-Namenska Proizvodnja, a state-owned Serbian defense and chemical manufacturing company. Reuters, citing the New York Times report, said the US intelligence community assessed that Russia's GRU military intelligence directorate was behind the blasts, based on unnamed American officials and an allied intelligence official familiar with the investigation. The death toll of 14 people and the destruction of hundreds of homes turned what might have been treated as an industrial disaster into a geopolitical incident with implications well beyond Serbia's borders.
+
+The wider context is pressure on Europe's defense supply chain. Security agencies have warned in recent months about threats to European companies supplying arms and munitions to Ukraine, even as Serbia denies sending weapons directly to the Ukrainians, a denial that sharpens questions about motive and about where the plant's output was headed. Official reactions so far have been silence: the CIA and the Office of the Director of National Intelligence did not immediately respond to Reuters, Kremlin spokesman Dmitry Peskov could not be reached, and the office of the Serbian president did not immediately respond to an emailed request for comment. What matters next is whether Washington presents evidence publicly and how Serbia's own investigation concludes.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/us-links-russias-gru-military-intelligence-serbia-plant-blasts-nyt-reports-2026-12-19/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Peacekeeping probe</div>
+        <h2 class="mini-head">Syria and Nepal seek UN-led probe into peacekeepers' deaths</h2>
+        <p class="body-text">Syria and Nepal on Saturday jointly called for an independent, United Nations-led probe into Israeli artillery fire that killed four Nepalese peacekeepers on December 16 in the buffer zone between Syria and the Israeli-occupied Golan Heights. Israel said a shell inadvertently struck a UN post, halted artillery and mortar fire in the area and promised accountability through its own investigation. Nepalese Foreign Minister Shisir Khanal visited wounded peacekeepers in Israel and met his Syrian counterpart in Damascus, while the UN force deployed since 1974 opened its own inquiry.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/syria-nepal-push-independent-un-probe-israeli-fire-that-killed-four-peacekeepers-2026-12-19/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Israeli politics</div>
+        <h2 class="mini-head">Netanyahu urges protests as Tel Aviv clashes turn violent again</h2>
+        <p class="body-text">Thousands protested against Israel's new government in Tel Aviv on Saturday and clashed with police, who said demonstrators hurled stones, lit fireworks and started a fire on the road, injuring six police officers, before water cannons were used to disperse the crowd. Former Prime Minister Benjamin Netanyahu urged supporters by video to keep demonstrating until Prime Minister Gadi Eisenkot's government fell. Eisenkot, who ousted Netanyahu on December 10, condemned the blocking of Knesset speaker Matan Kahana and has vowed to crack down on protest violence.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/netanyahu-calls-toppling-eisenkots-government-tel-aviv-protests-again-turn-2026-12-19/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>US intelligence links Russia's GRU to Serbia blasts that killed 14</li><li>Syria and Nepal seek UN-led probe into peacekeepers' deaths</li><li>Taiwan investigates US-blacklisted firms as chip controls tighten</li><li>Anthropic jumps 13% past $2 trillion ahead of Nasdaq-100 entry</li><li>Bank of Japan raises rates to 1.5%, highest in 31 years</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Fiscal reform</div>
+        <h4>Colombia passes watered-down tax reform worth about $14.5 billion</h4>
+        <p class="body-text">Colombia's Congress approved a fiscal reform at midnight on Friday to raise tax revenue and grant the president powers to cut public spending, after major changes that experts say leave it insufficient to put the country's finances in order. The bill is worth about 50 trillion pesos ($14.5 billion), equivalent to about 2.3% of gross domestic product in 2027 and around half of what the government originally sought. Backed by 53 Senate votes to 24, it adds a temporary five-percentage-point income tax surcharge for the largest companies, raising their rate to as much as 40%.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/americas/colombias-congress-passes-watered-down-tax-reform-bill-2026-12-19/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this edition: the Serbia blasts cast the Ukraine war's shadow over Europe's defense supply chain, while the Middle East faces both a peacekeeper probe and street clashes in Tel Aviv.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · Chip controls</div>
+    <h3>Taiwan to investigate firms on new US blacklist amid chip-smuggling crackdown</h3>
+    <p>Taiwan's economy ministry said on Saturday it would investigate and visit companies added to a trade blacklist by the Trump administration, as the US seeks to crack down on chip smuggling to China amid a scandal engulfing Nvidia. The US Commerce Department added 47 entities to the entity list, including three Chinese firms, over national security and diversion concerns, according to a Federal Register notice published on Friday. The list includes 10 Taiwanese companies and two individuals, and Taiwan said it would analyse their export data to determine whether trade regulations were violated.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/taiwan-investigate-companies-named-new-us-tech-blacklist-2026-12-19/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · North Korea meeting</div>
+    <h3>Kim Jong Un gives key speech at party plenary, sets 2027 direction</h3>
+    <p>North Korean leader Kim Jong Un made an important speech at the ruling party's plenary meeting on Saturday, state media KCNA reported. On the second day of the Third Plenary Meeting of the Workers' Party, Kim talked about the orientation of work in 2027, focusing on securing executive ability and potential for faster and more substantial advance and ensuring the comprehensive development of the state. KCNA did not elaborate on details. The meeting began on Friday and is expected to review policies, set priorities for 2027 and propose additional measures to strengthen nuclear forces.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/north-korean-leader-kim-makes-important-speech-plenary-meeting-kcna-reports-2026-12-19/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Hong Kong duty visit</div>
+    <h3>John Lee to report to state leaders in Beijing from Sunday</h3>
+    <p>Hong Kong Chief Executive John Lee will pay a duty visit to Beijing from December 20 to December 22 to brief state leaders on the latest developments in various aspects of Hong Kong, the government announced on Saturday. Carol Yip, Director of the Chief Executive's Office, will join the visit. During Lee's absence, Chief Secretary for Administration Chan Kwok-ki will serve as Acting Chief Executive. The announcement was issued at 11:00 Hong Kong time on Saturday, December 19, 2026, ahead of the three-day trip to the capital.</p>
+    <p class="src">Source: Hong Kong SAR Government press release · <a href="https://www.info.gov.hk/gia/general/202612/19/P2026121900237.htm" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · US stocks rebound</div>
+    <h3>US stocks extend rally as AI optimism returns; S&amp;P 500 closes at 7301.33</h3>
+    <p>US stocks ended the week higher on Friday, rallying on better consumer sentiment and renewed optimism around artificial intelligence. The S&amp;P 500 rose 104.73 points, or 1.46%, to 7301.33, the Nasdaq Composite gained 468 points, or 1.92%, to 24888.18 and exited correction territory, and the Dow Jones Industrial Average added 600.84 points, or 1.23%, to 49574.63. Investors were reassured by earnings from AI leaders including Oracle and by constructive US-China talks on compute and semiconductors, though Micron fell 6.2% on a cautious outlook.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/stocks/u-s-stocks-extend-rally-amid-improving-consumer-and-ai-sentiment-930a981b" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">7301.33</div><div class="small">S&amp;P 500 closing level on Friday</div><div class="note">Up 104.73 points, or 1.46%, as AI optimism and consumer sentiment extended the rally.</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">No. 09 · Bank of Japan</div>
+    <h3>Bank of Japan raises rates to 1.5%, highest in 31 years</h3>
+    <p>The Bank of Japan raised its benchmark interest rate to a 31-year high on Friday and signaled further increases with an eye on the historically weak yen. The policy rate rose to 1.5% from 1.25%, the third increase this year after moves in June and September and the first time the BOJ has raised rates three times in a single year since 1989. Governor Kazuo Ueda reiterated he was inclined to keep increasing rates in 2027, with many economists expecting 1.75% as soon as March. Core inflation hit a one-year high of 2.6% last month.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/pro/central-banking/bank-of-japan-raises-rates-to-highest-since-1995-7b52bff1" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · AI listing</div>
+    <h3>Anthropic jumps 13% to $2.073 trillion market cap ahead of Nasdaq-100 entry</h3>
+    <p>Shares of AI lab Anthropic jumped 13% on Friday as the stock prepares to join the Nasdaq-100 index on Monday morning, before the market opens on Dec. 21, when funds tracking the benchmark will buy the stock to reflect its inclusion. For the week, Anthropic rose 27%, compared with a 5.8% gain for the index it is about to join. Its closing price of $155.07 was an all-time closing high, more than 85% above its November IPO price, and its market cap rose to $2.073 trillion, the seventh largest on the Nasdaq 100. Preliminary volume of 429 million shares was the highest since Nov. 19.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-18-2026/card/anthropic-stock-soars-on-nasdaq-100-eve-rqv5aO3t5phs6y2yozq3" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · AI models</div>
+    <h3>Google, OpenAI and Meta release new AI models on the same day</h3>
+    <p>Three leading AI players released new models on Friday, each claiming performance records in its category. Google's Gemini Helium is a midrange, general-purpose model balancing output quality and cost-efficiency; Google says it can perform some coding tasks up to 30% more cost-efficiently than its previous midrange model and scored 52% on the AutomationBench v1.5 benchmark. OpenAI switched ChatGPT's voice mode to GPT-Live-1.2, whose flagship full-duplex video lets it watch footage and generate speech at the same time. Meta's Muse Glimmer 1.5 is the only open-source release, with 30 billion parameters for consumer desktops.</p>
+    <p class="src">Source: SiliconANGLE · <a href="https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · AI chips</div>
+    <h3>Nvidia shares rally more than 8% as senators question Asia sales</h3>
+    <p>As Commerce Secretary Howard Lutnick fielded question after question about sales of Nvidia's chips in Asia and smuggling of them into China, the company's shares rose strongly amid a broader rally in chip stocks. Nvidia shares were up more than 8%, tracking slightly ahead of gains by rivals Intel and AMD. Nvidia had also closed up on Wednesday following a Bloomberg report that Anthropic is in talks to raise $17 billion for a purchase of its chips, a financing signal that reassured investors about AI chip demand even as congressional scrutiny of export controls continued.</p>
+    <p class="src">Source: The Wall Street Journal · Bloomberg · <a href="https://www.wsj.com/livecoverage/howard-lutnick-senate-hearing-nvidia-testimony/card/nvidia-shares-rally-as-senators-question-asia-sales-GzzY9Ep8WegvUA7Xg9L0" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · AI regulation</div>
+    <h3>Four US states sue American and Chinese AI giants, demand safety oversight</h3>
+    <p>Four US states have sued major American and Chinese AI companies, seeking a court order to block development and release of AI systems they say pose unacceptable risks to children and public safety. The lawsuit, filed on Wednesday in Rhode Island federal court by attorneys general of Kentucky, New Mexico, New Hampshire and Rhode Island, targets OpenAI, Anthropic, Alphabet's Google, Meta, SpaceX and Chinese rivals including Alibaba and DeepSeek. Rather than seeking monetary damages, the states want an injunction preventing high-risk AI models without independent safety oversight, after President Donald Trump rejected international oversight of AI at the G20 summit.</p>
+    <p class="src">Source: Reuters · <a href="https://virginiabusiness.com/four-us-states-sue-american-and-chinese-ai-firms-over-safety-risks/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI market</div>
+    <h3>Tech stocks soar Thursday; Nasdaq gains 4.1%, Nvidia surges 12%</h3>
+    <p>Tech stocks rallied sharply on Thursday, with the Nasdaq Composite soaring 4.1%, the S&amp;P 500 rising 3.2% with all 11 sectors in the green, and the Dow Jones Industrial Average adding 1,057 points, or 2.2%. Over two days the Nasdaq jumped more than 5%, its biggest two-day rally since May 2025. Nvidia surged 12%, its biggest gain since Nov. 23, as Commerce Secretary Howard Lutnick's Senate testimony on chip exports produced no new damaging revelations. The PHLX Semiconductor index gained 8.6% and entered a bull market, while Micron rose 7.2% ahead of earnings.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/stocks/tech-stocks-soar-as-investors-rush-back-in-to-ai-7e43c5a9" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 15 · Japanese football</div>
+    <h3>Former Japan captain Yoshida joins V-Varen Nagasaki, returns home</h3>
+    <p>Former Japan captain Maya Yoshida has joined J.League club V-Varen Nagasaki after leaving Major League Soccer side LA Galaxy, the Japanese first-division side announced on Saturday. The 38-year-old defender, who left Galaxy following the expiry of his contract in November, returns to Japanese football for the first time since leaving Nagoya Grampus for Dutch club VVV-Venlo in 2010. Yoshida, who also played for Southampton, captained Galaxy to the MLS Cup title in 2024, earned 127 caps for Japan and featured at three World Cups. Nagasaki sit 19th in the J1 standings on 16 points after 20 matches.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/soccer/former-japan-captain-yoshida-joins-jleague-side-v-varen-nagasaki-2026-12-19/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>15 stories in this edition, as of 07:30 Beijing time on December 20, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: Anthropic formally joins the Nasdaq-100 before Monday's open; John Lee meets state leaders in Beijing; and whether new evidence emerges in the Serbia blasts investigation.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 20, 2026 · Sunday</span>
+        <span>No. 044 · 15 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 044</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>15 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月20日</strong>　星期日</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 15 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 周五收盘</div><div class="val">7301.33</div><div class="chg up">上涨104.73点，涨幅1.46%</div></div><div class="cell"><div class="label">纳斯达克综合 · 周五收盘</div><div class="val">24888.18</div><div class="chg up">上涨468点，涨幅1.92%</div></div><div class="cell"><div class="label">道琼斯工业 · 周五收盘</div><div class="val">49574.63</div><div class="chg up">上涨600.84点，涨幅1.23%</div></div><div class="cell"><div class="label">布伦特原油 · 周五</div><div class="val">$90.02</div><div class="chg up">上涨0.4%，本周涨逾6%</div></div><div class="cell"><div class="label">黄金 · 周五</div><div class="val">$3,659.10</div><div class="chg down">下跌1.49%（每金衡盎司）</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 俄乌战争外溢</div>
+      <h1>美情报界指俄军事情报总局策划塞尔维亚炸药厂爆炸，14人死亡</h1>
+      <p class="deck">美国情报界评估认为，俄罗斯军事情报总局是塞尔维亚一家炸药厂爆炸事件的幕后黑手，《纽约时报》周六援引未具名美国官员及一名盟国情报官员报道。12月12日的爆炸发生在国有防务与化工企业普尔瓦伊斯克拉的工厂，造成14人死亡、数百栋房屋被毁。若评估属实，这将是俄乌战争外溢至欧洲军工供应链的又一严重信号：安全机构近月已警告，欧洲向乌克兰供应武器弹药的企业面临威胁，尽管塞尔维亚否认直接向乌克兰运送武器。美国中央情报局与国家情报总监办公室未立即回应路透社置评请求，克里姆林宫发言人佩斯科夫无法联系，塞尔维亚总统办公室亦未立即回复。</p>
+      <div class="byline"><span>来源 <b>路透社 · 纽约时报</b></span></div>
+      <div class="lead-cols"><p>爆炸发生于12月12日，地点是塞尔维亚国有防务与化工制造企业普尔瓦伊斯克拉-纳门斯卡生产公司运营的工厂。路透社援引《纽约时报》报道称，美国情报界评估俄罗斯军事情报总局应对爆炸负责，报道引述未具名美国官员和一名熟悉调查的盟国情报官员。爆炸造成14人死亡，并摧毁数百栋房屋，破坏规模使这起事件从工业事故迅速升级为地缘政治事件。
+
+背景在于欧洲军工供应链持续承压。安全机构近月警告，向乌克兰供应武器和弹药的欧洲企业面临威胁；与此同时，塞尔维亚否认直接向乌克兰人运送武器，这一否认使工厂的产品流向与袭击动机更受关注。各方反应目前仍以沉默为主：中央情报局和国家情报总监办公室未立即回应路透社的置评请求，克里姆林宫发言人德米特里·佩斯科夫无法联系，塞尔维亚总统办公室未立即回复电邮置评请求。后续关键在于美方是否公开证据、塞尔维亚调查结论，以及欧洲各国是否加强军工设施安保。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/us-links-russias-gru-military-intelligence-serbia-plant-blasts-nyt-reports-2026-12-19/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">维和调查</div>
+        <h2 class="mini-head">叙利亚与尼泊尔要求联合国独立调查维和人员遇袭</h2>
+        <p class="body-text">叙利亚与尼泊尔周六要求联合国牵头独立调查以色列炮火打死4名尼泊尔维和人员一事，事件12月16日发生在叙利亚与戈兰高地之间缓冲区。以色列称炮弹误击联合国哨所，已暂停该地区炮火并承诺追责；尼泊尔外长哈纳尔赴以探望伤员后到大马士革会晤叙外长，强调仍需联合国主导调查。该部队自1974年部署至今，此次为数十年来最致命事件。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/syria-nepal-push-independent-un-probe-israeli-fire-that-killed-four-peacekeepers-2026-12-19/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">以色列政局</div>
+        <h2 class="mini-head">内塔尼亚胡煽动抗议，特拉维夫示威再演冲突</h2>
+        <p class="body-text">特拉维夫周六数千人抗议以色列新政府并与警方冲突，警方称示威者投石、点燃烟花并纵火，造成6名警察受伤，警方以水炮驱散。前总理内塔尼亚胡视频鼓励支持者持续示威、推翻总理艾森科特政府；艾森科特谴责示威者围堵议长卡哈纳。抗议源于新政府依赖阿拉伯政党支持，艾森科特12月10日取代内塔尼亚胡后誓言打击抗议暴力。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/netanyahu-calls-toppling-eisenkots-government-tel-aviv-protests-again-turn-2026-12-19/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>美情报界指俄军事情报总局策划塞尔维亚爆炸，14人死亡</li><li>叙利亚与尼泊尔要求联合国独立调查维和人员遇袭</li><li>台湾调查美国黑名单企业，芯片走私管制再收紧</li><li>Anthropic大涨13%市值破2万亿美元，下周入纳指100</li><li>日本央行加息至1.5%，创1995年以来最高</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">财政改革</div>
+        <h4>哥伦比亚国会通过缩水版税改，规模约145亿美元</h4>
+        <p class="body-text">哥伦比亚国会周五午夜通过财政改革增税收并授权总统削减开支，但专家认为大幅修改后仍不足以整顿财政。方案约50万亿比索（145亿美元），相当于2027年国内生产总值约2.3%，约为政府原求一半，并关系到国际货币基金组织80亿至200亿美元融资。参议院53票对24票通过，最大企业所得税附加5个百分点、税率最高40%。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/americas/colombias-congress-passes-watered-down-tax-reform-bill-2026-12-19/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：塞尔维亚爆炸把俄乌战争的阴影投向欧洲军工供应链；中东则同时承压，维和人员遇袭调查与特拉维夫街头冲突并行。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 芯片管制</div>
+    <h3>台湾将调查美国新黑名单所列企业，涉芯片走私</h3>
+    <p>台湾经济部门周六表示将调查并走访被美国列入贸易黑名单的企业，美国正打击向中国走私芯片，英伟达亦卷入风波。美国商务部名单新增47个实体，包括3家中国企业、10家台湾公司和2名个人，理由涉及国家安全与转移风险。台湾将分析涉事企业出口数据判断是否违规，再防止非法出口与转运，部分被列名者已被起诉。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/taiwan-investigate-companies-named-new-us-tech-blacklist-2026-12-19/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 朝鲜会议</div>
+    <h3>金正恩在劳动党全会发表重要讲话，部署2027年工作</h3>
+    <p>朝中社报道，金正恩周六在劳动党第三次全体会议第二天发表重要讲话，谈2027年工作方向，重点是执行能力与潜力、更快更实质进展及党的全面发展，但未披露细节。会议周五开始，预计检视政策、确定2027年优先事项，并提出加强核力量的额外措施，是平壤年末定调来年路线的关键会议。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/north-korean-leader-kim-makes-important-speech-plenary-meeting-kcna-reports-2026-12-19/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 香港述职</div>
+    <h3>李家超周日起赴京述职三天，向国家领导人汇报</h3>
+    <p>香港行政长官李家超12月20日至22日赴北京述职，向国家领导人汇报香港各方面最新发展，行政长官办公室主任叶文娟随行。特区政府周六上午11时公告，李家超离港期间政务司司长陈国基署理行政长官。此行在2027年行政长官选举前夕，外界关注会面重点议题与北京对香港来年工作的部署。</p>
+    <p class="src">来源：香港特区政府新闻公报 · <a href="https://www.info.gov.hk/gia/general/202612/19/P2026121900237.htm" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股反弹</div>
+    <h3>美股周五续涨，标普500收7301.33点，AI乐观情绪回升</h3>
+    <p>美股周五收高，消费者信心改善与AI乐观情绪重燃。标普500涨104.73点、涨幅1.46%，收7301.33点；纳指涨468点、涨幅1.92%，收24888.18点并脱离回调；道指涨600.84点、涨幅1.23%，收49574.63点。甲骨文等AI龙头业绩与中美半导体建设性谈话提振信心，但美光因展望谨慎跌6.2%，AI需求2027年增速仍是最大疑问。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/stocks/u-s-stocks-extend-rally-amid-improving-consumer-and-ai-sentiment-930a981b" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">7301.33</div><div class="small">标普500指数周五收盘点位</div><div class="note">单日上涨104.73点、涨幅1.46%，AI乐观情绪与消费者信心共同推动美股延续反弹。</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">第 09 条 · 日本央行</div>
+    <h3>日本央行加息至1.5%，创1995年以来最高</h3>
+    <p>日本央行周五将基准利率由1.25%上调至1.5%，创31年新高并释放进一步加息信号，是今年6月、9月后第三次加息，也是1989年以来首次一年三次。行长植田和男重申倾向2027年继续加息，经济学家预计最快明年3月至1.75%。核心通胀上月升至2.6%一年高位，日元仍徘徊四十年低位附近。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/pro/central-banking/bank-of-japan-raises-rates-to-highest-since-1995-7b52bff1" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · AI上市</div>
+    <h3>Anthropic周五大涨13%，市值2.073万亿美元，下周入纳指100</h3>
+    <p>Anthropic股价周五跳涨13%，为12月21日开盘前加入纳斯达克100做准备，跟踪基金届时须买入。本周其累计涨27%，远超该指数5.8%涨幅；收盘价155.07美元创上市收盘新高，较11月发行价高85%以上，市值2.073万亿美元居成分股第七。当天初步成交量4.29亿股，为11月19日上市首日以来最高。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-18-2026/card/anthropic-stock-soars-on-nasdaq-100-eve-rqv5aO3t5phs6y2yozq3" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · 大模型</div>
+    <h3>谷歌、OpenAI与Meta同日发布新模型，各打效率与实时视频</h3>
+    <p>谷歌、OpenAI与Meta周五同日发布新AI模型。谷歌Gemini Helium主打质量与成本平衡，部分编码任务成本效率较上一代中端模型提升最高30%，业务自动化基准AutomationBench v1.5得分52%。OpenAI将ChatGPT语音切换至GPT-Live-1.2，可同时看视频并语音回应。Meta的Muse Glimmer 1.5唯一开源，仅300亿参数，可跑在消费级电脑。</p>
+    <p class="src">来源：SiliconANGLE · <a href="https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · AI芯片</div>
+    <h3>英伟达股价涨逾8%，参议员质询亚洲芯片销售</h3>
+    <p>商务部长卢特尼克接受参议员质询，议题围绕英伟达芯片亚洲销售及走私入华，英伟达股价在芯片股普涨中涨逾8%，略跑赢英特尔与AMD。此前周三其已收高，因彭博社报道Anthropic洽谈筹集170亿美元购买其芯片。融资消息提振AI芯片需求信心，但出口管制与走私审查仍是监管风险。</p>
+    <p class="src">来源：华尔街日报 · 彭博社 · <a href="https://www.wsj.com/livecoverage/howard-lutnick-senate-hearing-nvidia-testimony/card/nvidia-shares-rally-as-senators-question-asia-sales-GzzY9Ep8WegvUA7Xg9L0" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · AI监管</div>
+    <h3>美国四州起诉中美AI巨头，要求独立安全监督</h3>
+    <p>肯塔基、新墨西哥、新罕布什尔与罗得岛四州总检察长周三在罗得岛联邦法院起诉OpenAI、Anthropic、谷歌、Meta、SpaceX及阿里巴巴、DeepSeek等AI公司，指其系统危及儿童与公共安全。四州不索赔，要求独立监督到位前禁止开发发布高风险模型，并开放内部流程、防止递归自我改进。特朗普此前在二十国集团拒绝AI国际监督。</p>
+    <p class="src">来源：路透社 · <a href="https://virginiabusiness.com/four-us-states-sue-american-and-chinese-ai-firms-over-safety-risks/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI行情</div>
+    <h3>科技股周四大涨，纳指涨4.1%，英伟达飙升12%</h3>
+    <p>科技股周四大涨，纳指涨4.1%，标普500涨3.2%且11个板块全绿，道指涨1057点、涨幅2.2%；纳指两日涨逾5%，为2025年5月以来最大。卢特尼克参议院作证未爆新不利消息，英伟达飙升12%，为11月23日黄仁勋复任以来最大涨幅。费城半导体指数涨8.6%进入牛市，美光财报前涨7.2%。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/stocks/tech-stocks-soar-as-investors-rush-back-in-to-ai-7e43c5a9" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 15 条 · 日本足球</div>
+    <h3>吉田麻也加盟长崎成功丸，时隔多年回归日本足坛</h3>
+    <p>前日本队长吉田麻也离开洛杉矶银河后加盟J联赛长崎成功丸，俱乐部周六宣布。这位38岁后卫11月合同到期离队，自2010年离开名古屋鲸八赴荷兰以来首次回归日本足球。他曾效力南安普顿，2024年率银河夺大联盟杯，为日本队出场127次、参加三届世界杯。长崎20场积16分排名J1第19，深陷降级区。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/soccer/former-japan-captain-yoshida-joins-jleague-side-v-varen-nagasaki-2026-12-19/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 15 条，截至北京时间2026年12月20日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注：Anthropic周一开盘前正式加入纳斯达克100指数，被动资金买盘规模几何；李家超在京述职与国家领导人会面释放何种信号；塞尔维亚爆炸调查是否公布新证据。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月20日 · 星期日</span>
+        <span>第 044 期 · 共 15 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
