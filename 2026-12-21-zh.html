@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月21日 · 第 045 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 045</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>16 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 21, 2026</strong> &nbsp;·&nbsp; Monday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>16 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Friday close</div><div class="val">7,301.33</div><div class="chg up">up 1.46%</div></div><div class="cell"><div class="label">Nasdaq Composite · Friday close</div><div class="val">24,888.18</div><div class="chg up">up 1.92%</div></div><div class="cell"><div class="label">Dow Jones Industrial Average · Friday close</div><div class="val">49,574.63</div><div class="chg up">up 1.23%</div></div><div class="cell"><div class="label">Brent crude · Friday settlement</div><div class="val">$90.02</div><div class="chg up">up 6.2% on the week</div></div><div class="cell"><div class="label">Spot gold · Friday</div><div class="val">$3,657.35</div><div class="chg down">down 1.99% on the week</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page Lead · Chip Export Controls</div>
+      <h1>US Senate Passes Chip Export-Control Bill Aimed at Nvidia and China</h1>
+      <p class="deck">The US Senate passed export-control legislation early on Sunday after pressure mounted on lawmakers to crack down on Chinese access to sensitive American technology, as a scandal engulfs Nvidia and its chief executive. The bill, set to be considered by the House of Representatives on Monday, would give Congress power over advanced chip exports, impose new requirements for businesses to track their chips to combat smuggling, and require US allies to restrict more sales of chipmaking equipment to China, including ASML DUV immersion chipmaking machines. Senators opted to pass the measures as a package after an annual defense bill failed to pass, framing tighter controls as necessary to maintain the United States technological edge over China.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>Provisions of the bill incorporated versions of the AI Overwatch Act, the Chip Security Act and the Match Act, three separate bills lawmakers had been pushing to strengthen export-control laws. Republican Senator Pete Ricketts and Democratic Senator Andy Kim co-sponsored the Multilateral Alignment of Technology Controls on Hardware, or Match Act, which would pressure US allies to restrict sales and maintenance of advanced chipmaking equipment, including Dutch company ASML immersion deep ultraviolet lithography tools. Republican Senator Jim Banks sponsored the AI Overwatch Act, which would restrict the export of advanced AI chips to China and other countries deemed of concern, and said the package passed unanimously.
+
+The vote followed congressional hearings in which Nvidia chief executive Jensen Huang admitted to an affair with former Megaspeed executive Alice Huang, whose company acquired billions of dollars in advanced Nvidia AI chips and is suspected of having links to Chinese intelligence. Senators also questioned Commerce Secretary Howard Lutnick about whether the government had done enough to enforce existing export-control restrictions on Nvidia chips to China. Senate Democratic leader Chuck Schumer said the legislation was aimed at Nvidia, while Nvidia did not immediately respond to a request for comment.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Russia-Ukraine War</div>
+        <h2 class="mini-head">Ukraine Says New Strikes Completely Halt Transport Across Crimean Bridge</h2>
+        <p class="body-text">New Ukrainian strikes on the strategic Crimean Bridge connecting Russia with the occupied Black Sea peninsula have completely halted transport, Kyiv said on Sunday. Kyiv General Staff said its forces carried out a multi-stage operation that resulted in more than 20 strikes on the railway portion, damaging an arch, support pillar, structural joint and tracks, after attacks last month destroyed the road portion. Both countries have traded escalating strikes on infrastructure as fighting grinds toward the five-year mark and a US-led peace push produces few concrete results. Russia has not publicly commented, while Defence Minister Yevhenii Khmara said Ukraine is steadily moving toward its goal for the Kerch Bridge.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/europe/new-ukrainian-strikes-fully-halt-transport-across-crimean-bridge-kyiv-says-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Lebanon</div>
+        <h2 class="mini-head">Hezbollah Stages Largest Anti-Government Rally Yet in Beirut</h2>
+        <p class="body-text">Streams of Hezbollah supporters flocked to Beirut on Sunday, filling the main squares near cabinet headquarters in the largest anti-government rally yet organized by the Lebanese armed group in nearly three weeks of protests. Supporters carrying yellow flags and portraits of militants killed fighting Israel demanded the government reverse decisions outlawing its military activities and prosecuting people accused of smuggling weapons on its behalf. Hezbollah says its arsenal is vital to standing up against Israel, while opponents accuse it of dragging Lebanon into wars and undermining the state. Security forces deployed across the capital as residents worried the rally could break down into clashes.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-beirut-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>The US Senate passes a chip export-control bill aimed at Nvidia, with the House to consider it on Monday.</li><li>Ukraine says more than 20 strikes have completely halted transport across the Crimean Bridge, with no public Russian comment.</li><li>Wang Yi calls in Shanghai for joint AI guardrails, while Hong Kong IPO momentum cools with more than 600 companies waiting.</li><li>Most Gulf stock markets close higher on Sunday, with the Saudi benchmark up 1.3% to 9,968.</li><li>OpenAI new model must reverse slowing revenue, and Arsenal beat Manchester United 3-2 to leave United bottom at Christmas.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Food Crisis</div>
+        <h4>Parts of South Sudan Could Face Famine as Early as This Month</h4>
+        <p class="body-text">Famine is projected to hit parts of South Sudan as soon as this month, according to four sources familiar with a review by UN-backed food security experts, a bleaker forecast than predicted less than two weeks ago. The Famine Review Committee found famine was likely to hit three opposition strongholds in Jonglei State between December and the end of March, with findings due to be made public on Monday. A December 10 analysis forecast that 8.7 million people would face crisis levels of hunger or worse between April and July 2027, including 111,000 facing catastrophic hunger, up from 73,000 a year earlier.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/environment/parts-south-sudan-could-face-famine-early-this-month-sources-say-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: Kyiv says transport across the Crimean Bridge has been completely halted, Hezbollah stages its largest anti-government rally yet in Beirut, and parts of South Sudan could face famine as early as this month.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 05 · AI Governance</div>
+    <h3>Wang Yi Calls for Joint AI Guardrails as WAICO Meets in Shanghai</h3>
+    <p>Chinese Foreign Minister Wang Yi warned against unchecked artificial intelligence development and competition on Saturday in Shanghai, calling for stronger international safeguards to address risks posed by the technology. In a speech following the World Artificial Intelligence Cooperation Organization plenary session, he outlined four proposals covering global AI governance, mutually beneficial cooperation, AI safety and broader access to the technology. He said WAICO should strengthen technological monitoring, early risk warnings and emergency responses, and establish a framework and technical safeguards. China established the Shanghai-based organization in July with 38 founding members, as Beijing seeks a bigger say in shaping global AI rules.</p>
+    <p class="src">Source: Bloomberg reporting via Business Standard · <a href="https://thesbharat.com/thesbharat9gmail-com/chinas-wang-yi-seeks-global-safeguards-against-unchecked-ai-development-world-news/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Hong Kong IPOs</div>
+    <h3>Hong Kong IPO Boom Loses Steam With More Than 600 Deals Waiting</h3>
+    <p>Hong Kong biggest fundraising boom in years is losing steam, raising questions over whether the city can sustain its revival as a global listing hub as the artificial intelligence trade falters and regulatory scrutiny intensifies. Initial public offerings have raised US$52.8 billion this year, the most since a record haul in 2010, but proceeds have slumped to just over US$3 billion so far this quarter from US$22.4 billion in the previous three months, with the fewest listings for the period since 2012. Nine of the year 10 largest first-time share sales are trading below their offer prices, and more than 600 companies have listing applications pending.</p>
+    <p class="src">Source: Bloomberg · <a href="https://www.kleverstock.live/news-detail-page/20261220/Hong-Kongs-IPO-Boom-Loses-Steam-With-600-Deals-In-Waiting/106164" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 07 · Gulf Stocks</div>
+    <h3>Most Gulf Stocks Close Higher as Saudi Shares Extend Rebound</h3>
+    <p>Most Gulf stock markets closed higher on Sunday, with Saudi Arabia benchmark index gaining 1.3% to 9,968, Al Rajhi Bank rising 1.5%, Saudi National Bank closing 1.2% higher and oil major Saudi Aramco up 0.4%. Analyst Milad Azar said Saudi stocks rebounded as investors caught up with Friday global rally and looked past renewed weekend tensions, while warning a January Fed interest rate hike would lift Saudi interbank rates, tighten liquidity and weigh on credit growth. Qatar index gained 0.4% and Egypt blue-chip index concluded 0.6% higher, while Oman and Kuwait declined.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/most-gulf-stocks-close-higher-saudi-shares-extend-rebound-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">1.3%</div><div class="small">Sunday gain in the Saudi benchmark index, closing at 9,968</div><div class="note">Investors caught up with Friday global rally and looked past renewed weekend tensions.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 08 · Energy Shipping</div>
+    <h3>Two Oil Tankers Struck by Drone at Iraq Basra Ports</h3>
+    <p>Two oil tankers were struck by a drone in the ship-to-ship loading area at Iraq Basra ports, security and port sources said on Sunday. An unidentified drone hit the Marshall Islands-flagged tanker in Iraqi territorial waters, striking its funnel and causing it to fall into the sea, while debris fell onto the Panama-flagged tanker anchored nearby, with no casualties reported. The United Kingdom Maritime Trade Operations agency said an unknown projectile struck a tanker about 22.5 nautical miles south of Al Faw, causing damage, and authorities were investigating while vessels were advised to transit with caution.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/two-oil-tankers-struck-by-drone-iraqs-basra-ports-say-sources-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 09 · Asian Equities</div>
+    <h3>Asian Equity Investors Urged to Cut Concentration Risk in US Stocks and AI</h3>
+    <p>The global equity investor New Year resolution for 2027 will likely be reducing concentration, particularly in US stocks and AI, with new opportunities across Asia but wide dispersion across the region. The International Monetary Fund forecasts growth in advanced economies will decline from 2.1% in 2026 to 1.8% in 2027, while growth in emerging and developing economies accelerates from 3.7% to 4.4%, driven largely by India, the Middle East and Emerging Europe. India GDP growth is topping 7% with inflation near 4%, while China could see a consumption recovery, though a serious rebound seems unlikely without structural reforms.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/commentary/reuters-open-interest/asian-equity-investors-new-years-resolution-cut-concentration-risk-manishi-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · AI Models</div>
+    <h3>OpenAI Revenue Slows as GPT-6.3 Astra Must Reverse the Slide</h3>
+    <p>OpenAI trailed fourth-quarter revenue targets for nearly every segment last month, lagging an internal goal for its business product by 42%, according to figures seen by The Wall Street Journal. Sales to corporate customers grew 1% from October to November, while consumer business grew 6%, for overall growth of 3%, a sharp slowdown after the disappointing GPT-6.2 release and share losses to Google Gemini 4 Neon. OpenAI believes its GPT-6.3 Astra model, released Friday, can help reaccelerate revenue growth, even as it faces pressure to pay for roughly $750 billion in computing contracts signed for by the end of the decade.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · Data Centers</div>
+    <h3>Nscale Pauses Anthropic Data-Center Work Over Financing Holdup</h3>
+    <p>Nscale, an Nvidia-backed artificial-intelligence data-center builder, said it is pausing work on a West Virginia project that would provide computing power to Anthropic, as it works to secure the financing needed to proceed. Anthropic, which went public last month and has a market value of $1.6 trillion, has agreed to spend up to $45 billion to access Nvidia chips from Nscale in coming years from the Monarch Compute Campus. The deal hinges on Nscale ability to raise financing, while Nvidia guarantee terms have not been finalized. The project represents more than one third of contracted capacity, and Nscale has pushed its planned IPO back to 2027.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/tech/ai/nvidia-backed-nscale-pauses-anthropic-data-center-work-amid-financing-holdup-a34e049c" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · AI Debt</div>
+    <h3>AI Debt Selloff Exposes Divide, With Data-Center Bonds Hit Hardest</h3>
+    <p>A selloff in AI-related debt is splitting the sector between companies funded by established earnings and borrowers relying on future revenue, with data-center debt hardest hit. Spreads between safe-haven benchmarks and bonds issued by data-center projects have widened by a median 118 basis points over the past three months, compared with an 18-basis-point increase for major cloud-computing companies and 30 basis points for chipmakers, a Reuters analysis of LSEG data showed. AI-related debt issuance has exceeded $500 billion so far this year, with hyperscalers alone raising $279 billion, more than 2.5 times their bond issuance in all of 2025.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · Tech Tax</div>
+    <h3>Alphabet Paid $362 Million in EU Tax Outside Ireland on $100 Billion in European Sales</h3>
+    <p>Alphabet, Google parent company, reported paying just $362 million in income tax across the European Union outside Ireland in 2025, despite generating around $100 billion in European sales. The payments were reported in its first public EU country-by-country tax filing, while Alphabet reports more than 90% of its profit in the United States and paid $17 billion in income tax there last year. It channels European sales via subsidiaries in Ireland, where it reported $6.2 billion in profit and paid $1.1 billion in tax, while across the rest of the EU it reported profit of just $1.2 billion.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/media-telecom/alphabet-pays-362-million-eu-tax-outside-ireland-despite-100-billion-european-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Space</div>
+    <h3>SpaceX Postpones Starship Test Flight Over Launchpad Issue</h3>
+    <p>SpaceX on Sunday called off the planned launch of its 16th Starship flight test from Texas over a technical issue with its launchpad and amid cloudy weather, the company said. The postponement leaves the timing of the next test flight uncertain, with no new launch date given in the report. Each delay affects the pace of the Starship testing programme, and launchpad readiness together with weather will determine when another attempt can be made, making the rescheduling a development to track in coming editions.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/media-telecom/spacex-postpones-starship-test-flight-over-launchpad-issue-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 15 · Premier League</div>
+    <h3>Arsenal Beat Manchester United 3-2 to Leave Visitors Bottom at Christmas</h3>
+    <p>Arsenal restored their six-point lead at the top of the Premier League with a 3-2 home win against Manchester United on Sunday that condemned the visitors to spend Christmas bottom of the table for the first time in 90 years. Christos Tzolis scored in the seventh minute and Piero Hincapie made it 2-0 in the 32nd minute, before Bruno Fernandes penalty, Kai Havertz goal in the 49th minute and Fernandes header set up a tense finish. United are 20th with 11 points from 16 games, while Arsenal have 37 points from 16 games with Manchester City on 31.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/soccer/leaders-arsenal-hang-win-over-man-utd-leave-visitors-bottom-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 16 · Skiing</div>
+    <h3>France Azzolin Gives Up Maiden World Cup Podium Amid Online Harassment</h3>
+    <p>French skier Antoine Azzolin has surrendered the first World Cup podium of his career after video footage showed he straddled a gate in last weekend Val dIsere slalom, a decision he said he made reluctantly after intense online harassment. Azzolin surged from 29th after the opening run to finish second behind Lucas Pinheiro Braathen, then the 23-year-old asked the International Ski and Snowboard Federation to voluntarily relinquish his finish. FIS praised the move as sportsmanship, while Victor Muffat-Jeandet moves into second place and Finland Eduard Hallberg completes the podium.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/frances-azzolin-gives-up-maiden-world-cup-podium-amid-online-harassment-2026-12-20/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>16 stories in this edition, as of 07:30 Beijing time on December 21, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: the House consideration of the chip export-control bill, and reactions when the South Sudan famine review findings are made public.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 21, 2026 · Monday</span>
+        <span>No. 045 · 16 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 045</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>16 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月21日</strong>　星期一</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 16 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 周五收盘</div><div class="val">7,301.33</div><div class="chg up">上涨1.46%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 周五收盘</div><div class="val">24,888.18</div><div class="chg up">上涨1.92%</div></div><div class="cell"><div class="label">道琼斯工业平均指数 · 周五收盘</div><div class="val">49,574.63</div><div class="chg up">上涨1.23%</div></div><div class="cell"><div class="label">布伦特原油 · 周五结算</div><div class="val">90.02美元</div><div class="chg up">全周上涨6.2%</div></div><div class="cell"><div class="label">现货黄金 · 周五</div><div class="val">3,657.35美元</div><div class="chg down">全周下跌1.99%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 芯片出口管制</div>
+      <h1>美参议院通过芯片出口管制法案，矛头直指英伟达与中国</h1>
+      <p class="deck">美国参议院周日凌晨通过一揽子出口管制立法，要求国会掌握先进芯片出口的更大权力，企业须追踪芯片去向以打击走私，美国盟友也被要求进一步限制向中国出售芯片制造设备，包括阿斯麦的深紫外浸没式光刻机。法案整合了三项此前分别推进的法案，在年度国防法案未能通过后改以打包方式过关，众议院定于周一审议。支持者称此举是为保住美国对中国的技术优势，民主党领袖舒默更明言法案针对英伟达，英伟达暂未回应置评请求。此事重要在于，它把英伟达丑闻引发的政治压力转化为可执行的管制框架，芯片流向、盟友设备销售与企业合规都将被重新划界。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>法案由《人工智能监督法案》《芯片安全法案》与《硬件技术管制多边协调法案》的相关版本整合而成。共和党参议员里基茨与民主党参议员安迪·金共同提出后一项法案，要求盟友限制先进芯片制造设备的销售与维护；共和党参议员班克斯提出的前一项法案，则要限制向中国及其他受关注国家出口先进人工智能芯片。班克斯称法案获得一致通过，并直言不能信任英伟达等大企业与商务部长。
+
+背景是英伟达首席执行官黄仁勋承认与新加坡云计算公司超微半导体前高管黄爱丽有婚外情，该公司购入了价值数十亿美元的英伟达先进人工智能芯片，并被怀疑与中国情报机构有关联。参议员上周还质询商务部长卢特尼克，追问政府在执行既有对华芯片出口限制上是否做得不够。舒默称众议院若在周一通过法案，将向黄仁勋与英伟达亮出巨大停车标志；英伟达未立即回应。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">俄乌战争</div>
+        <h2 class="mini-head">乌克兰称新一轮打击使克里米亚大桥交通完全中断</h2>
+        <p class="body-text">乌克兰周日称，对连接俄罗斯与被占黑海半岛的战略要地克里米亚大桥的新一轮打击已使交通完全中断。乌军总参谋部称，多阶段行动对铁路部分实施20多次打击，损坏了拱架、支撑柱、结构连接处与轨道；上月袭击已摧毁大桥公路部分。双方持续升级互袭基础设施，美国主导的和平努力成果有限，俄罗斯尚未公开回应，国防部长赫马拉称正稳步迈向让大桥沉入黑海的目标。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/europe/new-ukrainian-strikes-fully-halt-transport-across-crimean-bridge-kyiv-says-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">黎巴嫩局势</div>
+        <h2 class="mini-head">真主党在贝鲁特举行迄今最大规模反政府集会</h2>
+        <p class="body-text">真主党支持者周日涌入贝鲁特，填满内阁总部附近主要广场，举行近三周抗议以来该组织最大规模的反政府集会。支持者挥舞黄色旗帜与在与以色列作战中阵亡者肖像，要求政府撤销取缔其军事活动、起诉涉嫌为其走私武器者的决定。真主党称武器库是抵御以色列的关键，反对者则指其拖累黎巴嫩卷入战争；安全部队全城部署，居民担心集会演变为冲突。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-beirut-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>美参议院通过芯片出口管制法案，众议院周一审议，矛头直指英伟达。</li><li>乌克兰称20多次打击使克里米亚大桥交通完全中断，俄罗斯未公开回应。</li><li>王毅在上海呼吁为人工智能建共同护栏，香港新股热降温、逾600家公司排队。</li><li>海湾股市周日多数收高，沙特基准指数涨1.3%至9,968点。</li><li>OpenAI新模型肩负扭转收入放缓重任，阿森纳3比2胜曼联、曼联圣诞垫底。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">粮食危机</div>
+        <h4>南苏丹部分地区可能本月就陷入饥荒</h4>
+        <p class="body-text">四名知情人士称，联合国支持的粮食安全专家审查发现，南苏丹部分地区最早本月就可能陷入饥荒，形势比不到两周前的预测更严峻。饥荒审查委员会认为，琼莱州三个反对派据点在12月至3月底间可能发生饥荒，结论定于周一公布。12月10日分析预计，明年4月至7月有870万人面临危机级饥饿或更糟，其中11.1万人面临灾难级饥饿。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/environment/parts-south-sudan-could-face-famine-early-this-month-sources-say-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：乌克兰称克里米亚大桥交通完全中断，真主党在贝鲁特举行迄今最大规模反政府集会，南苏丹部分地区可能本月就陷入饥荒。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 05 条 · 人工智能治理</div>
+    <h3>王毅呼吁为人工智能建共同护栏，WAICO在沪开全体会议</h3>
+    <p>中国外长王毅周六在上海警告要防止人工智能无序发展与竞争，呼吁加强国际保障。他在世界人工智能合作组织全体会议后提出四项建议，涵盖全球治理、互利合作、人工智能安全与扩大技术可及性，并称该组织应加强技术监测、风险预警与应急响应，建立政策框架与技术护栏。北京今年7月在上海设立该组织，创始成员38个，正寻求在全球规则中发挥更大作用。</p>
+    <p class="src">来源：彭博社报道，经Business Standard转载 · <a href="https://thesbharat.com/thesbharat9gmail-com/chinas-wang-yi-seeks-global-safeguards-against-unchecked-ai-development-world-news/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 香港新股</div>
+    <h3>香港新股热降温，逾600家公司排队等待上市</h3>
+    <p>香港多年最热的融资潮正在降温，人工智能交易转弱与监管审查加强，令人质疑其全球上市中心地位能否持续。今年新股已筹集528亿美元，为2010年纪录以来最高，但本季至今筹资骤降至略高于30亿美元，远低于此前三个月的224亿美元，上市数量为2012年以来同期最少。今年十大新股中九只跌破发行价，逾600家公司申请仍在等待，估值下跌与审批放慢令2027年更艰难。</p>
+    <p class="src">来源：彭博社 · <a href="https://www.kleverstock.live/news-detail-page/20261220/Hong-Kongs-IPO-Boom-Loses-Steam-With-600-Deals-In-Waiting/106164" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 07 条 · 海湾股市</div>
+    <h3>海湾股市多数收高，沙特指数涨1.3%延续反弹</h3>
+    <p>海湾股市周日多数收高，沙特基准指数上涨1.3%至9,968点，拉吉希银行涨1.5%，资产规模最大的沙特国家银行收涨1.2%，沙特阿美涨0.4%。分析师称投资者追随周五全球股市反弹，暂时看淡沙特与伊朗最新敌对行动，但美联储1月若加息将推高沙特银行间利率、收紧流动性。卡塔尔指数涨0.4%，埃及蓝筹指数收涨0.6%，阿曼与科威特则下跌。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/most-gulf-stocks-close-higher-saudi-shares-extend-rebound-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">1.3%</div><div class="small">沙特基准指数周日涨幅，收于9,968点</div><div class="note">投资者追随周五全球股市反弹，暂时看淡周末地缘紧张。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 08 条 · 能源航运</div>
+    <h3>两艘油轮在伊拉克巴士拉港遭无人机袭击</h3>
+    <p>安全与港口消息人士周日称，两艘油轮在伊拉克巴士拉港船对船装载区遭无人机袭击。伊拉克武装部队总司令媒体办公室称，一架身份不明无人机击中伊拉克领海内悬挂马绍尔群岛旗的油轮，击中其烟囱并使其坠海，碎片落在附近悬挂巴拿马旗的油轮上，无人员伤亡报告。英国海事贸易行动办公室称，一枚不明投射物在法奥以南22.5海里击中一艘油轮。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/two-oil-tankers-struck-by-drone-iraqs-basra-ports-say-sources-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 09 条 · 亚洲股市</div>
+    <h3>亚洲投资者新年功课：降低对美股与人工智能的集中押注</h3>
+    <p>路透社专栏称，全球股票投资者2027年的新年决心很可能是降低集中风险，尤其是对美股与人工智能的押注，亚洲或迎来新机会但内部分化明显。国际货币基金组织预计，发达经济体增长将从2026年的2.1%降至2027年的1.8%，新兴与发展中经济体则从3.7%升至4.4%。印度增长超过7%、通胀接近4%，中国消费或有恢复但强劲反弹被认为可能性不大。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/commentary/reuters-open-interest/asian-equity-investors-new-years-resolution-cut-concentration-risk-manishi-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · 大模型</div>
+    <h3>OpenAI收入放缓，GPT-6.3 Astra肩负扭转局面重任</h3>
+    <p>《华尔街日报》看到的数据显示，OpenAI上月几乎所有业务板块的第四季收入都未达目标，企业产品收入距内部目标差42%。10月至11月，企业客户销售仅增长1%，消费者业务增长6%，整体增速3%，较夏秋明显放缓；此前GPT-6.2发布反响平淡，谷歌推出Gemini 4 Neon后OpenAI份额被蚕食。公司寄望周五发布的GPT-6.3 Astra重振增长，同时须为本十年末前约7,500亿美元算力合同筹资。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · 数据中心</div>
+    <h3>Nscale暂停Anthropic数据中心工程，融资迟迟未落地</h3>
+    <p>英伟达支持的人工智能数据中心建设商Nscale称，正在暂停西弗吉尼亚州为Anthropic提供算力的项目，以争取所需融资。市值1.6万亿美元的Anthropic已同意未来数年花费最高450亿美元从该设施获取英伟达芯片，但交易取决于Nscale能否为芯片与数据中心筹资，英伟达担保条款尚未敲定。该项目占Nscale签约出售算力的三分之一以上，其上市计划已推迟至2027年。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/tech/ai/nvidia-backed-nscale-pauses-anthropic-data-center-work-amid-financing-holdup-a34e049c" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · 人工智能债务</div>
+    <h3>人工智能债务抛售加剧，数据中心债券成重灾区</h3>
+    <p>路透社分析显示，人工智能相关债务抛售正把行业分成靠既有盈利融资者与依赖未来收入的借款者，数据中心债务受创最重。过去三个月，数据中心项目债券与避险基准的利差中位数扩大118个基点，远高于大型云计算公司的18个基点与芯片制造商的30个基点。今年人工智能相关债务发行已超过5,000亿美元，其中超大规模云厂商筹集2,790亿美元，是2025年全年债券发行的2.5倍以上。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/transactional/ai-debt-selloff-exposes-growing-divide-financing-its-growth-2026-12-02/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · 科技税务</div>
+    <h3>Alphabet欧洲销售约1,000亿美元，爱尔兰外欧盟所得税仅3.62亿</h3>
+    <p>谷歌母公司Alphabet报告称，2025年在爱尔兰以外的欧盟地区仅缴纳3.62亿美元所得税，尽管欧洲销售约1,000亿美元。数据来自其首份欧盟逐国税务公开申报；公司九成以上利润记在美国，去年在美国缴纳170亿美元所得税。欧洲销售经爱尔兰子公司渠道，该地利润62亿美元、缴税11亿美元；欧盟其余地区利润仅12亿美元，凸显利润转移争议。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/media-telecom/alphabet-pays-362-million-eu-tax-outside-ireland-despite-100-billion-european-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 航天</div>
+    <h3>SpaceX因发射台问题推迟星舰第16次试飞</h3>
+    <p>SpaceX周日取消了原定在得克萨斯州进行的星舰第16次飞行测试，公司称原因是发射台出现技术问题且天气多云。此次推迟使这款重型运载系统的下一次试飞时间仍不确定，公司尚未在报道中给出新的发射日期。星舰试飞的每一次延期都会牵动其后续测试节奏，发射台状态与天气将决定何时能重新尝试，相关进展值得在下期继续跟踪。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/media-telecom/spacex-postpones-starship-test-flight-over-launchpad-issue-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 15 条 · 英超</div>
+    <h3>阿森纳3比2险胜曼联，红魔90年来首次圣诞垫底</h3>
+    <p>阿森纳周日主场3比2战胜曼联，恢复英超榜首六分领先优势，也让客队90年来首次在圣诞节排名垫底。佐利斯第7分钟首开纪录，欣卡皮耶第32分钟头球扩大比分；费尔南德斯点球扳回一城，哈弗茨第49分钟再下一城后，费尔南德斯头球梅开二度。曼联16场仅11分排名第20，阿森纳16场37分，曼城31分。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/soccer/leaders-arsenal-hang-win-over-man-utd-leave-visitors-bottom-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 16 条 · 滑雪</div>
+    <h3>法国滑雪选手阿佐兰因网络骚扰放弃生涯首个世界杯领奖台</h3>
+    <p>法国滑雪选手安托万·阿佐兰放弃生涯首个世界杯领奖台，此前视频显示他在上周末瓦勒迪泽尔回转赛中跨杆，他称是在激烈网络骚扰后不情愿作出决定。23岁的他首轮第29、次轮最快，最终获第二名；一周后向国际滑雪联合会申请自愿放弃名次。国际滑联称赞其体育精神，另一名法国选手穆法-让代升至第二，芬兰的哈尔贝里补上领奖台。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/frances-azzolin-gives-up-maiden-world-cup-podium-amid-online-harassment-2026-12-20/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 16 条，截至北京时间2026年12月21日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日跟踪：美国众议院审议芯片出口管制法案的结果，以及南苏丹饥荒审查结论正式公布后各方反应。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月21日 · 星期一</span>
+        <span>第 045 期 · 共 16 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
