@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月26日 · 第 050 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 050</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>16 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 26, 2026</strong> &nbsp;·&nbsp; Saturday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>16 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Dec. 24 close</div><div class="val">7,430.93</div><div class="chg up">Up 0.71%</div></div><div class="cell"><div class="label">Dow Jones Industrial Average · Dec. 24 close</div><div class="val">50,539.15</div><div class="chg up">Up 0.86%</div></div><div class="cell"><div class="label">Nasdaq Composite · Dec. 24 close</div><div class="val">25,187.15</div><div class="chg up">Up 0.63%</div></div><div class="cell"><div class="label">Nikkei 225 · Dec. 25</div><div class="val">60,245.04</div><div class="chg down">Down 0.6%</div></div><div class="cell"><div class="label">WTI crude oil · Dec. 24 settlement</div><div class="val">$80.93</div><div class="chg down">Per barrel, down 0.4%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · U.S.-China Chip Fight</div>
+      <h1>Trump Says He Will Sign Chip Export Bill as Beijing Warns of Resolute Countermeasures</h1>
+      <p class="deck">President Donald Trump said he would sign the strict export control bill on advanced technology that Congress passed unanimously, deciding against a veto and playing down the prospect of a trade war. China's commerce ministry warned in response that the legislation would cause massive disruption and chaos in international supply chains and that Beijing would take resolute countermeasures. The clash comes just after the U.S.-China trade truce was extended until July 10, with restrictions on rare earth exports floated as a possible Chinese response, putting renewed pressure on a relationship that had only just eased and drawing in European chipmaking equipment firms as well. Markets and companies are now waiting to see when Trump formally signs the measure and what form Beijing's countermeasures will take, and how far the dispute will reach into global supply chains.</p>
+      <div class="byline"><span>Source <b>The Times</b></span></div>
+      <div class="lead-cols"><p>Trump made clear on Thursday that he would reluctantly sign the bill, known as the Export Controls Modernisation Bill. "I think it's a bill that can cause lots of problems but I'm going to sign it," Trump told NBC. "I'm not going to do a veto." He also played down the prospect of it provoking a trade war, saying: "I think we're going to be in good shape. China and I have a good relationship." He had earlier warned in an interview with The Wall Street Journal that it would likely cause a large-scale trade war, and worse; a veto can be overruled by a two-thirds vote by Congress, so Trump had little chance of blocking it.
+
+China's commerce ministry said the legislation constitutes a serious interference in the sovereignty of other nations, severely undermines the international economic and trade order, deals a major blow to the stability of global industrial and supply chains, and significantly hinders the inclusive development of science and technology as well as fair competition. Beijing said it firmly opposes the bill, will take resolute countermeasures and steadfastly safeguard its national sovereignty, security and development interests, and warned that implementation would inevitably trigger massive disruption and chaos in international supply chains, for which the US should bear full responsibility. China's foreign ministry spokesman also said the legislation severely undermines bilateral relations.
+
+The backlash could put at risk the trade truce between the US and China, which was extended on Wednesday. A detente agreed in Busan, South Korea, a year ago was set to expire last month, but was extended for two months; it has now been extended for a second time, until July 10. One of the agreement's provisions was lifting a ban on China exporting rare earths in return for the US stepping back from high tariff rates. Chinese-processed rare earths are critical in the global production of advanced AI chips, and export restrictions have been floated as a response to the US law. European countries had also opposed the law because it would block exports of chipmaking equipment from the likes of Dutch giant ASML to China.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.thetimes.com/us/news-today/article/china-retaliate-donald-trump-ai-chips-export-jd30rl3ml" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Serbia</div>
+        <h2 class="mini-head">Serbia's Presidential Frontrunner Says Blast Cause Unknown, Too Soon to Blame Russia</h2>
+        <p class="body-text">Radomir Saicic, the Serbian chemistry professor widely favoured to be elected his country's president in two days, said on Friday the cause of a deadly blast at an explosives factory was still unknown and it was wrong to blame Russia too soon. The December 12 blast in a munitions plant outside Belgrade killed 20 people and destroyed much of a town. The New York Times reported the US intelligence community had assessed that the GRU, Russia's military intelligence directorate, was behind it; Moscow has denied blame. Saicic called speculation irresponsible and superficial, and said any proven foreign involvement would severely damage relations.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/europe/serbias-presidential-frontrunner-says-blast-cause-unknown-too-soon-blame-russia-2026-12-25/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Ukraine Truce</div>
+        <h2 class="mini-head">Christmas Truce Lets Zaporizhzhia Light Its Huge Tree for the First Time in Five Years</h2>
+        <p class="body-text">Thanks to a brief ceasefire, the Ukrainian frontline city of Zaporizhzhia lit up its huge Christmas tree this year for the first time since Russia's invasion five years ago, and Davyd Kasianok, 6, walked with his mother in the centre of the city on Christmas Eve. The frontline is only around 20 km away, and a UN human rights monitoring mission said Russian strikes on the city killed 117 civilians and injured nearly 1,000 in the six months through the end of November. The three US-brokered 48-hour ceasefires cover December 25, New Year's Day, and January 7.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/ukraine-truce-lets-davyd-6-marvel-his-first-big-christmas-tree-2026-12-25/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Lead: Trump says he will sign the chip export bill and Beijing warns of resolute countermeasures, putting the trade truce under strain.</li><li>Serbia's presidential frontrunner says the blast cause is unknown and it is too soon to blame Russia.</li><li>Japan will raise host-nation support for U.S. troops by more than 50% to a record 1.66 trillion yen over five years.</li><li>Tokyo core inflation rose to 3.1%, the fastest in a year and a half, strengthening the case for another Bank of Japan rate hike.</li><li>Tencent restructured its Hunyuan AI team and ByteDance AI chief Wu Yonghui is leaving as China's AI race reshuffles.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Bangladesh</div>
+        <h4>Hasina, Sentenced to Death, Plans to Return to Bangladesh on December 28</h4>
+        <p class="body-text">Her party said on Friday she would try to enter Bangladesh on the morning of December 28 via the Benapole land port, from across the eastern Indian state of West Bengal; Sheikh Hasina, 79, is currently based in New Delhi. She fled to India in 2024 after a student-led uprising, during which as many as 1,400 people were killed, according to a UN Human Rights Office estimate. In November 2025, a tribunal sentenced her to death in absentia for crimes against humanity. Hasina denied ordering the crackdown, saying the verdict was politically motivated, and her Awami League party is now banned.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/sheikh-hasina-bangladeshs-ousted-pm-plans-return-home-despite-death-sentence-2026-12-25/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: as the U.S.-China chip fight flares again, Serbia debates blame for a deadly blast before its election, Bangladesh's ousted premier plans a return home, and a Christmas truce quiets a Ukrainian frontline city.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 05 · Japan Defence</div>
+    <h3>Japan Raises U.S. Troop Hosting Payment by More Than 50% to Record 1.66 Trillion Yen</h3>
+    <p>Japan will increase its contribution to the cost of hosting US troops by more than 50% to a record 1.66 trillion yen ($10.25 billion) over five years, the government said on Friday. The host nation support will cover the fiscal years 2027 to 2031, up from around 1.1 trillion yen over the previous five-year period, and the new budget also includes funding for a new headquarters building for US Forces Japan. Foreign Minister Toshimitsu Motegi said it is essential to maintain a stable US military presence in Japan and strengthen the deterrence and response capabilities of the Japan-US alliance. Japanese news outlets reported the Trump administration had initially demanded Japan pay as much as 3 trillion yen.</p>
+    <p class="src">Source: Reuters · <a href="https://wtbx.com/2026/12/24/japan-agrees-record-10-billion-in-us-troop-hosting-payment/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · China Central Bank</div>
+    <h3>China's Central Bank Vows to Maintain Financial Market Stability</h3>
+    <p>The monetary policy committee of China's central bank pledged to maintain financial market stability and ensure ample supply of liquidity in an official statement on Friday. The committee said in a meeting on December 19 that policymakers should monitor and assess bond market operations and keep a close watch on any "irrational trading behaviours" by major investors, the statement showed. The pledge is aimed at steadying expectations and guarding against abnormal trading disturbing market order as year-end volatility and bond trading draw attention.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/chinas-central-bank-vows-maintain-financial-market-stability-2026-12-25/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 07 · U.S. Stocks</div>
+    <h3>U.S. Markets Closed for Christmas After Indexes Rose Into the Break</h3>
+    <p>U.S. markets were closed Friday for Christmas, with trading resuming Monday, Dec. 28. In Thursday's shortened session, the S&amp;P 500 closed at 7,430.93, up 0.7% on the day and 1.8% for the week; it is up about 8.6% for the year and back within 5% of its record high. The Dow finished at 50,539.15, up 0.86%, and the Nasdaq Composite at 25,187.15, up 0.63%. The 10-year Treasury yield ended Thursday at 5.03%, while WTI crude settled at $80.93 a barrel and Brent at $90.80.</p>
+    <p class="src">Source: Reuters · Bloomberg, via market wrap · <a href="https://capitalistlabs.com/2026/12/25/market-wrap-december-25-2026/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">7,430.93</div><div class="small">S&amp;P 500 close on Dec. 24, up 0.71%</div><div class="note">U.S. stocks went into the Christmas break higher; trading resumes Monday.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 08 · Japan Inflation</div>
+    <h3>Tokyo Core Inflation Accelerates to 3.1% in December, Fastest in a Year and a Half</h3>
+    <p>Annual core inflation in Japan's capital accelerated in December at the fastest pace in 1-1/2 years and exceeded the central bank's 2% target four straight months. The core consumer price index in Tokyo rose 3.1% in December from a year earlier, compared with the median market forecast of 3.2%, accelerating from a 2.8% gain in November. An index stripping away fresh food and fuel rose 2.6% in December after a 2.5% gain in November, while energy costs jumped 12.9%. The Bank of Japan's policy rate is at a 31-year high of 1.5%, and a Reuters poll showed economists expect it to rise to 1.75% by end-March next year.</p>
+    <p class="src">Source: Reuters · <a href="https://spillrphl.com/tokyo-core-inflation-hits-18-month-high-setting-up-another-japan-rate-hike/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 09 · Hong Kong IPOs</div>
+    <h3>Hong Kong IPO Wave Lifts HKEX Charity Foundation Donations by 64%</h3>
+    <p>The charitable foundation of Hong Kong Exchanges and Clearing (HKEX) raised HK$188.5 million (US$24 million) in the first nine months of 2026, up 64 per cent from HK$114.8 million in the same period last year. The growth was driven by a surge in new listings, which boosted donations through HKEX's Stock Code for Charity Scheme; new listings jumped 40 per cent to 127 over the same period. Under current rules, companies seeking a main board listing must donate at least HK$3.88 million to secure their preferred code, and the HKEX Foundation has donated more than HK$724 million since its establishment in 2020.</p>
+    <p class="src">Source: South China Morning Post · <a href="https://www.daily8.com/en/article/d8_47074e104a13a09dd264c641ef656eda448a72ddcdbbea59fc60cf21bd1cd90c" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · Tencent AI</div>
+    <h3>Tencent Restructures Hunyuan AI Team, Denies Mass Layoffs</h3>
+    <p>Tencent Holdings has restructured its Hunyuan artificial intelligence team to better compete in the intensifying global and domestic AI race, though it has not conducted mass lay-offs, a person familiar with the matter told the South China Morning Post on Thursday. The comments come amid rumours on Chinese social media that Tencent recently laid off 40 per cent of its Hunyuan team members; the person said departures affected far fewer than 40 per cent of the team, and multiple Hunyuan job openings remained on its recruitment platform. On Thursday, Tencent also released and open-sourced Hy4.1 flash, a 220-billion-parameter model, and shut down its AI assistant QClaw, nine months after it was first launched.</p>
+    <p class="src">Source: South China Morning Post · <a href="https://topteknews.com/en/tencent/tencent-restructures-hunyuan-ai-team-amid-life-and-death-race-source-s9821.html" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · ByteDance</div>
+    <h3>ByteDance AI Chief Wu Yonghui Is Leaving, Two Weeks After CEO Took Charge of Seed</h3>
+    <p>Wu Yonghui, who led ByteDance's AI models until earlier this month, is leaving the TikTok owner, according to several reports, just over two weeks after CEO Liang Rubo took charge of Seed, the division Wu had led; ByteDance has not announced his exit. The Information first reported the news on Thursday, citing three people familiar with the matter, and said Wu told staff he was leaving for "personal reasons". On Friday, a source told the South China Morning Post that Wu had already left and was in the US. Wu spent almost 17 years at Google, became a research vice-president at Google DeepMind, and was hired by ByteDance in February 2025 to lead basic AI research.</p>
+    <p class="src">Source: South China Morning Post · The Information · <a href="https://www.aiandtech.news/article/bytedance-s-former-ai-models-chief-wu-yonghui-is-leaving" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · AI Data</div>
+    <h3>Chinese Podcast Platform Blocks Anthropic's Crawlers Over Large-Scale Scraping</h3>
+    <p>WavPub, one of the largest hosting and discovery platforms for Chinese-language podcasters, decided to block Anthropic's web crawlers after detecting "large-scale and intensive" scraping targeting content made by local creators, taking not just audio but also summaries and episode timelines. The company, which hosts almost 1 million podcast episodes, said sampled server logs showed requests from Anthropic's crawlers increased 86% this year and scraped more than 7,000 podcast episodes before WavPub blocked access to its application programming interface. Founder Zhu Feng said he is not necessarily opposed to AI companies reading the platform's content, but questioned the one-way flow of data.</p>
+    <p class="src">Source: South China Morning Post · SiliconANGLE · <a href="https://siliconangle.com/2026/12/24/chinese-podcast-platform-blocks-anthropics-aggressive-web-crawlers-accusing-it-of-double-standards/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · Chip Smuggling</div>
+    <h3>Singapore to Charge Megaspeed Over Handling of Criminal Proceeds</h3>
+    <p>Singapore will charge cloud-computing firm Megaspeed on Monday with offences linked to the handling of criminal proceeds, court records showed, escalating legal action against a company accused of helping smuggle advanced Nvidia chips to China. Megaspeed will face two charges under Singapore's legislation to confiscate proceeds of serious crimes such as graft and drug trafficking; companies convicted of either offence face a maximum fine of S$1 million ($770,000) or twice the value of the criminal proceeds, whichever is higher. Singaporean authorities have been investigating Megaspeed and several other companies since February 2025 over suspected false declarations involving server purchases.</p>
+    <p class="src">Source: Reuters · <a href="https://spillrphl.com/megaspeed-faces-criminal-charges-in-singapore-over-nvidia-chip-smuggling-case/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Cybersecurity</div>
+    <h3>Hackers Stole Payment and Card Data From Italy's Nexi</h3>
+    <p>Hackers stole payment transaction data, including card details, from Italian payments group Nexi in an incident it detected on December 10, according to a company blog post dated December 21. In a limited number of cases, the security code (CVV) was also compromised and, in an even smaller number of cases, contact details were affected. Nexi said it had contained the incident, stepped up anti-fraud checks and notified authorities and card networks, and urged customers to watch for suspicious transactions; stolen data alone could not be used to complete payments requiring app or biometric authentication. Italy's National Cybersecurity Agency urged greater vigilance against AI-assisted hacker attacks earlier this week.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/hackers-stole-payment-data-cyber-incident-italys-nexi-company-blog-says-2026-12-25/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 15 · NBA Christmas</div>
+    <h3>Wembanyama Scores 41 as Spurs Edge Knicks 93-91 in Finals Rematch</h3>
+    <p>Victor Wembanyama scored 18 of his 41 points in the fourth quarter Friday afternoon, when the 22-year-old superstar and the San Antonio Spurs got a measure of revenge on the host New York Knicks with a 93-91 win in an NBA Finals rematch. The game was the first between the teams since June 13, when the Knicks closed out their first NBA title since 1973 with a 94-90 win in Game 5 in San Antonio. Wembanyama also finished with 13 rebounds to record his 25th double-double of the season for the Spurs, who improved to an NBA-best 27-6, while the Knicks slipped to 15-16.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/basketball/spurs-hold-off-knicks-win-nba-finals-rematch--flm-2026-12-25/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 16 · North Korea</div>
+    <h3>Kim Jong Un Attends Samjiyon Ski Resort Opening With Family</h3>
+    <p>North Korean leader Kim Jong Un attended the grand opening of a ski resort with his family, celebrating what state media said on Saturday was a reminder of the "level of civilized life" he wants to provide for the people. Kim praised the scenic Samjiyon mountain resort near the border with China as an accomplishment of "a high level of qualification," proving the success of the ruling Workers' Party's revolutionary construction policy, KCNA said. State media photos showed Kim accompanied by his wife and teenage daughter Ju Ae, who is believed to be groomed as his successor, according to South Korea's intelligence agency.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/north-koreas-kim-marks-ski-resort-opening-revolutionary-success-2026-12-25/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>16 stories in this edition, as of 07:30 Beijing time on December 26, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Next: the result of Serbia's Sunday presidential election, whether Trump formally signs the chip bill and how Beijing responds, and how U.S. stocks react when trading resumes Monday.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 26, 2026 · Saturday</span>
+        <span>No. 050 · 16 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 050</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>16 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月26日</strong>　星期六</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 16 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 12月24日收盘</div><div class="val">7,430.93</div><div class="chg up">涨0.71%</div></div><div class="cell"><div class="label">道琼斯指数 · 12月24日收盘</div><div class="val">50,539.15</div><div class="chg up">涨0.86%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 12月24日收盘</div><div class="val">25,187.15</div><div class="chg up">涨0.63%</div></div><div class="cell"><div class="label">日经225指数 · 12月25日</div><div class="val">60,245.04</div><div class="chg down">跌0.6%</div></div><div class="cell"><div class="label">WTI原油 · 12月24日结算</div><div class="val">$80.93</div><div class="chg down">每桶，跌0.4%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 中美芯片之争</div>
+      <h1>特朗普称将签署芯片出口法案 北京警告将坚决反制</h1>
+      <p class="deck">美国总统特朗普周四表示将签署国会一致通过的先进技术出口管制法案，不会行使否决权，并淡化引发贸易战的可能；中国商务部随即警告，法案一旦实施将给国际供应链带来巨大冲击和混乱，美方应承担全部责任，中方将采取坚决反制措施，坚定维护国家主权、安全和发展利益。此事发生在中美贸易休战刚刚第二次延长至7月10日之后，稀土出口限制被视为北京可能的回应手段，刚缓和的双边关系再度承压，欧洲芯片设备企业也卷入其中，全球AI芯片供应链面临新的不确定性。市场与企业都在等待特朗普正式签署的时点，以及北京反制措施的具体内容和力度。</p>
+      <div class="byline"><span>来源 <b>《泰晤士报》</b></span></div>
+      <div class="lead-cols"><p>特朗普周四明确表示将签署这项《出口管制现代化法案》。他对NBC说：「我认为这项法案可能引发很多问题，但我会签署它。我不会否决。」他同时淡化贸易战风险，称「我认为我们会相安无事。中国和我关系很好」。此前他曾在接受《华尔街日报》采访时警告，法案可能引发大规模贸易战甚至更糟；由于国会可以三分之二多数推翻否决，他阻止法案的机会本就很小。
+
+中国商务部回应称，美方立法严重干涉他国主权，严重破坏国际经贸秩序，重创全球产业链供应链稳定，严重阻碍科技包容发展与公平竞争，中方坚决反对，将采取坚决反制措施，坚定维护国家主权、安全和发展利益；若美方实施该法，必将引发国际供应链的巨大冲击和混乱，美方应承担全部责任。外交部发言人也称该法严重损害双边关系。
+
+背景是，中美一年前在韩国釜山达成的缓和安排原定上月到期，先延长两个月，本周三又第二次延长至7月10日。协议内容之一是中国解除稀土出口禁令，换取美国在高关税上退让；中国加工的稀土对全球先进AI芯片生产至关重要，出口限制已被提出作为对美国法律的回应。欧洲国家也反对该法，因为它将阻断荷兰巨头ASML等企业的芯片制造设备对华出口。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.thetimes.com/us/news-today/article/china-retaliate-donald-trump-ai-chips-export-jd30rl3ml" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">塞尔维亚</div>
+        <h2 class="mini-head">塞尔维亚总统热门人选称爆炸原因未明 不应过早归咎俄罗斯</h2>
+        <p class="body-text">被普遍看好在两天后当选塞尔维亚总统的贝尔格莱德大学化学教授拉多米尔·赛奇奇周五表示，12月12日贝尔格莱德郊外一座弹药厂爆炸造成20人死亡、摧毁一座城镇的大部，原因仍不明。《纽约时报》报道美国情报机构认定俄罗斯军事情报总局是幕后黑手，莫斯科已否认。赛奇奇称臆测责任「不负责任、肤浅，甚至不道德」。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/europe/serbias-presidential-frontrunner-says-blast-cause-unknown-too-soon-blame-russia-2026-12-25/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">乌克兰停火</div>
+        <h2 class="mini-head">圣诞停火让扎波罗热五年来首次点亮巨型圣诞树</h2>
+        <p class="body-text">短暂停火让乌克兰前线城市扎波罗热自俄罗斯五年前入侵以来首次点亮巨型圣诞树，6岁的达维德·卡西亚诺克在平安夜与母亲夜间散步。前线距市区仅约20公里，联合国人权监测团称，截至11月底的六个月里俄军袭击在该市造成117名平民死亡、近1,000人受伤。三次美国斡旋的48小时停火覆盖12月25日、元旦和1月7日。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/ukraine-truce-lets-davyd-6-marvel-his-first-big-christmas-tree-2026-12-25/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>头条：特朗普称将签署芯片出口法案，北京警告将坚决反制，贸易休战承压。</li><li>塞尔维亚总统热门人选称爆炸原因未明，不应过早归咎俄罗斯。</li><li>日本将驻日美军经费提高逾50%，五年达创纪录的1.66万亿日元。</li><li>东京核心通胀升至3.1%，为一年半来最快，日本央行再加息预期升温。</li><li>腾讯重组混元AI团队，字节跳动AI负责人吴永辉离职，中国AI竞赛加速洗牌。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">孟加拉国</div>
+        <h4>被判死刑的哈西娜计划12月28日从印度返回孟加拉国</h4>
+        <p class="body-text">79岁的孟加拉国前总理谢赫·哈西娜的政党周五称，她将于12月28日上午经贝纳波尔陆路口岸从印度西孟加拉邦入境，现居新德里。哈西娜2024年在学生领导的起义中逃往印度；联合国估计起义及余波中多达1,400人死亡，她2025年11月被法庭缺席判处死刑。她否认下令镇压，称裁决出于政治动机。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/sheikh-hasina-bangladeshs-ousted-pm-plans-return-home-despite-death-sentence-2026-12-25/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：中美芯片之争再起的同时，塞尔维亚大选前爆炸归因、孟加拉国前总理哈西娜拟回国、乌克兰圣诞停火三条线索同日推进。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 05 条 · 日本防务</div>
+    <h3>日本驻日美军经费五年增逾50%至创纪录1.66万亿日元</h3>
+    <p>日本政府周五表示，将把承担驻日美军费用的「驻留经费负担」提高逾50%，2027至2031财年五年总计创纪录的1.66万亿日元（102.5亿美元），高于此前五年的约1.1万亿日元，还包括新建驻日美军总部出资。外相茂木敏充称，地区安全环境日益严峻，维持美军稳定驻扎、强化同盟威慑至关重要。日媒称美方最初要求高达3万亿日元。</p>
+    <p class="src">来源：路透社 · <a href="https://wtbx.com/2026/12/24/japan-agrees-record-10-billion-in-us-troop-hosting-payment/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中国央行</div>
+    <h3>中国央行货币政策委员会承诺维护金融市场稳定</h3>
+    <p>中国央行货币政策委员会周五在官方声明中承诺维护金融市场稳定、确保流动性供应充足。声明显示，委员会在12月19日的会议上表示，政策制定者应监测评估债券市场运行，密切关注主要投资者的「非理性交易行为」。表态意在稳定预期、防范异常交易扰动市场。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/chinas-central-bank-vows-maintain-financial-market-stability-2026-12-25/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 07 条 · 美股休市</div>
+    <h3>美股圣诞节休市 节前三大指数齐涨进入假期</h3>
+    <p>美国市场周五因圣诞节休市，周一12月28日恢复交易。节前，标普500指数周四收于7,430.93点，当日涨0.7%、全周涨1.8%，年内涨约8.6%，距纪录高位不到5%；道指收于50,539.15点，涨0.86%，纳斯达克综合指数收于25,187.15点，涨0.63%。10年期美债收益率收于5.03%。</p>
+    <p class="src">来源：路透社 · 彭博社（经市场综述转述） · <a href="https://capitalistlabs.com/2026/12/25/market-wrap-december-25-2026/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">7,430.93</div><div class="small">标普500指数12月24日收盘，涨0.71%</div><div class="note">美股在圣诞节假期前走高进入休市，周一恢复交易。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 08 条 · 日本通胀</div>
+    <h3>东京核心通胀12月升至3.1% 为一年半来最快</h3>
+    <p>东京12月核心消费者物价同比上涨3.1%，为一年半来最快，连续第四个月高于日本央行2%的目标，略低于市场预测中值3.2%，11月涨幅为2.8%。剔除生鲜食品和燃料的指数上涨2.6%，11月为2.5%；能源成本同比跳升12.9%是主要推手。日本央行政策利率为1.5%，为31年来最高。</p>
+    <p class="src">来源：路透社 · <a href="https://spillrphl.com/tokyo-core-inflation-hits-18-month-high-setting-up-another-japan-rate-hike/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 09 条 · 港股IPO</div>
+    <h3>香港IPO热潮推高港交所慈善基金捐款64%</h3>
+    <p>港交所慈善基金2026年前九个月筹得1.885亿港元（2,400万美元），较去年同期的1.148亿港元增长64%，得益于新股上市激增带动「股份代号慈善计划」捐款，同期新上市数目跃升40%至127家。港交所基金自2020年以来已捐逾7.24亿港元。</p>
+    <p class="src">来源：南华早报 · <a href="https://www.daily8.com/en/article/d8_47074e104a13a09dd264c641ef656eda448a72ddcdbbea59fc60cf21bd1cd90c" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · 腾讯AI</div>
+    <h3>腾讯重组混元AI团队 否认大规模裁员传闻</h3>
+    <p>知情人士周四对《南华早报》表示，腾讯已重组混元人工智能团队以应对日益激烈的全球与国内AI竞赛，但未进行大规模裁员。此前中国社交媒体传闻腾讯裁减40%混元团队成员；知情人士称重组涉及部分员工岗位变动，离职人数远少于40%，招聘平台上仍有多个混元岗位。腾讯周四还开源2,200亿参数的Hy4.1 flash模型。</p>
+    <p class="src">来源：南华早报 · <a href="https://topteknews.com/en/tencent/tencent-restructures-hunyuan-ai-team-amid-life-and-death-race-source-s9821.html" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · 字节跳动</div>
+    <h3>字节跳动AI负责人吴永辉离职 CEO接管Seed两周后</h3>
+    <p>多家媒体报道，字节跳动AI模型负责人吴永辉正在离职，此时距首席执行官梁汝波接管其原领导的Seed部门仅两周多，字节跳动尚未宣布其离职。《The Information》周四引述三名知情人士称吴以「个人原因」告知员工；《南华早报》周五引述消息人士称他已离职并身在美国。吴在谷歌近17年，2025年2月加入字节跳动。</p>
+    <p class="src">来源：南华早报 · The Information · <a href="https://www.aiandtech.news/article/bytedance-s-former-ai-models-chief-wu-yonghui-is-leaving" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · AI数据</div>
+    <h3>中国播客平台封锁Anthropic爬虫 指其大规模抓取</h3>
+    <p>中文播客平台WavPub封锁Anthropic的网络爬虫，称其对本地创作者内容进行了「大规模、密集」的抓取，不仅抓音频，还抓节目摘要和单集时间线。该平台托管近100万集播客，称抽样服务器日志显示Anthropic爬虫请求今年增加86%，抓取了7,000多集播客，随后平台切断其应用程序接口访问。创始人朱峰质疑这种单向数据流动。</p>
+    <p class="src">来源：南华早报 · SiliconANGLE · <a href="https://siliconangle.com/2026/12/24/chinese-podcast-platform-blocks-anthropics-aggressive-web-crawlers-accusing-it-of-double-standards/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · 芯片走私</div>
+    <h3>新加坡将以处理犯罪所得罪起诉Megaspeed</h3>
+    <p>法院记录显示，新加坡将于周一以处理犯罪所得相关罪名起诉云计算公司Megaspeed，该公司被指协助将先进英伟达芯片走私至中国。它将面临两项指控，涉及没收贪腐、贩毒等严重犯罪所得的法律；公司若被定罪，最高罚款100万新加坡元（77万美元）或犯罪所得价值的两倍，以较高者为准。新加坡自2025年2月起调查相关虚假申报。</p>
+    <p class="src">来源：路透社 · <a href="https://spillrphl.com/megaspeed-faces-criminal-charges-in-singapore-over-nvidia-chip-smuggling-case/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 网络安全</div>
+    <h3>黑客窃取意大利支付集团Nexi的支付与卡数据</h3>
+    <p>意大利支付集团Nexi在12月21日的博客文章中称，黑客在其12月10日发现的事件中窃取了支付交易数据，包括卡信息，少数情况下安全码与联系方式也受影响。Nexi称已控制事件、加强反欺诈检查，并通知当局和卡组织，敦促客户留意可疑交易；被盗数据本身无法完成需要应用程序或生物识别认证的支付。意大利网络安全局敦促警惕AI辅助黑客攻击。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/hackers-stole-payment-data-cyber-incident-italys-nexi-company-blog-says-2026-12-25/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 15 条 · NBA圣诞大战</div>
+    <h3>文班亚马41分助马刺93比91险胜尼克斯 报总决赛之仇</h3>
+    <p>22岁的维克托·文班亚马周五下午在第四节独得41分中的18分，率圣安东尼奥马刺客场93比91险胜纽约尼克斯，在NBA总决赛重演中报了一箭之仇。两队上次交手是6月13日，尼克斯在圣安东尼奥以94比90赢下第五场，夺得自1973年以来的首个总冠军。文班亚马13个篮板，马刺27胜6负居联盟最佳。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/basketball/spurs-hold-off-knicks-win-nba-finals-rematch--flm-2026-12-25/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 16 条 · 朝鲜</div>
+    <h3>金正恩携家人出席三池渊滑雪场开业 称革命建设成功</h3>
+    <p>朝鲜领导人金正恩携家人出席一座滑雪场的盛大开业，官媒周六称这是他希望为人民提供的「文明生活水平」的体现。朝中社称，金正恩称赞靠近中国边境的三池渊山区度假区是「高水平资格」的成就，证明执政党革命建设政策的成功，希望该地区成为促进人民体育锻炼和文明生活的迷人滑雪胜地。女儿金主爱被认为正被培养为接班人。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/north-koreas-kim-marks-ski-resort-opening-revolutionary-success-2026-12-25/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 16 条，截至北京时间2026年12月26日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>下期跟踪：塞尔维亚周日总统选举结果、特朗普是否正式签署芯片法案及北京反制动向，以及美股周一恢复交易后对芯片争端的反应。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月26日 · 星期六</span>
+        <span>第 050 期 · 共 16 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
