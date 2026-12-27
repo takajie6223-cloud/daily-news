@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2026年12月28日 · 第 052 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 052</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>15 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 28, 2026</strong> &nbsp;·&nbsp; Monday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>15 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">Saudi benchmark · Sunday</div><div class="val">9,765</div><div class="chg down">Down 0.7%</div></div><div class="cell"><div class="label">Qatar index · Sunday</div><div class="val">10,479</div><div class="chg down">Down 0.1%</div></div><div class="cell"><div class="label">Egypt blue-chip index · Sunday</div><div class="val">50,717</div><div class="chg down">Down 0.1%</div></div><div class="cell"><div class="label">New York gold · Before Christmas</div><div class="val">$3,631.10</div><div class="chg up">Up 0.8% on the day</div></div><div class="cell"><div class="label">New York silver · Before Christmas</div><div class="val">$42.424</div><div class="chg up">Up 2.3% on the day</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page · Chip Export Controls</div>
+      <h1>Trump refuses to sign chip export bill but lets it become law</h1>
+      <p class="deck">President Donald Trump said on Sunday that he would not sign the Export Controls Modernization Act of 2026, calling the legislation unnecessary, but would allow it to move forward without his signature. The bill, passed unanimously by both chambers of Congress, tightens restrictions on exports of advanced artificial intelligence chips to China. Trump's position means he will neither endorse the measure nor block it with a veto. It bans exports of the most advanced AI chips to China for at least 18 months and requires new safeguards such as location verification technology meant to close remote-access loopholes. Coming just after Washington and Beijing extended their trade truce, the move leaves China's response and chipmakers' compliance plans as central questions for markets and diplomats this week.</p>
+      <div class="byline"><span>Source <b>Reuters · USA TODAY</b></span></div>
+      <div class="lead-cols"><p>Trump wrote on Truth Social on Sunday, Dec. 27, that he would not sign the Export Controls Modernization Act of 2026 because it is not necessary and does serious damage to the United States' relationship with China. He added that he would allow what he called the misguided legislation to move forward without his signature. The statement reversed comments he made just three days earlier, when he told NBC News by phone from Florida on Dec. 24 that he intended to sign the bill and would not issue a veto, despite concerns that it could hurt chip stocks and trigger a trade war.
+
+Both chambers of Congress unanimously passed the bipartisan bill in the final days of the session amid mounting evidence of chip smuggling to China. Last month, Nvidia chief executive Jensen Huang testified before four congressional committees about the diversion of his company's most advanced chips to China, while Commerce Secretary Howard Lutnick, whose department manages export controls on sensitive technology, also testified. Lawmakers from both parties criticized Lutnick for not doing enough to prevent advanced chips from reaching China.
+
+The legislation aims to prevent China from acquiring advanced chips and manufacturing equipment that could accelerate its military modernization and erode United States technological leadership. Trump has warned that it could harm the American chips industry. For companies, the ban and location-verification requirements will affect sales to China, remote cloud access and supply-chain checks, while Beijing's possible response remains to be seen.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original →</a> · <a class="readmore" href="https://www.usatoday.com/story/news/politics/2026/12/27/trump-ai-chip-export-bill-law-china/93373715007/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Russia-Ukraine War</div>
+        <h2 class="mini-head">Ukraine says it hit Russian plant using only domestic missiles for first time</h2>
+        <p class="body-text">Ukrainian President Volodymyr Zelenskiy said on Sunday that Ukrainian forces hit the Elektrodetal plant in Russia's Bryansk region overnight using solely domestic missile technology, praising the first such operation in the almost five-year war. The plant produces electronics for Russian Kinzhal and Iskander missiles. Ukraine deployed FP-5 and Neptune cruise missiles, as well as Sapsan and newly developed FP-7 ballistic missiles, but Zelenskiy did not specify the number of projectiles used. The Bryansk governor said missiles hit the town of Karachev, damaging residential buildings and civilian infrastructure, but did not mention the plant.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/aerospace-defense/ukraine-strikes-russia-using-only-domestic-missiles-first-time-zelenskiy-says-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">US-Iran Relations</div>
+        <h2 class="mini-head">Iranian official says Vance proposed direct talks, Tehran has yet to respond</h2>
+        <p class="body-text">United States Vice President JD Vance proposed direct talks with Iran earlier this month to break a diplomatic stalemate and avert renewed fighting, a senior Iranian official told Reuters, but Tehran has yet to respond. The official said Vance's invitation, sent three weeks ago, included a WhatsApp number. Axios reported that Treasury Secretary Scott Bessent also signed the message, which said Washington had a plan to advance negotiations and was ready to present it directly to Iranian negotiators without intermediaries. The sides remain divided over Iran's nuclear program and security guarantees, with renewed fighting threatening the Strait of Hormuz.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/us-asked-iran-direct-talks-says-senior-iranian-official-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Trump refuses to sign the chip export bill but lets it become law.</li><li>Ukraine says it struck a target in Russia using only domestic missiles for the first time.</li><li>China's industrial profit growth slows even as electronics profits double.</li><li>Gulf stocks mostly fall as tanker attacks and regional risks weigh.</li><li>Chinese AI firms accelerate use of Huawei chips as SK Hynix starts new memory production early.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Public Health</div>
+        <h4>Congo Ebola cases reach 14,001, government data show</h4>
+        <p class="body-text">The Democratic Republic of Congo has now confirmed 14,001 cases of Ebola across eight provinces, with the death toll reaching 7,066, government data showed on Sunday. The updated case and death figures indicate that the outbreak continues across multiple provinces and that control efforts remain under pressure. The Reuters brief did not provide a breakdown by province or a timeline for the newest cases, leaving fuller epidemiological data and the scale of international assistance as points to watch.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this edition: chip controls, Ukraine's domestic missiles and a reported United States overture to Iran advance on the same day, while Congo's Ebola cases pass 14,001.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China Economy</div>
+    <h3>China industrial profit growth slows sharply as electronics profits double</h3>
+    <p>China's industrial profit growth slowed sharply in November to its weakest level since August. Profits at industrial firms rose 4.9% year-on-year in November, down from a 20.1% increase in October, according to National Bureau of Statistics data released on Sunday. For January-November, profits increased 14.8% to 7.45 trillion yuan (US$1.12 trillion), compared with 16% growth in the first 10 months. Profits at computer, communication equipment and other electronics makers surged 103.1%, while furniture manufacturing profits plunged 41.7% and automakers recorded a 28.5% decline amid weakening domestic demand.</p>
+    <p class="src">Source: Reuters · <a href="https://www.tbsnews.net/economy/stocks/chinas-industrial-profits-rise-49-growth-slows-1644771" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · US-China Trade</div>
+    <h3>China completes US trade barrier probes, holds back findings</h3>
+    <p>China said on Sunday it had wrapped up two investigations into United States trade barriers but did not disclose its findings, keeping Beijing's next move open days after the two superpowers extended their trade truce. The commerce ministry said it had completed investigations into United States practices that Beijing said disrupt global industrial and supply chains and hinder trade in green products, and would announce final conclusions in due course. The probes opened on March 27 after Washington launched two Section 301 probes, one into excess industrial capacity in 16 trading partners including China. Beijing extended its investigations on September 27 by three months to December 27, after the truce was extended by six months to July 10.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/china-completes-us-trade-barrier-probes-holds-back-findings-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Japanese Finance</div>
+    <h3>Japan's SMFG plans to raise Yes Bank stake to 51% majority</h3>
+    <p>Japan's Sumitomo Mitsui Financial Group plans to more than double its stake in Indian private lender Yes Bank to a majority 51% through subsidiary Sumitomo Mitsui Banking Corporation, according to two people familiar with the matter. Nikkei reported earlier on Sunday that SMFG plans to increase its total investment in Yes Bank to more than 1.3 trillion yen ($8 billion); it currently owns 24.99%. The proposed transaction would involve an open offer to acquire an additional 26% stake from minority shareholders and would make Yes Bank a subsidiary of the Japanese banking group. Yes Bank said its board would meet on December 30.</p>
+    <p class="src">Source: Reuters · Nikkei Asia · <a href="https://www.reuters.com/world/india/japans-smfg-plans-buy-indias-yes-bank-sources-say-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Gulf Markets</div>
+    <h3>Most Gulf markets fall as tanker attacks and Iran risks weigh</h3>
+    <p>Most Gulf stock markets fell on Sunday with little let-up in attacks on shipping in the region and Saudi-Houthi hostilities, as Iran-related risks continued to cast a shadow. Saudi Arabia's benchmark index was 0.7% lower at 9,765, with oil major Saudi Aramco down 0.8% and Saudi Arabian Mining Company off 1.5%. Qatar's stock index eased 0.1% to 10,479, while Egypt's blue-chip index also eased 0.1% to 50,717. A tanker reported being hit by an unknown projectile 69 nautical miles northeast of Jubail, Saudi Arabia, the British maritime security agency UKMTO said on Sunday.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/most-gulf-markets-fall-tanker-attacks-saudi-houthi-hostilities-iran-risks-weigh-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">-0.7%</div><div class="small">Sunday fall in Saudi Arabia's benchmark index, closing at 9,765</div><div class="note">A tanker attack, Saudi-Houthi hostilities and Iran risks weighed on Gulf markets.</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">No. 09 · Precious Metals</div>
+    <h3>Gold settles higher for second session but ends week lower</h3>
+    <p>Front-month gold settled up 0.8% in New York at $3,631.10 a troy ounce before Christmas, rising for a second straight session as the United States dollar slipped and oil prices added to the previous session's losses, The Wall Street Journal reported. Silver rose 2.3% to $42.424 a troy ounce. Gold nevertheless lost 0.77% for the week, down for three consecutive weeks. With the metal practically unchanged in December after falling the previous three months, much of the bearish news may already be priced in, and a loss of dollar momentum could allow a recovery to begin.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/commodities-futures/gold-falls-prices-may-remain-weighed-by-elevated-yields-caa2030b" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · Domestic Chips</div>
+    <h3>DeepSeek and Moonshot accelerate adoption of Huawei chips</h3>
+    <p>DeepSeek and other Chinese AI companies are deepening cooperation with Huawei to accelerate adoption of its chips for AI development as Washington tightens restrictions on China's access to advanced semiconductors. DeepSeek announced on December 14 that its updated flagship model, V4.1 Flash, was trained using chips from both Nvidia and Huawei; it had previously used Huawei chips only during inference, so formal adoption for training marks a significant milestone. Moonshot announced on December 22 that Kimi K3.2 Flash supports inference on domestically produced semiconductors including Huawei chips. IDC figures put Huawei at 28% of China's AI data center semiconductor market in the first half of this year, approaching Nvidia's 34%.</p>
+    <p class="src">Source: Nikkei Asia via Medium · <a href="https://medium.com/@sicewu/chinese-ai-firms-accelerate-shift-to-domestic-chips-e8e71c4ce47e" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · AI Memory</div>
+    <h3>SK Hynix starts eight-layer HBM4E production as Samsung rivalry intensifies</h3>
+    <p>South Korea's SK Hynix said on Sunday it had started production of its next-generation eight-layer HBM4E chips, as the Nvidia supplier seeks to fend off growing competition from Samsung Electronics in supplying critical components for AI data centres. SK Hynix said the chips offer major improvements in performance and power efficiency, enabling AI processors to handle complex workloads faster and more efficiently. President and chief marketing officer Justin Kim said early mass production would supply production-grade units for qualification to multiple global customers, without specifying when supply would begin. An Omdia analyst said output appears aimed at commercial samples rather than large-volume shipments.</p>
+    <p class="src">Source: Reuters · <a href="https://krro.com/2026/12/26/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · AI Safety</div>
+    <h3>Google rolls out Gemini safeguards to curb cryptography risks</h3>
+    <p>Alphabet-owned Google DeepMind said on Sunday it has begun rolling out safeguards on its latest Gemini models, Carbon and Neon, to prevent Gemini being used to break widely used cryptographic schemes. DeepMind also said it will update its Generative AI Prohibited Use Policy to make even more explicit that using its models to reduce the security of widely used encryption software is prohibited, without specifying action against violators. Google added that defenders in cybersecurity work can still use Gemini to port code to post-quantum cryptography and secure software with cryptographic libraries. The move follows a United States National Security Agency warning that undisclosed discoveries by leading AI companies posed a significant threat to systems protecting sensitive information.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/google-rolls-out-gemini-safeguards-curb-cryptography-risks-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · AI Attacks</div>
+    <h3>Wall Street fears bank run as AI-assisted cyberattacks surge</h3>
+    <p>AI-assisted cyberattacks surged across all sectors in 2026, with about 90% taking place in the last three months, the Financial Times reported, and financial institutions face a disproportionate share because that is where the money is. CrowdStrike's Adam Meyers said hacking has been democratized, as anyone able to give instructions to an AI model can now try to hack a bank. A senior United States banking executive warned of bank-run risk if a cyberattack halted transactions for even 24 hours. In December, Principal Financial Group had a 12-day outage after an attack, while Standard Chartered suspended online and mobile banking in Asia and Africa for two days.</p>
+    <p class="src">Source: Financial Times via OnInvest · <a href="https://en.oninvest.com/article/wall-street-fears-a-bank-run-as-ai-assisted-cyberattacks-surge-ft" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Microdramas</div>
+    <h3>AI microdramas peak at about 5,000 launches a day as studios look overseas</h3>
+    <p>The South China Morning Post reported on 27 December 2026 that AI microdrama supply in mainland China has surged, with producer Xu Guodong saying daily launches recently peaked at around 5,000 titles and one worker at some studios monitors 30 computers to produce 30 microdramas at once. Screenwriter Wang Pengyuan said formulaic AI dramas can cost as little as 50 to 100 yuan per minute, far below live-action shoots. iiMedia's Zhang Yi estimated AI-generated titles account for about 93 per cent of China's existing microdramas. Yet DataEye figures cited by the newspaper show only about 1.3 per cent of more than 220,000 AI microdramas on Douyin in the first half broke even, pushing many studios overseas.</p>
+    <p class="src">Source: South China Morning Post via YSK · <a href="https://ysk.hk/en/news/2707/south-china-morning-post-industry-ai-microdramas-in-mainland-china-recently-peaked-at-about-5-000-new-titles-a-day-with-production-costs-as-low-as-50-to-100-yuan-per-minute-the-58t" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 15 · Premier League</div>
+    <h3>Arsenal held at Crystal Palace as lead is cut to four points</h3>
+    <p>Arsenal spurned the chance to restore their six-point lead at the top of the Premier League when they were held to a 1-1 draw at Crystal Palace on Sunday, with their lack of cutting edge costing them dearly. Kai Havertz broke the deadlock in the 71st minute but scuffed a chance to settle the contest minutes later. Arsenal were made to pay 10 minutes from time when Axel Disasi headed home Daichi Kamada's free kick to earn Palace a point and lift them off the foot of the table. Arsenal have drawn five of their last seven league games, and their lead was cut to four points after Manchester City beat Newcastle 2-1 on Saturday.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>15 stories in this edition, as of 07:30 Beijing time on December 28, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: Beijing's response to the United States chip bill, how oil and chip stocks trade as United States markets reopen after the holiday, and further news on the SMFG deal before Yes Bank's board meets on December 30.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 28, 2026 · Monday</span>
+        <span>No. 052 · 15 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 052</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>15 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月28日</strong>　星期一</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 15 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">沙特基准指数 · 周日</div><div class="val">9,765</div><div class="chg down">下跌0.7%</div></div><div class="cell"><div class="label">卡塔尔指数 · 周日</div><div class="val">10,479</div><div class="chg down">下跌0.1%</div></div><div class="cell"><div class="label">埃及蓝筹指数 · 周日</div><div class="val">50,717</div><div class="chg down">下跌0.1%</div></div><div class="cell"><div class="label">纽约金价 · 圣诞节前</div><div class="val">$3,631.10</div><div class="chg up">当日上涨0.8%</div></div><div class="cell"><div class="label">纽约银价 · 圣诞节前</div><div class="val">$42.424</div><div class="chg up">当日上涨2.3%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 芯片出口管制</div>
+      <h1>特朗普拒绝签署芯片出口法案，但放行其成为法律</h1>
+      <p class="deck">美国总统特朗普周日表示，他不会签署《2026年出口管制现代化法案》，称这项立法没有必要，但会允许它在没有他签名的情况下继续推进。该法案由国会两院一致通过，旨在收紧先进人工智能芯片对中国的出口，特朗普的表态意味着他既不愿为法案背书，也不打算以否决阻止其成为法律。法案将禁止向中国出口最先进的人工智能芯片至少十八个月，并要求采用位置验证等新保障措施，以堵住远程访问的漏洞。此举正值中美贸易休战延长、但科技摩擦未消之际，北京的下一步反应以及芯片企业的合规安排，将成为本周市场与外交观察的焦点。</p>
+      <div class="byline"><span>来源 <b>路透社 · 今日美国</b></span></div>
+      <div class="lead-cols"><p>特朗普12月27日在Truth Social发文称，他不会签署这项法案，因为它没有必要，而且会严重损害美国与中国的关系；他同时表示会让这项他所称误导性的立法继续推进。这一表态与三天前形成反转：他12月24日曾对NBC新闻表示打算签署法案，并明确说不会否决，尽管他担心法案可能冲击芯片股并引发贸易战。
+
+法案在国会会期最后几天获两院一致通过，背景是芯片走私至中国的证据不断增加。英伟达首席执行官黄仁勋上月曾就公司最先进芯片被转移至中国一事在四个国会委员会作证，商务部长卢特尼克也接受了质询，两党议员批评卢特尼克在阻止先进芯片流入中国方面做得不够。
+
+支持者认为，新法旨在防止中国获得可能加速其军事现代化并削弱美国技术领导地位的先进芯片和制造设备。特朗普则警告，法案可能伤害美国芯片产业。对企业而言，禁令与位置验证要求将直接影响对华销售、云端远程访问安排和供应链审查，北京是否采取反制措施仍待观察。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文 →</a> · <a class="readmore" href="https://www.usatoday.com/story/news/politics/2026/12/27/trump-ai-chip-export-bill-law-china/93373715007/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">俄乌战争</div>
+        <h2 class="mini-head">乌克兰称首次只用国产导弹打击俄境内工厂</h2>
+        <p class="body-text">乌克兰总统泽连斯基周日表示，乌军夜间使用纯国产导弹技术打击俄罗斯布良斯克地区的Elektrodetal工厂，称这是近五年战争中的首次此类行动。该厂为俄军“匕首”和“伊斯坎德尔”导弹生产电子部件，乌方动用了FP-5、Neptune巡航导弹以及Sapsan和新研制的FP-7弹道导弹，但未公布发射数量。布良斯克州州长称卡拉切夫镇遭导弹袭击，住宅和民用基础设施受损，未提及工厂。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/aerospace-defense/ukraine-strikes-russia-using-only-domestic-missiles-first-time-zelenskiy-says-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">美伊关系</div>
+        <h2 class="mini-head">伊朗官员称万斯提议直接谈判，德黑兰尚未回应</h2>
+        <p class="body-text">一名伊朗高级官员告诉路透社，美国副总统万斯本月早些时候提议与伊朗直接谈判，以打破外交僵局并避免战事重燃，但德黑兰尚未回应。该官员称，万斯三周前发出的邀请附有WhatsApp号码；Axios报道称财政部长贝森特也在信息上署名，美方表示已准备好绕过中间人直接向伊朗谈判代表提出方案。双方仍在伊朗核计划和安全保障问题上存在分歧，霍尔木兹海峡上空笼罩着再战威胁。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/us-asked-iran-direct-talks-says-senior-iranian-official-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>特朗普拒绝签署芯片出口法案，但放行其成为法律。</li><li>乌克兰称首次只用国产导弹打击俄罗斯境内目标。</li><li>中国工业利润增速放缓，电子制造业利润却翻倍。</li><li>海湾股市受油轮袭击与地区风险拖累普遍下跌。</li><li>中国AI企业加速采用华为芯片，SK海力士提前量产新内存。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">公共卫生</div>
+        <h4>刚果埃博拉确诊病例突破一万四千例</h4>
+        <p class="body-text">刚果民主共和国政府周日公布的数据显示，该国八个省份已确认14,001例埃博拉病例，死亡人数达到7,066人。病例与死亡数字同日更新，显示疫情仍在多省蔓延，防控压力未减。路透社的简讯未提供新增病例的时间分布或各省明细，后续需关注官方是否公布更完整的流行病学数据以及国际援助的投入情况。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：芯片管制、乌克兰国产导弹与美伊接触尝试同日推进，刚果埃博拉病例则突破一万四千例。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中国经济</div>
+    <h3>中国工业利润增速骤降，电子业利润翻倍成亮点</h3>
+    <p>国家统计局周日公布，中国工业企业利润11月同比增长4.9%，较10月的20.1%大幅放缓，为8月以来最弱；1至11月利润增长14.8%至7.45万亿元，低于前十个月的16%。计算机、通信和其他电子设备制造业利润同期大增103.1%，成为表现最强行业，统计局称AI带动了计算芯片、智能设备和自动化制造需求。相比之下，家具制造业利润下降41.7%，汽车制造业下降28.5%，内需疲弱仍拖累传统行业。</p>
+    <p class="src">来源：路透社 · <a href="https://www.tbsnews.net/economy/stocks/chinas-industrial-profits-rise-49-growth-slows-1644771" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中美贸易</div>
+    <h3>中国完成两项对美贸易壁垒调查，暂不公布结论</h3>
+    <p>中国商务部周日表示，已完成两项针对美国贸易壁垒的调查，但未披露调查结果，只称已依法得出最终结论，将适时公布。调查涉及北京所称扰乱全球产业链和供应链、阻碍绿色产品贸易的美国做法。两项调查于3月27日启动，是对华盛顿同月启动两项301调查的对等回应，其中一项针对包括中国在内的16个贸易伙伴的产能过剩问题。北京9月27日将调查延长三个月至12月27日，此时正值中美贸易休战延长六个月至7月10日之后不久。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/china-completes-us-trade-barrier-probes-holds-back-findings-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 日本金融</div>
+    <h3>SMFG拟将Yes Bank持股提高至51%取得控股权</h3>
+    <p>两名知情人士称，日本三井住友金融集团计划通过子公司三井住友银行，将印度私营银行Yes Bank的持股从目前的24.99%提高一倍以上至51%的多数股权。日经此前报道，SMFG对Yes Bank的总投资将超过1.3万亿日元，约合80亿美元。拟议交易包括向少数股东发出收购另外26%股份的要约，完成后Yes Bank将成为日本银行集团的子公司。Yes Bank周日提交文件称董事会将于12月30日开会，双方尚未就此置评。</p>
+    <p class="src">来源：路透社 · Nikkei Asia · <a href="https://www.reuters.com/world/india/japans-smfg-plans-buy-indias-yes-bank-sources-say-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 海湾股市</div>
+    <h3>油轮遇袭与地区风险压制海湾股市</h3>
+    <p>海湾地区多数股市周日下跌，航运袭击未见缓解，沙特与胡塞武装的敌对行动以及伊朗相关风险持续笼罩市场。沙特基准指数下跌0.7%至9,765点，沙特阿美下跌0.8%，沙特阿拉伯矿业公司下跌1.5%；卡塔尔指数微跌0.1%至10,479点，埃及蓝筹指数也下跌0.1%至50,717点。英国海事安全机构UKMTO称，一艘油轮在沙特朱拜勒东北69海里处被不明抛射物击中。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/most-gulf-markets-fall-tanker-attacks-saudi-houthi-hostilities-iran-risks-weigh-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">-0.7%</div><div class="small">沙特基准指数周日跌幅，收于9,765点</div><div class="note">油轮遇袭、沙特与胡塞武装敌对行动及伊朗风险共同压制海湾市场。</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">第 09 条 · 贵金属</div>
+    <h3>金价连涨两日，但周线连续第三周下跌</h3>
+    <p>华尔街日报报道，纽约近月黄金期货在圣诞节前最后一个交易日上涨0.8%，收于每金衡盎司3,631.10美元，为连续第二个交易日上涨，美元走软和油价延续跌势提供支撑；白银上涨2.3%至每金衡盎司42.424美元。不过金价当周仍累计下跌0.77%，为连续第三周下跌。分析人士称，黄金12月基本持平，此前已连跌三个月，利空消息可能已大体反映在价格中，若美元动能减弱，金价或开始修复。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/commodities-futures/gold-falls-prices-may-remain-weighed-by-elevated-yields-caa2030b" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · 国产芯片</div>
+    <h3>DeepSeek与月之暗面加速采用华为芯片训练与推理</h3>
+    <p>DeepSeek等中国AI企业正深化与华为的合作，以加速采用其芯片开发模型，应对华盛顿对中国获取先进半导体的限制。DeepSeek12月14日宣布，升级版旗舰模型V4.1 Flash同时使用英伟达和华为芯片训练，此前它只在推理阶段使用华为芯片，正式用于训练被视为华为的重要里程碑。月之暗面12月22日称Kimi K3.2 Flash已支持在包括华为芯片在内的国产半导体上推理。IDC数据显示，华为今年上半年占中国AI数据中心半导体市场28%，接近英伟达的34%。</p>
+    <p class="src">来源：Nikkei Asia（Medium转载） · <a href="https://medium.com/@sicewu/chinese-ai-firms-accelerate-shift-to-domestic-chips-e8e71c4ce47e" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · AI内存</div>
+    <h3>SK海力士提前生产八层HBM4E，应对三星竞争</h3>
+    <p>韩国SK海力士周日表示，已开始生产下一代八层HBM4E芯片，这家英伟达供应商希望抵御三星电子在AI数据中心关键部件供应上日益激烈的竞争。公司称新一代高带宽内存的性能和能效均大幅提升，可让AI处理器更快、更高效地处理复杂工作负载。SK海力士总裁兼首席营销官Justin Kim表示，提前量产可向多个全球客户供应量产级产品用于认证，但未说明何时开始供货。Omdia分析师认为，当前产量更像是面向多家客户的商业样品，而非大批量出货。</p>
+    <p class="src">来源：路透社 · <a href="https://krro.com/2026/12/26/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · AI安全</div>
+    <h3>谷歌为Gemini加设防护，阻止破解常用加密方案</h3>
+    <p>Alphabet旗下的谷歌DeepMind周日表示，已开始为最新Gemini模型Carbon和Neon部署防护措施，以防止Gemini被用于破解广泛使用的加密方案。DeepMind还将在博客中更新生成式AI禁止使用政策，更明确地禁止使用其模型削弱常用加密软件的安全性，但未说明违规用户将面临何种处置。谷歌补充称，从事网络安全防御工作的人员仍可使用Gemini将代码迁移至后量子密码学，并用加密库加固软件。此前美国国家安全局称，领先AI公司的未公开发现对保护敏感信息的系统构成重大威胁。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/google-rolls-out-gemini-safeguards-curb-cryptography-risks-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · AI攻击</div>
+    <h3>AI辅助攻击激增，华尔街担忧银行挤兑风险</h3>
+    <p>金融时报报道，2026年AI辅助网络攻击在各行业激增，约90%发生在最后三个月，金融机构因掌握资金而承受了不成比例的威胁。CrowdStrike的Adam Meyers称“黑客攻击已被民主化”，如今只要能向AI模型下达指令，普通攻击者也可能尝试入侵银行。一名美国银行业高层警告，若网络攻击使交易停摆哪怕24小时，都可能引发挤兑担忧。12月，Principal Financial Group遭攻击后系统停运12天，渣打银行也因攻击企图暂停亚洲和非洲网上及手机银行两天。</p>
+    <p class="src">来源：金融时报（OnInvest摘编） · <a href="https://en.oninvest.com/article/wall-street-fears-a-bank-run-as-ai-assisted-cyberattacks-surge-ft" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI微短剧</div>
+    <h3>AI微短剧日上线峰值约五千部，低成本催生出海潮</h3>
+    <p>南华早报12月27日报道，中国AI微短剧供给快速膨胀，制片人徐国栋称全国每日上线量近期峰值约5,000部，部分工作室一名员工可同时监控30台电脑制作30部剧。编剧王鹏远称，套路化AI剧成本可低至每分钟50至100元，远低于真人拍摄。iiMedia的张毅估计，AI生成作品约占中国现有微短剧的93%。但供给暴增并未带来普遍盈利，DataEye数据显示上半年抖音逾220,000部AI微短剧中只有约1.3%实现盈亏平衡，许多工作室因此转向海外平台。</p>
+    <p class="src">来源：南华早报（YSK摘编） · <a href="https://ysk.hk/en/news/2707/south-china-morning-post-industry-ai-microdramas-in-mainland-china-recently-peaked-at-about-5-000-new-titles-a-day-with-production-costs-as-low-as-50-to-100-yuan-per-minute-the-58t" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 15 条 · 英超</div>
+    <h3>阿森纳客场被水晶宫逼平，榜首优势缩至四分</h3>
+    <p>阿森纳周日客场1比1战平水晶宫，错失将英超榜首优势恢复到六分的机会，进攻缺乏锐度让他们付出代价。哈弗茨第71分钟打破僵局，但几分钟后错失扩大比分的良机；比赛还剩10分钟时，迪萨西头球接应镰田大地的任意球扳平比分，帮助水晶宫拿到宝贵一分并摆脱垫底位置。阿森纳近七场联赛已五次战平，在曼城周六2比1击败纽卡斯尔后，领先优势被缩小到四分。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/soccer/arsenal-rue-lack-cutting-edge-draw-battling-palace-2026-12-27/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 15 条，截至北京时间2026年12月28日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>下期关注：北京对美国芯片法案的反应、美股节后重开时油价与芯片股的表现，以及Yes Bank董事会12月30日会议前SMFG交易的进一步消息。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月28日 · 星期一</span>
+        <span>第 052 期 · 共 15 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
