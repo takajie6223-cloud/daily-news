@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 29, 2026 · No. 053</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 053</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>15 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 29, 2026</strong> &nbsp;·&nbsp; Tuesday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>15 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Dec 28 close</div><div class="val">7,418.97</div><div class="chg down">down 0.16%</div></div><div class="cell"><div class="label">Nasdaq Composite · Dec 28 close</div><div class="val">25,090.63</div><div class="chg down">down 0.38%</div></div><div class="cell"><div class="label">US Dollar Index (DXY) · Dec 28</div><div class="val">106.47</div><div class="chg up">up 0.4%</div></div><div class="cell"><div class="label">Brent crude · Dec 28 settlement</div><div class="val">$90.15</div><div class="chg down">down 0.7%</div></div><div class="cell"><div class="label">New York gold futures · Dec 28 settlement</div><div class="val">$3,603.10</div><div class="chg down">down 1.2%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page Lead · US Strikes Cuba</div>
+      <h1>US Strikes Havana Before Dawn, Cuba Does Not Retaliate</h1>
+      <p class="deck">President Donald Trump gave the final order to bomb Cuba at 1:25 a.m. Eastern Time on Monday, and four F-35A Lightning fighter jets then struck a military facility and naval shipyard in Havana with small-diameter bombs. Washington said the targets were part of a Cuban unmanned-weapons and missile program, while Cuba denies having offensive weapons intended to strike the United States and President Miguel Diaz-Canel said one person was injured in the blast. The Pentagon had prepared for counterattacks and a possible evacuation of US diplomats from Havana, but Cuba fired no shots and did not retaliate. The limited strike extends a year in which Trump launched a war on Iran and deposed Venezuelan President Nicolas Maduro, and it turns months of threats and an energy-supply cutoff against the island into open military confrontation.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>The operation began on Sunday afternoon. General Dan Caine, chairman of the Joint Chiefs of Staff, said US warships, aircraft, weapons and personnel moved into position, starting with refueling and intelligence aircraft launched to gather final information on the target. Trump delivered the order to Marine General Francis Donovan, the commander overseeing US forces in Latin America. Four single-seat F-35A Lightning fighter jets took off from an undisclosed location, and their small-diameter bombs struck at 1:57 a.m. Eastern Time, or 2:57 a.m. in Havana; a US official said the bombs took 9 minutes to reach their targets. Caine said the timing, in the darkest hours of night on a weekend in bad weather, was chosen to minimize risk to civilians.
+
+After the strike, the aircraft involved returned to the bases in the United States from which they had launched, while A-10 Warthogs, F-15E Strike Eagles and other assets remained overhead ready to respond if required. Caine urged the Cuban military not to escalate further and warned Havana not to miscalculate, saying Washington would continue to monitor similar targets that threaten the US homeland and interests. Trump called the attack successful, and Reuters verified that images he posted showed the Casablanca shipyards. Cuba denies having offensive weapons intended to strike the United States, and one injured person is the casualty figure made public so far, leaving the risk of escalation dependent on what each side does next.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/americas/us-prepared-cuba-retaliation-that-never-came-2026-12-28/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">War Powers</div>
+        <h2 class="mini-head">Democrats Vow to Limit Trump's Use of Force</h2>
+        <p class="body-text">The Cuba airstrikes drew angry condemnation from Democrats, who vowed to rein in President Donald Trump's use of force when they take control of Congress next week by withholding funding for military operations and passing resolutions to halt them. Senator Chuck Schumer said the Gang of Eight, the bipartisan congressional and intelligence leaders traditionally notified of military action, had not been consulted in advance. Senator Tim Kaine said lawmakers will start to act on January 4, their first session after being sworn in. Democrats also plan public hearings on Cuba, Iran and strikes on boats off Venezuela, though Trump's veto power leaves their ability to restrain him uncertain.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/cuba-strikes-spur-democrats-seek-limits-trumps-war-powers-2026-12-28/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>US jets struck military facilities in Havana before dawn; Cuba did not retaliate and one person was injured.</li><li>Democrats vow to rein in Trump's war powers when they take control of Congress next week.</li><li>Trump refuses to sign the China AI chip bill but will let it become law.</li><li>Singapore charges Megaspeed over 576 servers containing Nvidia chips.</li><li>The dollar index rose to 106.47, with the yen at 162.68 per dollar.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">California Shooting</div>
+        <h4>Six Wounded in Shooting at California Sikh Temple</h4>
+        <p class="body-text">Six people were wounded in a shooting at a Sikh place of worship in California on Sunday, with the local sheriff's office saying the shooting appeared to be a targeted incident but its motives were being investigated. The shooting was reported at the Sikh temple on Manthey Road in Lathrop, where a large number of people were present at the time, according to the San Joaquin County Sheriff's Office. One person was detained as investigators worked to determine that person's possible involvement. The incident appeared isolated and there was no current threat to the public, and incoming California Governor Xavier Becerra sent condolences to the victims and their families.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us/six-people-wounded-shooting-sikh-place-worship-california-2026-12-28/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">This section follows the fallout from the Cuba strikes, as Democrats prepare to use Congress's power of the purse, while Serbia's student movement scores another landslide.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · Thailand</div>
+    <h3>Thai Court Suspends 25 Senators in Vote Manipulation Case</h3>
+    <p>Thailand's Supreme Court accepted a petition from the Election Commission on Monday against 77 people accused of manipulating the Senate selection process in 2024, effectively suspending 25 sitting senators from their duties. The case stems from complaints about alleged irregularities during the June 2024 selection, including accusations of vote buying and vote rigging. The court scheduled a preliminary meeting for January 18, followed by four sessions later in January to examine evidence. The 200-seat Senate retains enough members to form a quorum, and suspended senators keep their seats pending a verdict and cannot be replaced in the interim.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/asia-pacific/thai-court-suspends-25-senators-vote-manipulation-case-2026-12-28/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Japan Cabinet</div>
+    <h3>Japan Education Minister Resigns Over Fundraising Scandal</h3>
+    <p>Japan's education minister, Yoshihiro Seki, resigned on Monday over his political fundraising, becoming the second minister to leave Prime Minister Sanae Takaichi's cabinet. Seki admitted inviting bureaucrats to fundraising parties from 2024 to 2026 and asking them to explain policy to corporate representatives who paid attendance fees; on one occasion, 11 biopharmaceutical company representatives each paid 90,000 yen. He said he believed there was no violation of the law, but that moral questions were affecting parliamentary deliberations. Former State Minister of Health Emiko Takagai will take over, and a Yomiuri poll conducted between December 18 and 20 found 67% of respondents said Seki should resign.</p>
+    <p class="src">Source: Reuters · <a href="https://srnnews.com/japanese-education-minister-seki-submits-resignation/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · India Banks</div>
+    <h3>India Asks State-Run Banks to Review Cybersecurity</h3>
+    <p>India's finance ministry asked state-run banks on Monday to review their preparedness for tackling cybersecurity threats, including response and recovery plans, amid recent breaches at some lenders. The statement follows multiple incidents this month affecting banks including Bank of Maharashtra and Bank of India. The government told public sector banks to remain vigilant, make customers' financial and data security a primary responsibility, and implement government and Reserve Bank of India guidelines so banking services stay resilient. The RBI had also warned of rising cyberattacks on financial infrastructure, seeking proof of compliance and details of preparedness for AI-related risks.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/india/india-asks-state-run-banks-review-cybersecurity-preparedness-after-recent-2026-12-28/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Dollar</div>
+    <h3>Safe-Haven Buying Lifts Dollar, Yen Weakens</h3>
+    <p>The dollar rose against other developed-market currencies on Monday as safe-haven demand followed President Trump's announcement that the US had attacked a Cuban naval shipyard in Havana. The DXY dollar index rose 0.4% to 106.47, the US currency was higher against the yen at 162.68, the euro fell 0.3% to $1.07 and sterling weakened 0.3% to $1.28. Analysts said safe-haven buying took the dollar close to its 21-month high, while the Cuba operation and fresh friction with China over technology unsettled investors in thin year-end trading and could disrupt the Christmas-season rally in risk assets.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/currencies/yen-consolidates-vs-dollar-but-wide-u-s-japan-rate-differential-may-weigh-d08defed" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">162.68</div><div class="small">yen per US dollar · Dec 28</div><div class="note">Safe-haven buying lifted the dollar, with the DXY index up 0.4% to 106.47.</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">No. 09 · Oil</div>
+    <h3>Oil Falls as Market Shrugs Off Cuba Strike</h3>
+    <p>Oil prices settled lower on Monday, giving up early gains that followed news of the US strike on a Cuban military facility. International Brent crude settled down 0.7% at $90.15 a barrel and West Texas Intermediate crude declined 1.3% to $79.89 a barrel. Traders said storage levels of gasoline, diesel and crude oil are near seasonal averages and that Cuba is not a big oil player, so the attack does not change the physical balance; the market's real focus remains the Middle East. Iran condemned the attack, as did Brazil, Mexico and Uruguay in the Americas.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/commodities-futures/oil-rises-after-trump-says-u-s-struck-cuba-3bcc9844" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 10 · AI Chips</div>
+    <h3>Trump Won't Sign China AI Chip Bill but Will Let It Become Law</h3>
+    <p>President Donald Trump said on Sunday he would allow a bill aimed at curbing China's access to advanced AI chips to become law without his signature, reversing his position from three days earlier that he would sign it. He called the export-control legislation unnecessary, saying it would damage ties with China and reduce Chinese dependence on US technology. Congress passed the bill last week without opposition; it will require companies to track chips to prevent smuggling and tighten restrictions on exports of chipmaking equipment to China by US allies. China had vowed resolute countermeasures, and sources said Beijing was considering broad new restrictions on rare-earth exports.</p>
+    <p class="src">Source: Reuters · <a href="https://www.tbsnews.net/worldbiz/usa/trump-will-not-sign-china-ai-chip-bill-will-let-it-become-law-1645111" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 11 · Chip Smuggling</div>
+    <h3>Singapore Charges Megaspeed Over Nvidia Servers</h3>
+    <p>Singapore has charged Megaspeed, the company at the center of an alleged Nvidia chip-smuggling scandal, accusing it of conspiring to transfer 576 illegally acquired servers containing Nvidia chips worth more than $161 million. Police said Megaspeed allegedly conspired with Aperia International to transfer the servers to another company, Superphi. Singapore began investigating Megaspeed in February 2025 and is the first country to criminally charge it for allegedly playing a role in diverting purchases of US semiconductors. Megaspeed is the seventh company charged in the investigation, five individuals have also been charged, and its law firm said the company has no comment.</p>
+    <p class="src">Source: CNN · <a href="https://www.cnn.com/2026/12/28/business/singapore-criminal-charges-megaspeed-nvidia-chips-intl-hnk?cid=external-feeds_iluminar_meta" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 12 · Memory Chips</div>
+    <h3>US Removes CXMT From Pentagon List</h3>
+    <p>The United States has decided to remove Chinese memory chipmaker ChangXin Memory Technologies from the Pentagon's list of Chinese military companies, according to a document posted to the Federal Register on Monday. The Defense Department said the determination was made in compliance with an August 18 decision by the US Court of Appeals for the District of Columbia Circuit. Earlier this year, CXMT sued the Pentagon over being placed on a list of companies the US says are aiding Beijing's military. The Pentagon said the removal is without prejudice, meaning it reserves the right to relist the company in the future based on additional or supplementary grounds.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/technology/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows-2026-12-28/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 13 · AI Law</div>
+    <h3>China's Top Legislature Reviews First Comprehensive AI Law</h3>
+    <p>China's top legislature has begun reviewing the country's first comprehensive national law on artificial intelligence, with a draft now before the Standing Committee of the National People's Congress. The draft is meant to balance fast technological growth with safety, ethics and global cooperation, setting out provisions for AI development, governance and international cooperation while leaving room for the technology to grow across industries. The review comes days after the World AI Cooperation Organization, set up under Chinese leadership, formally began operations, with Foreign Minister Wang Yi saying countries need to jointly build a framework to ensure AI safety. The timetable for the review has not been announced.</p>
+    <p class="src">Source: South China Morning Post · <a href="https://measurededition.com/e/2026-12-28-pm/china-s-top-legislature-begins-reviewing-first-comprehensive-ai-law/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Domestic Chips</div>
+    <h3>Tencent Buys 2.16 Billion Yuan of Enflame Chips and Services</h3>
+    <p>Tencent Holdings bought 2.16 billion yuan (US$322.1 million) worth of chips and services from Enflame Technology in the first 11 months of the year, with orders expected to climb in 2027. Enflame said in a filing late on Friday that sales to a Tencent affiliate accounted for 86 per cent of its total revenue for the period. Under an updated agreement, Enflame would supply a certain number of AI accelerators and modules by the end of 2027, committing to full delivery by the end of 2028. Tencent is Enflame's largest outside shareholder with a 20.26 per cent stake, while Enflame flagged its reliance on the tech giant as a risk.</p>
+    <p class="src">Source: South China Morning Post · <a href="https://topteknews.com/en/tencent/tencent-buys-us-322m-of-enflame-chips-and-services-eyes-more-through-2028-amid-us-curbs-s11397.html" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 15 · Cricket</div>
+    <h3>Bedingham Century Puts South Africa 180 Ahead of England</h3>
+    <p>South Africa's David Bedingham scored a quick-fire century in an unbeaten 159-run partnership with captain Temba Bavuma as the home side stretched their lead over England to 180 runs at lunch on the third day of the second test at Centurion on Monday. South Africa were 200-2 after the morning session, with Bedingham unbeaten on 110 and Bavuma 56 not out, as they scored 117 runs in the session. Bedingham, who was 41 overnight, brought up his century in 100 balls with 18 boundaries, as South Africa seek to level the three-match series.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/cricket/bedingham-ton-puts-south-africa-180-runs-ahead-england-2026-12-28/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>15 stories in this edition, as of 07:30 Beijing time on December 29, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow, watch the UN Security Council emergency session requested by Cuba and Democrats' next steps to limit war powers ahead of the new Congress.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 29, 2026 · Tuesday</span>
+        <span>No. 053 · 15 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 053</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>15 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月29日</strong>　星期二</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 15 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 12月28日收盘</div><div class="val">7,418.97</div><div class="chg down">跌0.16%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 12月28日收盘</div><div class="val">25,090.63</div><div class="chg down">跌0.38%</div></div><div class="cell"><div class="label">美元指数DXY · 12月28日</div><div class="val">106.47</div><div class="chg up">涨0.4%</div></div><div class="cell"><div class="label">布伦特原油 · 12月28日结算</div><div class="val">$90.15</div><div class="chg down">跌0.7%</div></div><div class="cell"><div class="label">纽约金期货 · 12月28日结算</div><div class="val">$3,603.10</div><div class="chg down">跌1.2%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 美军空袭古巴</div>
+      <h1>美军凌晨空袭哈瓦那，古巴未反击</h1>
+      <p class="deck">美国总统特朗普周一凌晨1时25分（美东时间）下令轰炸古巴，4架F-35A战机随后以小直径炸弹击中哈瓦那的军事设施与海军造船厂。美方称目标是古巴的无人武器与导弹计划，古巴否认拥有意在打击美国的进攻性武器，总统迪亚斯-卡内尔称爆炸造成1人受伤。五角大楼事前已准备应对反击并撤离驻哈瓦那外交人员，但古巴未开火、未报复。这次有限打击延续了特朗普今年对伊朗发动战争、推翻委内瑞拉总统马杜罗后频频动用武力的路线，也把华盛顿与哈瓦那数月的威胁与能源切断压力推向公开冲突，地区紧张骤然升温。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>行动始于周日下午。美军参谋长联席会议主席丹·凯恩说，军舰、飞机与人员先行就位，加油机和情报机升空搜集目标的最后信息；特朗普把命令下达给负责拉美美军的海军陆战队上将弗朗西斯·多诺万。4架单座F-35A从未披露地点起飞，炸弹在美东时间凌晨1时57分、哈瓦那时间2时57分击中目标，一名美国官员称炸弹飞行了9分钟。凯恩说，打击时点选在最黑暗的夜里、周末和恶劣天气，以尽量降低平民风险。
+
+打击后，参战飞机返回美国出发基地，但A-10与F-15E等资产仍在空中待命。凯恩敦促古巴军方不要进一步升级，并警告哈瓦那不要误判，称美方将继续监控威胁本土与利益的类似目标。特朗普称袭击成功，路透社核实他发布的图片显示的是卡萨布兰卡造船厂。古巴方面则否认拥有意在打击美国的进攻性武器，1人受伤成为目前公开的伤亡数字，后续是否升级取决于双方下一步动作。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/americas/us-prepared-cuba-retaliation-that-never-came-2026-12-28/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">战争权力</div>
+        <h2 class="mini-head">民主党人誓言限制特朗普动武</h2>
+        <p class="body-text">古巴空袭激怒民主党人，他们誓言下周接管国会后，以拒绝为军事行动拨款、通过叫停决议来约束特朗普。参议员舒默称传统上应获通报的两党领袖小组事前未被咨询；参议员凯恩说，议员将于1月4日宣誓后首个会期开始行动。民主党人还计划举行公开听证，质询古巴、伊朗及委内瑞拉外海打击行动，但总统否决权使制衡前景仍不确定。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/cuba-strikes-spur-democrats-seek-limits-trumps-war-powers-2026-12-28/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>美军凌晨空袭哈瓦那军事设施，古巴未反击，1人受伤。</li><li>民主党人誓言下周接管国会后限制特朗普动武权力。</li><li>特朗普拒绝签署对华AI芯片法案，却放行其成为法律。</li><li>新加坡起诉Megaspeed，涉576台含英伟达芯片服务器。</li><li>美元指数涨至106.47，日元跌至162.68兑1美元。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">加州枪击</div>
+        <h4>加州锡克教寺庙枪击致6人受伤</h4>
+        <p class="body-text">加州一座锡克教礼拜场所周日发生枪击，6人受伤。当地治安官办公室称，事件看似有针对性，但动机仍在调查。枪击发生在拉思罗普Manthey路的锡克教寺庙，事发时庙内有大量人员，1人被拘留，调查人员正在确认其可能涉案情况。治安官办公室称事件看似孤立，目前对公众无威胁；候任加州州长哈维尔·贝塞拉向受害者及其家人致哀。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us/six-people-wounded-shooting-sikh-place-worship-california-2026-12-28/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版聚焦古巴空袭的连锁反应：民主党人准备以国会拨款权反制，塞尔维亚学生运动则以压倒性胜利再下一城。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 泰国政局</div>
+    <h3>泰国法院停职25名参议员</h3>
+    <p>泰国最高法院周一受理选举委员会针对77人的申诉，指他们操纵2024年参议院遴选，25名现任参议员因此被停职。案件源于候选人对2024年6月遴选涉嫌买票、做票的投诉，法院定于1月18日举行预备会议，此后1月再开4次庭审查证据。200席参议院仍可凑足法定人数运作，被停职者保留席位且暂不能替补，裁决将影响参议院对修宪与独立机构任命的影响力。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/asia-pacific/thai-court-suspends-25-senators-vote-manipulation-case-2026-12-28/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 日本内阁</div>
+    <h3>日本文部科学大臣因筹款丑闻辞职</h3>
+    <p>日本文部科学大臣关芳弘周一因政治筹款争议辞职，成为首相高市早苗内阁第2名离任大臣。他承认2024至2026年邀请官员出席筹款宴会、向付费企业代表说明政策，其中一次11名生物医药企业代表各付9万日元。关芳弘称自认未违法，但道德质疑已影响国会审议。前厚生劳动副大臣高阶惠美子将接任；读卖新闻12月18至20日民调显示67%受访者认为他应辞职。</p>
+    <p class="src">来源：路透社 · <a href="https://srnnews.com/japanese-education-minister-seki-submits-resignation/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 印度银行</div>
+    <h3>印度要求国有银行审查网络安全</h3>
+    <p>印度财政部周一要求国有银行审查应对网络安全威胁的准备情况，包括响应与恢复计划，此前多家银行本月发生入侵事件，涉及马哈拉施特拉银行与印度银行。政府要求公共部门银行保持警惕，把客户财务与数据安全作为首要责任，并落实政府与印度储备银行的指引。印度央行此前已警告金融基础设施面临的网络攻击上升，要求银行证明合规并说明应对AI相关风险的准备。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/india/india-asks-state-run-banks-review-cybersecurity-preparedness-after-recent-2026-12-28/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美元汇率</div>
+    <h3>避险买盘推高美元，日元走弱</h3>
+    <p>美国袭击哈瓦那海军造船厂后，避险需求推高美元。周一美元指数DXY上涨0.4%至106.47，美元兑日元升至162.68，欧元跌0.3%至1.07美元，英镑跌0.3%至1.28美元。分析人士称，避险买盘使美元接近21个月高点，古巴军事行动与中美科技摩擦叠加，在年末清淡交易中令投资者不安，风险资产的圣诞涨势可能因此中断。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/currencies/yen-consolidates-vs-dollar-but-wide-u-s-japan-rate-differential-may-weigh-d08defed" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">162.68</div><div class="small">日元兑1美元 · 12月28日</div><div class="note">避险买盘推高美元，美元指数升0.4%至106.47。</div></div></div><div class="cols-3"><article class="story">
+    <div class="num">第 09 条 · 原油价格</div>
+    <h3>油价回落，市场淡化古巴空袭</h3>
+    <p>油价周一结算走低，回吐古巴空袭消息后的早盘涨幅。布伦特原油跌0.7%至每桶90.15美元，美国WTI原油跌1.3%至每桶79.89美元。交易员称，汽油、柴油与原油库存接近季节平均水平，古巴并非石油大国，袭击未改变实物供需平衡，市场真正关注的仍是中东。伊朗谴责袭击，巴西、墨西哥与乌拉圭也在美洲发声谴责。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/commodities-futures/oil-rises-after-trump-says-u-s-struck-cuba-3bcc9844" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 10 条 · AI芯片</div>
+    <h3>特朗普不签对华AI芯片法案但放行生效</h3>
+    <p>特朗普周日表示，将允许一项限制中国获取先进AI芯片的法案在无其签名下成为法律，逆转3天前称会签署的立场。他称该出口管制立法不必要、损害对华关系并削弱中国对美国技术的依赖。国会此前无反对通过法案，要求企业追踪芯片防走私，并收紧美国盟友对华出口芯片制造设备的限制。中国此前警告将采取坚决反制，消息人士称北京考虑扩大稀土出口限制。</p>
+    <p class="src">来源：路透社 · <a href="https://www.tbsnews.net/worldbiz/usa/trump-will-not-sign-china-ai-chip-bill-will-let-it-become-law-1645111" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 11 条 · 芯片走私</div>
+    <h3>新加坡起诉Megaspeed涉英伟达服务器</h3>
+    <p>新加坡对英伟达芯片走私丑闻核心企业Megaspeed提出刑事指控，指其涉嫌共谋转移576台非法取得、含英伟达芯片的服务器，价值逾1.61亿美元。警方称，Megaspeed涉嫌与Aperia International共谋，把服务器转给Superphi。新加坡自2025年2月起调查此案，是首个对Megaspeed提出刑事指控的国家；该案已有7家公司与5名个人被起诉，Megaspeed律师称无可奉告。</p>
+    <p class="src">来源：CNN · <a href="https://www.cnn.com/2026/12/28/business/singapore-criminal-charges-megaspeed-nvidia-chips-intl-hnk?cid=external-feeds_iluminar_meta" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 12 条 · 存储芯片</div>
+    <h3>美国将长鑫存储移出五角大楼名单</h3>
+    <p>美国决定将中国存储芯片制造商长鑫存储移出五角大楼的中国军事公司名单，相关文件周一刊登于《联邦公报》。国防部称，此举是遵循哥伦比亚特区联邦巡回上诉法院8月18日的裁决。长鑫今年早些时候曾起诉五角大楼将其列入被指协助中国军方的名单。五角大楼表示，移除不影响其日后基于新增或补充理由重新列入该公司的权利。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/technology/us-removes-cxmt-pentagons-list-chinese-military-companies-notice-shows-2026-12-28/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 13 条 · AI立法</div>
+    <h3>中国最高立法机关审议首部综合AI法</h3>
+    <p>中国最高立法机关开始审议该国首部综合性人工智能法，草案已提交全国人大常委会。草案旨在平衡技术快速发展与安全、伦理及全球合作，涵盖AI发展、治理与国际合作，并为技术在各行业增长和应用留出空间。审议恰逢中国主导的世界人工智能合作组织正式运作数日后，外长王毅当时称各国需共同构建确保AI安全的框架。审议时间表尚未公布。</p>
+    <p class="src">来源：南华早报 · <a href="https://measurededition.com/e/2026-12-28-pm/china-s-top-legislature-begins-reviewing-first-comprehensive-ai-law/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 国产芯片</div>
+    <h3>腾讯向燧原采购21.6亿元芯片与服务</h3>
+    <p>腾讯今年前11个月向燧原科技采购价值21.6亿元（3.221亿美元）的芯片与服务，燧原预计2027年订单继续增长。燧原在上周五晚间公告中称，对腾讯关联方的销售占其同期总收入的86%。更新协议要求燧原在2027年底前供应一定数量AI加速器与模组，2028年底前完成全部交付。腾讯持有燧原20.26%股份，是其最大外部股东，燧原同时提示对单一客户依赖的风险。</p>
+    <p class="src">来源：南华早报 · <a href="https://topteknews.com/en/tencent/tencent-buys-us-322m-of-enflame-chips-and-services-eyes-more-through-2028-amid-us-curbs-s11397.html" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 15 条 · 板球</div>
+    <h3>贝丁厄姆一百分助南非领先英格兰180分</h3>
+    <p>南非的戴维·贝丁厄姆周一在森图里昂第二场测试赛第三天午餐时打出快速一百分，与队长滕巴·巴武马组成159分不败伙伴关系，助主队领先英格兰180分。南非上午时段后为200比2，贝丁厄姆110分不败，巴武马56分不败，两人该时段共得117分。贝丁厄姆隔夜41分，以100球、18个边界完成一百分；南非正力争扳平三场系列赛。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/cricket/bedingham-ton-puts-south-africa-180-runs-ahead-england-2026-12-28/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 15 条，截至北京时间2026年12月29日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注联合国安理会应古巴要求召开的紧急会议，以及美国国会新会期前夕民主党限制动武的下一步动作。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月29日 · 星期二</span>
+        <span>第 053 期 · 共 15 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
