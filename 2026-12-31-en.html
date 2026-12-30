@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · December 31, 2026 · No. 055</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 055</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>17 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>December 31, 2026</strong> &nbsp;·&nbsp; Thursday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>17 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Dec 30 close</div><div class="val">7,331.44</div><div class="chg down">Down 0.8%, third straight loss</div></div><div class="cell"><div class="label">Dow Jones Industrial Average · Dec 30 close</div><div class="val">49,962.51</div><div class="chg down">Down about 1%</div></div><div class="cell"><div class="label">Nasdaq Composite · Dec 30 close</div><div class="val">24,729.82</div><div class="chg down">Down 0.8%</div></div><div class="cell"><div class="label">WTI crude · Dec 30 settlement</div><div class="val">$76.36</div><div class="chg down">Down 3.3% a barrel</div></div><div class="cell"><div class="label">Brent crude · Dec 30 settlement</div><div class="val">$87.03</div><div class="chg down">Down 2.6% a barrel</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Top Story · Iran and Cuba</div>
+      <h1>Trump aides meet at Mar-a-Lago on next steps on Iran, with Cuba possibly on the agenda</h1>
+      <p class="deck">Top national security aides to US President Donald Trump gathered at his Mar-a-Lago club in Florida on Wednesday to discuss next steps on Iran, two people familiar with the meeting told Reuters. One person said the officials were set to discuss the next steps on Iran, including potential military action, while a second person said Cuba could also be on the agenda. Just two days earlier, US airstrikes had targeted drone and missile facilities in Havana, and Trump has suggested Iran may have supplied drones in Cuba. The meeting ties together two fronts: the unresolved war with Iran that began in February, and the still-simmering Caribbean tensions after the strike on Cuba. Trump has warned repeatedly that he could renew military operations against Iran, even as Democrats prepare to take control of Congress next week, when any new decision to use force would face sharper scrutiny and promised investigations.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>Since launching his war against Iran in February, Trump has sought to tighten economic pressure on Tehran, aiming to deny Iran the ability to develop a nuclear weapon, and in recent weeks he has warned repeatedly that he could renew military operations. The White House did not immediately respond to a Reuters request for comment on the meeting. The timing is sensitive: Democrats take control of the US Congress next week, and Democratic lawmakers have criticized Trump's use of force against Iran and now Cuba without their input and have promised investigations.
+
+The political cost of the war is already visible. Trump won a second term in 2024 after pledging to avoid new foreign wars, but launched the Iran campaign just over a year after resuming power; the war drove up US gasoline prices, became a political liability for Republicans and contributed to their loss of control of Congress in November's midterm elections. With aides now weighing Iran and Cuba at the same time, Washington may be putting the military option back on the table on the eve of a new Congress taking office.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/us/trump-aides-meet-iran-next-steps-possibly-cuba-sources-say-2026-12-30/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Iran Threat</div>
+        <h2 class="mini-head">Iranian state media carry AI video depicting Trump assassination</h2>
+        <p class="body-text">Iranian state media on Wednesday carried a video, apparently produced with AI, showing a masked figure resembling an Iranian military man stalking Trump at a golf venue, inside his residence and at the White House before finally shooting him inside a bathroom. The video was carried by the websites of Iran's state broadcaster IRIB and other news agencies, ahead of the anniversary of the killing of Iran's top General Qasem Soleimani in a US drone strike on January 3, 2020. The White House did not immediately respond to a request for comment.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/iranian-state-media-carry-video-threatening-trump-shooting-2026-12-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Top story: Trump aides meet at Mar-a-Lago on next steps on Iran, with Cuba possibly on the agenda.</li><li>Markets: US stocks fall for a third day as Fed minutes point to more hikes in 2027.</li><li>China: Economists expect growth to slow to 4.4% in 2027 as direct EV purchase subsidies return.</li><li>Tech: A hacker steals code from two Google Gemini models, and SpaceX is reported to have secretly used Anthropic models to train Grok.</li><li>Sports: Cooper Flagg posts a 39-point triple-double and becomes the youngest player to average 30-plus points and 10-plus assists in a calendar month.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Lebanon</div>
+        <h4>Israeli military says it struck weapons shipment in Lebanon intended for Hezbollah</h4>
+        <p class="body-text">The Israeli military said on Wednesday it had struck a weapons shipment in the northern Lebanese city of Tripoli that was intended for the Iran-backed Hezbollah group, a rare attack on predominantly Sunni Muslim northern Lebanon. Lebanon's state news agency said no casualties were reported, adding that an Israeli drone had targeted a passenger bus bearing Syrian licence plates on the Tripoli highway. There was no immediate comment from Hezbollah.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-weapons-shipment-lebanon-intended-hezbollah-2026-12-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: as Washington weighs Iran and Cuba together, Tehran threatens Trump with an AI-made video, Israel strikes in northern Lebanon, and cyberattacks in Italy surge tenfold in a year.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China Economy</div>
+    <h3>China's GDP growth to decelerate to 4.4% in 2027, economists say</h3>
+    <p>China's economic expansion is expected to cool to 4.4% in 2027, according to a survey of economists conducted by Nikkei and Nikkei QUICK News, down from the pace recorded in 2026. Geopolitical tensions, weakening overseas demand and sluggish consumer spending are converging to weigh on the world's second-largest economy. The projection points to a continued deceleration rather than a sudden stall, and the key question is how far policymakers in Beijing are willing to go to support growth, after measures to revive consumption and stabilise the property market produced uneven effects.</p>
+    <p class="src">Source: Nikkei Asia survey, via Southeast Money · <a href="https://southeastmoney.id/article/china-s-gdp-growth-seen-slowing-to-4-4-in-2027-as-trade-and-weak-demand-bite" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Electric Cars</div>
+    <h3>China revives EV subsidies and cuts off gas cars</h3>
+    <p>China will pay people to buy an electric car again in 2027, even if they do not have an old one to trade in, with a subsidy covering 6% of the price, up to 13,000 yuan. The National Development and Reform Commission and the Ministry of Finance published the 2027 rules on Tuesday: buyers who scrap or trade in an old car keep the same rates as in 2026, new energy pickups are now covered, and smaller-engined gas cars no longer qualify. China ended its last national EV purchase subsidy on December 31, 2022.</p>
+    <p class="src">Source: Electrek · <a href="https://electrek.co/2026/12/30/china-ev-subsidies-2027-gas-cars-cut-off/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Hong Kong IPOs</div>
+    <h3>Chinese chip firms CVA and XTX more than double in Hong Kong debuts</h3>
+    <p>Chinese chip designers Shenzhen CVA Innovation and XTX Technology ended up more than 100% in their Hong Kong trading debuts on Wednesday, after raising a combined HK$973.1 million from their initial public offerings. CVA Innovation closed at HK$81.50, up 109.6% from its HK$38.88 offer price, with its retail tranche 6,378.59 times subscribed; XTX Technology closed at HK$81.15, up 114.2%. Hong Kong's Hang Seng Index climbed 1.01%, while two other firms scheduled to debut the same day postponed their listings.</p>
+    <p class="src">Source: Reuters · <a href="https://krro.com/2026/12/29/chinese-chip-designers-cva-innovation-xtx-technology-surge-in-hong-kong-debuts/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Wall Street and the Fed</div>
+    <h3>US stocks drop as AI uncertainty mounts and Fed minutes point to more hikes</h3>
+    <p>US stocks tumbled on Wednesday as uncertainty over the durability of the artificial intelligence trade grew and investors digested the minutes from the Federal Reserve's latest meeting. The Dow Jones Industrial Average fell 493.43 points, or about 1 per cent, to 49,962.51, the S&amp;P 500 lost 0.8 per cent to 7,331.44 and the Nasdaq Composite shed 0.8 per cent to 24,729.82. The minutes showed a solid majority of officials at the December 8-9 meeting saw the need for further rate hikes in 2027, with inflation stuck at an elevated level and policy not yet tight enough to weigh on demand.</p>
+    <p class="src">Source: Reuters · <a href="https://longbridge.com/en/news/310111304" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">49,962.51</div><div class="small">Dow Jones Industrial Average close on Wednesday</div><div class="note">Down 493.43 points, or about 1 per cent, on the day.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Oil Prices</div>
+    <h3>Oil futures fall further on large build in US inventories</h3>
+    <p>Oil futures added to recent losses on Wednesday as the EIA reported a large and unexpected increase in commercial crude stocks that put inventories above the five-year average for the time of year and tempered concerns about continued attacks on shipping and energy infrastructure in the Middle East. WTI settled down 3.3% at $76.36 a barrel and Brent fell 2.6% to $87.03 a barrel. Analysts said the data had an outsized effect in a low-volume, end-of-year environment that supersized price swings.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/commodities-futures/oil-declines-as-supply-recovery-offsets-diplomacy-stall-2b6c9c42" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · European Shares</div>
+    <h3>European shares set for best month since April as Fed minutes eyed</h3>
+    <p>European shares edged higher on Wednesday, on track for their biggest monthly gain since April, with healthcare and chemicals stocks leading the gains while investors awaited the minutes from the Federal Reserve's December policy meeting and assessed tensions involving Cuba. The pan-European STOXX 600 was up 0.2% at 663.63 points by 0807 GMT. Markets are pricing an 85% chance of a 25 basis point hike next month, and energy-price sensitive travel and leisure shares gained 0.4%.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/markets/europe/european-shares-set-best-month-since-april-fed-minutes-eyed-2026-12-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · AI Security</div>
+    <h3>Hacker stole code from two Google Gemini AI models</h3>
+    <p>Google said on Tuesday it experienced a cyber intrusion on December 24 and 25, when an attacker exploited a vulnerability involving an employee credential to access a cloud testing environment for Gemini models and stole code from the already-released Gemini 4 Hydrogen and Gemini 4 Carbon before Google's security team blocked the access. Experts told Reuters it is the first disclosed theft of AI technology from a major Silicon Valley company. Google says there are no signs of model tampering or unauthorized access to customer, user, or training data, and it is working with law enforcement to investigate.</p>
+    <p class="src">Source: MacRumors · Reuters · <a href="https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · AI Rivalry</div>
+    <h3>SpaceX covertly used Anthropic AI to train Grok, New York Times reports</h3>
+    <p>Engineers at Elon Musk's SpaceX covertly used Anthropic's artificial intelligence models to train its Grok chatbot, the New York Times reported on Wednesday, relying on distillation, using one AI model's answers to train another, a practice prohibited by Anthropic's terms of service. After complaints from senior Anthropic leaders, SpaceX cut off employee access last month and projects involving hundreds of workers were shut down. Shares of SpaceX fell more than 3% in morning trading, and neither company immediately responded to Reuters requests for comment.</p>
+    <p class="src">Source: Reuters · The New York Times · <a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Cyberattacks</div>
+    <h3>China races to contain widening AI cyberattacks</h3>
+    <p>China is rushing to contain a surging wave of artificial intelligence-assisted cyberattacks spreading beyond financial systems, prompting Beijing to urge businesses to pull the plug on breached networks. The Ministry of Public Security warned on Tuesday that hackers were using AI to compromise bank-enterprise payment links at multiple institutions and steal corporate funds, urging organisations to immediately cut off affected connections. Shanghai police said one company's financial system suffered an AI-assisted breach resulting in more than 400 unauthorised bank transfers and losses exceeding 18 million yuan.</p>
+    <p class="src">Source: South China Morning Post · <a href="https://topteknews.com/en/china-races-to-contain-widening-ai-cyberattacks-as-businesses-struggle-to-keep-pace-s12792.html" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Chips</div>
+    <h3>Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips</h3>
+    <p>Oracle has arranged to borrow nearly $16 billion from Broadcom to purchase OpenAI's custom-designed Jalapeño chips in the first such financing arrangement for the AI developer, the Information reported on Tuesday. Broadcom has agreed to provide a loan of up to $15.7 billion under an arrangement that could see Oracle own the chips outright and lease them back to OpenAI, and the total value of the purchases could exceed the loan amount. Reuters could not immediately verify the report, and the companies did not immediately respond to requests for comment.</p>
+    <p class="src">Source: Reuters · The Information · <a href="https://srnnews.com/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · Meta</div>
+    <h3>Meta AI chief apologizes after using a slur to describe 'stupid' humans</h3>
+    <p>Meta's chief AI officer Alexandr Wang apologized on Tuesday for remarks at a private event after The New York Times obtained audio of a 45-minute discussion this summer in which he referred to humans as stupid, used a slur, and said AI will be better at making money and building businesses and would replace human workers, including entrepreneurs. In a post on X, Wang said the language he used was totally dumb and wrong, but said he was specifically asked to explore provocative scenarios and that the comments were taken out of context.</p>
+    <p class="src">Source: The New York Times · CNN · <a href="https://www.cnn.com/2026/12/30/business/meta-ai-chief-alexandr-wang-apology-hnk?cid=external-feeds_iluminar_meta" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 16 · NBA</div>
+    <h3>Cooper Flagg completes historic month with triple-double</h3>
+    <p>Cooper Flagg recorded his second career triple-double with 39 points, 11 rebounds and 10 assists while leading the host Dallas Mavericks to a 115-99 win over the Miami Heat on Tuesday, matching a season high with their fifth consecutive win. Flagg became the youngest player in NBA history to average 30-plus points and 10-plus assists across a calendar month. Dallas led 69-43 at the half, while Miami equaled its season worst with a fourth straight loss.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/nba-roundup-cooper-flagg-completes-historic-month-with-triple-double--flm-2026-12-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 17 · NBA</div>
+    <h3>Payton Pritchard, red-hot Celtics set sights on Bulls</h3>
+    <p>After completing a perfect seven-game homestand to stretch their NBA-best regular-season winning streak to 12 games, the Boston Celtics visit the Chicago Bulls on Wednesday. Boston rolled past Cleveland 134-120 on Monday behind 28 points from Payton Pritchard, who became the fourth different player to lead the team in scoring during the run. Chicago aims to stop a two-game losing streak after a 112-111 road loss to the Atlanta Hawks, having lost four of five.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/basketball/payton-pritchard-red-hot-celtics-set-sights-bulls--flm-2026-12-30/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>17 stories in this edition, as of 07:30 Beijing time on December 31, 2026. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow is the last trading day of 2026, and markets will watch whether US stocks can end a three-day slide; also watch for Washington's next moves on Iran and Cuba, and China's official manufacturing PMI.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · December 31, 2026 · Thursday</span>
+        <span>No. 055 · 17 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 055</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>17 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2026年12月31日</strong>　星期四</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 17 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 12月30日收盘</div><div class="val">7,331.44</div><div class="chg down">下跌0.8%，连跌第三天</div></div><div class="cell"><div class="label">道琼斯工业指数 · 12月30日收盘</div><div class="val">49,962.51</div><div class="chg down">下跌约1%，跌破五万点</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 12月30日收盘</div><div class="val">24,729.82</div><div class="chg down">下跌0.8%</div></div><div class="cell"><div class="label">WTI原油 · 12月30日结算</div><div class="val">$76.36</div><div class="chg down">下跌3.3%，每桶</div></div><div class="cell"><div class="label">布伦特原油 · 12月30日结算</div><div class="val">$87.03</div><div class="chg down">下跌2.6%，每桶</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 伊朗与古巴</div>
+      <h1>特朗普幕僚在海湖庄园商议对伊朗下一步，古巴或也在议程上</h1>
+      <p class="deck">美国总统特朗普的高级国家安全幕僚周三聚集在他位于佛罗里达州的海湖庄园俱乐部，商讨对伊朗的下一步行动，两名熟悉会议的人士向路透社透露。其中一人说，官员们将讨论对伊朗的下一步，包括可能的军事行动；另一人说，古巴也可能在议程之上。就在两天前，美军空袭了哈瓦那的无人机与导弹设施，特朗普暗示伊朗可能向古巴供应了无人机。这场会议把两条战线拴在了一起：自2月开战以来久拖未决的伊朗战争，以及刚刚对古巴动武后仍在发酵的加勒比紧张局势。特朗普多次警告可能恢复对伊朗的军事行动，而下周民主党将接管国会，任何新的动武决定都将面临更严厉的审查与调查威胁。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>特朗普自2月对伊朗开战以来，一直试图以经济施压迫使德黑兰就范，目标是阻止伊朗发展核武器；近几周他不断发出警告，称可能恢复军事行动。白宫没有立即回应路透社就此次会议的置评请求。会议的时机颇为敏感：民主党下周将接管美国国会，民主党议员已经批评特朗普在未经他们参与的情况下对伊朗、如今又对古巴动武，并承诺展开调查。
+
+这场战争的政治代价已经显现。特朗普2024年赢得第二任期时曾承诺避免新的对外战争，却在重新掌权一年多后发动了伊朗战役；战争推高了美国汽油价格，成为共和党的政治负担，并促成了共和党在11月中期选举中失去国会控制权。如今幕僚们同时权衡伊朗与古巴，意味着华盛顿可能在新国会就职前夕，再次把军事选项摆上桌面。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/us/trump-aides-meet-iran-next-steps-possibly-cuba-sources-say-2026-12-30/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">伊朗威胁</div>
+        <h2 class="mini-head">伊朗国家媒体播出AI视频，描绘特朗普遭枪杀</h2>
+        <p class="body-text">伊朗国家媒体周三播出一段疑似AI制作的视频，画面中一名酷似伊朗军人的蒙面男子在高尔夫球场、住所和白宫尾随特朗普，最终在洗手间将其枪杀。视频由伊朗国家广播公司IRIB等机构网站刊载，发布时机选在伊朗将领苏莱曼尼2020年1月3日被美军无人机击杀周年之前。白宫未立即回应置评请求。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/iranian-state-media-carry-video-threatening-trump-shooting-2026-12-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>头条：特朗普幕僚在海湖庄园商议对伊朗下一步，古巴或也在议程上。</li><li>市场：美股连跌三天，道指跌破五万点，美联储纪要指向2027年继续加息。</li><li>中国：经济学家预计2027年增长放缓至4.4%，电动车直购补贴时隔多年重启。</li><li>科技：黑客窃走谷歌两款Gemini模型代码，SpaceX被曝秘密用Anthropic模型训练Grok。</li><li>体育：弗拉格砍下39分三双，创NBA单月场均纪录的年轻之最。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">黎巴嫩</div>
+        <h4>以军称在黎巴嫩北部打击一批运往真主党的武器</h4>
+        <p class="body-text">以色列军方周三称，在黎巴嫩北部城市的黎波里打击了一批原定运往伊朗支持的真主党的武器。此次袭击罕见地发生在以逊尼派穆斯林为主的黎巴嫩北部。黎巴嫩国家通讯社称无人员伤亡，一架以色列无人机瞄准了的黎波里高速公路上一辆挂叙利亚牌照的客车；真主党未立即置评。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-weapons-shipment-lebanon-intended-hezbollah-2026-12-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：华盛顿同时权衡伊朗与古巴之际，德黑兰以AI视频威胁特朗普，以色列则在黎巴嫩北部罕见出手，意大利网络攻击一年激增十倍。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中国经济</div>
+    <h3>经济学家预计中国2027年增长放缓至4.4%</h3>
+    <p>日经与日经QUICK新闻的经济学家调查预计，中国经济2027年将增长4.4%，低于2026年的步伐。地缘政治紧张、出口需求走弱与国内消费疲软共同拖累这个全球第二大经济体。调查认为这将是持续放缓而非骤然停滞，关键问题是北京愿意以多大力度支持增长，消费补贴与房地产稳定措施效果至今参差不齐。</p>
+    <p class="src">来源：Nikkei Asia调查 · Southeast Money转述 · <a href="https://southeastmoney.id/article/china-s-gdp-growth-seen-slowing-to-4-4-in-2027-as-trade-and-weak-demand-bite" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 电动车</div>
+    <h3>中国重启电动车直购补贴，燃油车被移出2027年方案</h3>
+    <p>中国2027年将再次补贴购买电动车的消费者，即使没有旧车置换也可获得车价6%、最高13,000元的补贴。国家发改委与财政部周二公布新规：置换与报废旧车的补贴率维持2026年水平，新能源皮卡首次纳入，而小排量燃油车不再符合资格。中国上一次全国电动车购车补贴已于2022年12月31日结束。</p>
+    <p class="src">来源：Electrek · <a href="https://electrek.co/2026/12/30/china-ev-subsidies-2027-gas-cars-cut-off/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 港股IPO</div>
+    <h3>两家内地芯片公司港股首日翻倍，为今年IPO收官</h3>
+    <p>芯片设计公司CVA Innovation与XTX Technology周三在香港上市首日收涨逾100%，两家公司IPO合计募资9.731亿港元。CVA收于81.50港元，较38.88港元发行价上涨109.6%，散户认购达6,378.59倍；XTX收于81.15港元，上涨114.2%。恒生指数当日上涨1.01%。</p>
+    <p class="src">来源：路透社 · <a href="https://krro.com/2026/12/29/chinese-chip-designers-cva-innovation-xtx-technology-surge-in-hong-kong-debuts/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股与美联储</div>
+    <h3>美股连跌三天，道指跌破五万点，纪要指向明年继续加息</h3>
+    <p>美股周三下跌，AI交易持久性的疑虑再起，投资者同时消化美联储最新会议纪要。道指下跌493.43点，约1%，收于49,962.51点；标普500下跌0.8%至7,331.44点，纳指下跌0.8%至24,729.82点。纪要显示，12月8日至9日会议上绝大多数官员认为2027年仍需进一步加息，通胀居高不下，政策尚未紧到足以抑制需求。</p>
+    <p class="src">来源：路透社 · <a href="https://longbridge.com/en/news/310111304" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">49,962.51</div><div class="small">道指12月30日收盘点位</div><div class="note">下跌493.43点，约1%，跌破五万点整数关口。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 油价</div>
+    <h3>美国原油库存大增，油价跌约3%</h3>
+    <p>油价周三进一步下跌，美国能源信息署报告商业原油库存意外大增，库存升至高于五年同期平均水平，缓解了市场对中东航运与能源设施持续受袭的担忧。WTI原油结算下跌3.3%，报每桶76.36美元；布伦特原油下跌2.6%，报每桶87.03美元。分析人士称，年末低成交量环境放大了价格波动。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/commodities-futures/oil-declines-as-supply-recovery-offsets-diplomacy-stall-2b6c9c42" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 欧洲股市</div>
+    <h3>欧股有望创4月以来最佳单月表现，投资者静候美联储纪要</h3>
+    <p>欧洲股市周三小幅走高，有望创下4月以来最大单月涨幅，医疗保健与化工股领涨，投资者等待美联储12月会议纪要，并评估古巴局势。泛欧STOXX 600指数在格林尼治时间08:07上涨0.2%，报663.63点。市场预计美联储下月加息25个基点的概率为85%；对能源价格敏感的旅游休闲股上涨0.4%。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/markets/europe/european-shares-set-best-month-since-april-fed-minutes-eyed-2026-12-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · AI安全</div>
+    <h3>黑客窃走谷歌两款Gemini模型代码，为硅谷大厂首例披露</h3>
+    <p>谷歌周二称，12月24日至25日遭遇网络入侵，攻击者利用涉及员工凭证的漏洞进入Gemini模型的云端测试环境，窃走了已发布的Gemini 4 Hydrogen与Gemini 4 Carbon的代码，随后被安全团队阻断。专家告诉路透社，这是硅谷大公司首例披露的AI技术窃取。谷歌称未见模型被篡改或客户、用户与训练数据遭未授权访问的迹象，正与执法部门合作调查。</p>
+    <p class="src">来源：MacRumors · 路透社 · <a href="https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · AI竞争</div>
+    <h3>SpaceX被曝秘密用Anthropic模型训练Grok，股价跌逾3%</h3>
+    <p>《纽约时报》周三报道，马斯克旗下SpaceX的工程师曾秘密使用Anthropic的AI模型训练聊天机器人Grok，采用以一个模型答案训练另一个模型的“蒸馏”手法，这违反Anthropic服务条款。Anthropic高层投诉后，SpaceX上月切断员工访问，涉及数百名员工的项目被叫停。SpaceX股价周三早盘跌逾3%，两家公司均未立即回应路透社置评请求。</p>
+    <p class="src">来源：路透社 · 纽约时报 · <a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI攻击</div>
+    <h3>中国急堵AI辅助网络攻击，企业被敦促拔掉被攻破的网络</h3>
+    <p>中国正加紧遏制一波AI辅助网络攻击，攻击已蔓延至金融系统之外，北京敦促企业拔掉被攻破网络的连接。公安部周二警告，黑客利用AI攻破多家机构的银企直连支付链路窃取企业资金，要求立即切断受影响连接。上海警方称，一家企业财务系统遭AI辅助入侵，出现400多笔未授权转账，损失超过1,800万元。</p>
+    <p class="src">来源：南华早报 · <a href="https://topteknews.com/en/china-races-to-contain-widening-ai-cyberattacks-as-businesses-struggle-to-keep-pace-s12792.html" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI芯片</div>
+    <h3>甲骨文拟向博通借款近160亿美元购买OpenAI定制芯片</h3>
+    <p>据The Information周二报道，甲骨文已安排向博通借款近160亿美元，购买OpenAI定制设计的Jalapeño芯片，这是这家AI开发商首个此类融资安排。博通同意提供最高157亿美元贷款，甲骨文可能直接拥有芯片再租回给OpenAI，采购总价值可能超过贷款额。路透社未能立即核实报道。</p>
+    <p class="src">来源：路透社 · The Information · <a href="https://srnnews.com/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · Meta</div>
+    <h3>Meta AI主管为“人类愚蠢”言论道歉，称用词完全错误</h3>
+    <p>Meta首席AI官亚历山大·王周二为其在私人活动中的言论道歉。《纽约时报》取得今夏一场45分钟讨论的录音，王在其中称人类“愚蠢”并使用贬损性词语，还说AI将在赚钱与创业上胜过人类、取代包括创业者在内的劳动者。王在X上说自己的用词“完全愚蠢且错误”，但称当时被要求探讨挑衅性情景，摘录断章取义。</p>
+    <p class="src">来源：纽约时报 · CNN · <a href="https://www.cnn.com/2026/12/30/business/meta-ai-chief-alexandr-wang-apology-hnk?cid=external-feeds_iluminar_meta" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 16 条 · NBA</div>
+    <h3>弗拉格39分三双，成单月场均30+10最年轻球员</h3>
+    <p>库珀·弗拉格周二砍下生涯第二次三双，得到39分、11个篮板和10次助攻，率领主场作战的达拉斯独行侠以115比99击败迈阿密热火，追平赛季最长的五连胜。弗拉格成为NBA历史上在单个自然月场均得到30分以上、10次助攻以上最年轻的球员。达拉斯半场以69比43领先，热火遭遇四连败。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/nba-roundup-cooper-flagg-completes-historic-month-with-triple-double--flm-2026-12-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 17 条 · NBA</div>
+    <h3>凯尔特人12连胜势头正盛，客场挑战公牛</h3>
+    <p>波士顿凯尔特人完成七场主场全胜，把NBA本赛季最长的常规赛连胜扩大到12场，周三将客场挑战芝加哥公牛。波士顿周一以134比120击败克利夫兰，佩顿·普里查德得到28分，成为这波连胜中第四位单场队内得分最高的球员。公牛则刚以111比112惜败亚特兰大，遭遇两连败，近五场输了四场。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/basketball/payton-pritchard-red-hot-celtics-set-sights-bulls--flm-2026-12-30/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 17 条，截至北京时间2026年12月31日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明天是2026年最后一个交易日，市场将看美股能否止住三连跌；同时留意华盛顿对伊朗与古巴的下一步表态，以及中国官方制造业PMI。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2026年12月31日 · 星期四</span>
+        <span>第 055 期 · 共 17 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
