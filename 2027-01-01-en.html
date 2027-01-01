@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily News · January 1, 2027 · No. 056</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en" checked>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh">
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 056</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>17 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>January 1, 2027</strong> &nbsp;·&nbsp; Friday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>17 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Thursday close</div><div class="val">7,265.50</div><div class="chg down">down 0.90%</div></div><div class="cell"><div class="label">Dow Jones Industrial Average · Thursday close</div><div class="val">49,517.98</div><div class="chg down">down 0.89%</div></div><div class="cell"><div class="label">Nasdaq Composite · Thursday close</div><div class="val">24,493.16</div><div class="chg down">down 0.96%</div></div><div class="cell"><div class="label">Brent crude · Thursday</div><div class="val">$90.33/barrel</div><div class="chg up">up 3.79%</div></div><div class="cell"><div class="label">London copper · Thursday</div><div class="val">$12,321/ton</div><div class="chg up">up 2.6%</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page Lead · US-Iran Tensions</div>
+      <h1>Trump Weighs New Strikes on Iran as Tehran Warns of a ‘Painful’ Regional War</h1>
+      <p class="deck">President Donald Trump met top Cabinet and national security officials on Wednesday to discuss the path forward in Iran as he seriously considers renewed strikes, possibly including Pickaxe Mountain, a suspected underground nuclear site where Israel believes Tehran has stored part of its enriched uranium stockpile and advanced enrichment centrifuges. Trump said on Thursday that he had not decided whether to resume major combat operations, but Iranian Foreign Minister Abbas Aragchi said Iran’s military is “locked and loaded,” and a senior Iranian security source warned that any fresh attack would bring a more painful response and a full-scale regional war. Oil prices climbed amid the uncertainty, while at least 12 attacks on vessels in and around the Strait of Hormuz in the past week deepened fears for the vital energy channel, just days before Democrats take control of Congress on January 3.</p>
+      <div class="byline"><span>Source <b>CNN</b></span></div>
+      <div class="lead-cols"><p>The 10-month war began in February with joint US-Israeli strikes that killed Iran’s supreme leader and heavily damaged its nuclear program; since then Washington has hesitated over Pickaxe Mountain, a facility believed to be still under construction and not yet operational. Wednesday’s meeting included Defense Secretary Pete Hegseth and Chairman of the Joint Chiefs of Staff Dan Caine, Israel’s security cabinet convened on Thursday, and Israeli officials said their security forces were on alert for a Trump decision. Trump told Axios: “I can’t tell you. We haven’t made a decision. No decisions yet.” He had previously signaled that any decision on next steps would be made in January.
+
+Tehran’s response was defiant. Aragchi said any new US attack would undermine efforts to end the war and endanger the whole region, while the senior Iranian security source said: “There is no such thing as a short-term war for us.” The source added that enemy infrastructure and locations, and anything connected to the enemy, would be legitimate targets. Over the past month Iran has expanded the range and intensity of attacks in and around the Strait of Hormuz, disrupting the recovery of crude shipments through the vital channel.
+
+Negotiations have so far failed to produce major breakthroughs. Renewed attacks could also spark division within Trump’s own party and intensify Democrats’ bid to rein in his war powers when they take control of Congress on January 3, while higher oil and gasoline prices raise the political cost of a war that has grown deeply unpopular in the United States.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.cnn.com/2026/12/30/politics/iran-strikes-meeting-trump?cid=external-feeds_iluminar_meta" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">Tariffs and Copper</div>
+        <h2 class="mini-head">US 15% Tariff on Refined Copper Imports Takes Effect as Miners Jump</h2>
+        <p class="body-text">Trump on Wednesday imposed a 15% tariff on refined copper imports from January 1, 2027, rising to 30% a year later, covering copper cathodes, wire bars, billets and unwrought alloys such as brass and bronze, while copper ores, concentrates and scrap are excluded. Benchmark London Metal Exchange copper surged as much as 9% on Thursday and was up 2.6% at $12,321 a ton at 1000 GMT, putting it on track for an annual gain of more than 3%. Freeport-McMoRan jumped nearly 13% in premarket trading, while Rio Tinto and BHP Group rose 2.6% and 4.8%. Saxo Bank’s Ole Hansen said the prospect of the tariff doubling in 2028 kept the incentive to retain copper within the US considerable.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/copper-miners-rise-trump-announces-tariffs-refined-copper-imports-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Cuba</div>
+        <h2 class="mini-head">Cuban Dissident Moved to House Arrest After 57 Hours in Jail, Group Says</h2>
+        <p class="body-text">Cuban activist Manuel Cuesta Morúa was moved from state custody to house arrest on Thursday after spending 57 hours in a jail cell, the Council for the Democratic Transition in Cuba, the dissident group he leads, said. According to the Council, he was released on Wednesday afternoon after being told he was accused of “incitement to commit a crime,” based on a police officer’s claim to have heard him encourage protests, and his house arrest has no timeline. Cuesta was detained shortly after US military strikes on facilities in Havana’s port early on Monday, raising concerns of a renewed crackdown. Trump said the operation targeted a covert drone and missile program, claims President Miguel Diaz-Canel dismissed as “ridiculous” and “completely slanderous and false.”</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/americas/cuba-releases-dissident-detained-shortly-after-us-attack-activist-group-says-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Trump weighs new strikes on Iran as Tehran vows a more painful response and oil prices climb.</li><li>The 15% US tariff on refined copper imports takes effect today, lifting copper miners.</li><li>Xi Jinping says China’s 2026 growth is expected at about 4.6%, within the target range.</li><li>US stocks fell on the final trading day of 2026 as traders bet on three Fed hikes in the first half.</li><li>Anthropic foiled hacking attempts in the same week Google disclosed Gemini code theft, refocusing attention on AI security.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">UK Migration</div>
+        <h4>Small-Boat Arrivals in UK Fall to Six-Year Low, Government Says</h4>
+        <p class="body-text">The number of migrants arriving illegally in Britain in small boats launched from mainland Europe was set to fall to its lowest level in six years in 2026, the government said on Thursday. Data up to and including December 30 showed 25,636 people arrived by small boats in 2026, down from 41,472 in 2025 and a peak of 45,774 in 2022. The government said the fall could not be attributed to bad weather, citing analysis showing fewer arrivals on favourable days than in previous years, and credited efforts to target gangs facilitating crossings, including coordination with French officers to stop launches. Interior minister Shabana Mahmood said significant progress had been made but more must be done in 2027.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/small-boat-migrant-arrivals-uk-fall-six-year-low-government-says-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: whether the US and Iran return to war is the first question of the new year, while copper and Canadian auto tariffs show Washington’s tariff offensive still intensifying; a Cuban dissident’s move to house arrest reflects tensions after the US strikes.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · China Economy</div>
+    <h3>Xi Says 2026 Growth About 4.6% as China Meets Main Goals</h3>
+    <p>China has successfully completed its main goals and tasks for economic and social development in 2026, President Xi Jinping said at a New Year’s tea party on Thursday, Xinhua reported, with annual growth expected to be around 4.6%, within the target range of 4.5% to 5% unveiled in March. Stronger-than-expected third-quarter GDP expansion of 4.5% had put the annual target within reach, but momentum sputtered in October and November as domestic consumption stayed sluggish and the property downturn persisted. Booming exports fuelled by the global AI infrastructure race underpinned growth, though AI uncertainty and trade tension with the European Union and the United States could weigh on exports in 2027. The National Bureau of Statistics is expected to announce annual GDP on January 18.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/xi-says-china-attains-years-major-economic-goals-expects-growth-about-46-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · China Politics</div>
+    <h3>Chen Jining Stripped of Parliamentary Seat, Five Others Also Removed</h3>
+    <p>China has stripped Chen Jining, former Shanghai party chief and a member of the elite Politburo, of his parliamentary membership, an official notice showed on Thursday after a meeting of top legislators, with his National People’s Congress deputy status revoked following decisions by lawmakers in Shanghai. Chen, a former rising political star, was put under investigation by the anti-graft watchdog in November, and his abrupt downfall sent shockwaves through political circles. Five others, including former Hubei party chief Wang Zhonglin, who is also under investigation, were stripped of parliamentary membership. The meeting also removed senior military officers Xiao Tianliang and Wang Xiaoming from NPC positions and named Bagatur as minister of natural resources.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/china-strips-politburo-member-under-investigation-parliamentary-post-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Yuan Basket</div>
+    <h3>Euro Overtakes Dollar as Top Weight in Yuan Basket From Today</h3>
+    <p>China will adjust the currency weightings of its CFETS yuan basket in 2027, the foreign exchange trade platform said on Thursday, with the euro set to overtake the US dollar as the most heavily weighted currency. From January 1, the China Foreign Exchange Trade System, overseen by the central bank, will reduce weightings of several major currencies including the dollar, while increasing those of the euro, Japanese yen, South Korean won and Hong Kong dollar. The dollar’s weighting falls to 15.946% from 18.307%, while the euro’s rises to 18.375% from 17.862%. CFETS called it a routine annual trade-weighted review and said the new and existing basket indexes’ trends are largely consistent.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china-raise-euro-weighting-above-us-dollar-2027-yuan-basket-adjustment-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Wall Street Close</div>
+    <h3>US Stocks Slide on Final Trading Day of the Year as Iran Tensions Lift Oil</h3>
+    <p>US stocks slid on the final day of the year, with the Dow Jones Industrial Average falling 444.05 points, or 0.89%, to 49,517.98, the S&amp;P 500 declining 66.01 points, or 0.90%, to 7,265.50, and the Nasdaq Composite slipping 236.65 points, or 0.96%, to 24,493.16. All three finished higher for the year but have declined since Dec. 23, dashing hopes of a Santa Claus rally. Brent crude climbed 3.79% to $90.33 a barrel and ended the year up $29.48, or 49%, its biggest jump since 2009. The 10-year Treasury yield rose 0.141 percentage point to 5.197%, the dollar hit its highest in nearly two years, and the Magnificent Seven posted only their second-ever annual loss.</p>
+    <p class="src">Source: The Wall Street Journal · <a href="https://www.wsj.com/finance/stocks/u-s-stocks-slide-as-rising-iran-tensions-end-year-on-dour-note-46cd863a" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">$90.33</div><div class="small">Brent crude per barrel on Thursday</div><div class="note">Reports of possible Iran strikes lifted oil as the three main US indexes fell about 0.9% and the 10-year Treasury yield rose to 5.197%.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Fed Path</div>
+    <h3>Traders Bet on Three Fed Hikes by June as Inflation Risks Rise</h3>
+    <p>Traders bet on Thursday that Federal Reserve policymakers will accelerate the fight against inflation, with three quarter-point rate hikes likely in the first half of the new year, in January and March and a third increasingly likely in June. A 7% oil price surge on the final day of 2026, following talks among Trump’s top security advisers on next steps on Iran, sent rate futures lower. Core PCE inflation rose 3.4% in the 12 months through November, while unemployment ticked down to 4% in December. The Fed delivered its second and final hike of 2026 earlier this month, raising the target range to 4.00%-4.25%, and almost all policymakers felt at least two more hikes in 2027 would be needed.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/traders-expect-three-fed-rate-hikes-by-june-inflation-risks-rise-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · Auto Tariffs</div>
+    <h3>US Raises Tariff on Canadian Passenger Vehicles to 35% From 25%</h3>
+    <p>President Donald Trump signed a proclamation on Thursday increasing tariffs on Canadian passenger vehicles to 35% ad valorem from 25%, the White House said. Canadian core automobile parts will also face a 35% ad valorem tariff, and for Canadian passenger vehicles and core parts that qualify for preferential treatment under USMCA, the tariff will apply only to the value of non-US content in the vehicle or part. The move extends Washington’s use of tariffs to pressure trading partners and adds fresh uncertainty for North America’s integrated auto supply chain at the start of the new year, with the treatment of non-US content directly affecting the effective burden.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us-raises-tariff-canadian-passenger-vehicles-35-25-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · AI Security</div>
+    <h3>Anthropic Foils Hacking Attempts in Same Week as Google Code Theft</h3>
+    <p>Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google on Tuesday, a person familiar with the matter said on Wednesday, suggesting the effort to steal sensitive AI data was broader than previously disclosed. Anthropic had no indication anything was stolen and found no impact to source code, customer or employee data, models or model weights. Google said an attacker on December 24 and 25 stole software code from two recently released models, Gemini 4 Hydrogen and Gemini 4 Carbon. Anthropic CEO Dario Amodei warned security needed to be far stronger, saying the firm had been reallocating some of its best technical staff to security and planned to step up efforts in January.</p>
+    <p class="src">Source: Reuters (via Euronext) · <a href="https://live.euronext.com/en/financial-news/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · Chip Controls</div>
+    <h3>China’s Reliance on Foreign Chipmaking Gear Exposed as US Curbs Loom</h3>
+    <p>Chinese chipmakers are relying heavily on foreign machinery and technical expertise, corporate records show, exposing a vulnerability in Beijing’s semiconductor self-sufficiency drive as sweeping new US export curbs loom, a Reuters review of more than 50 previously unreported Chinese records found. The US Export Controls Modernization Act, expected to become law on January 1, includes MATCH Act provisions targeting shipments of advanced chipmaking equipment to China and the resale and servicing of machinery already inside the country, giving Washington 150 days to issue equipment restrictions and assess allied controls. Industry sources said limits on technical support could cut usable chip output, disrupt operations and delay expansion; one SMIC ASML lithography machine had an estimated replacement cost of 821 million yuan.</p>
+    <p class="src">Source: Reuters (via WNCY) · <a href="https://wncy.com/2026/12/30/exclusive-china-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · Government and AI</div>
+    <h3>FAA Finalizes Deal for Potential 10% Stake in AI Air-Traffic Startup</h3>
+    <p>US federal aviation officials have finalized an agreement that would allow the government to acquire up to a 10% stake in Air Space Intelligence, a startup behind an artificial intelligence tool used to help manage air traffic, the Wall Street Journal reported on Thursday. The Federal Aviation Administration is expected to announce the agreement as soon as Thursday, the report said. A direct government equity stake in an AI supplier is unusual and signals that Washington is treating AI as part of critical infrastructure, seeking to bind the company’s role in aviation safety and air-traffic modernization through ownership, with terms and valuation still to be announced.</p>
+    <p class="src">Source: Reuters · The Wall Street Journal · <a href="https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · AI Cyberattacks</div>
+    <h3>Virginia Declares Emergency Over AI-Assisted Cyberattacks, Activates Guard</h3>
+    <p>Virginia Governor Abigail Spanberger on Thursday declared a state of emergency in response to escalating cyber threats and attacks affecting state agencies and activated members of the Virginia National Guard in support of cybersecurity operations. Virginia is the fifth state to declare such an emergency this month, joining Maryland, Missouri, Kansas and Wyoming. Multiple systems were targeted in recent weeks, including eight systems across four agencies and an external vendor. Spanberger’s office said: “The development of artificial intelligence is materially increasing the speed, scale, and optimization of attacks.” Earlier this month, more than a dozen states’ unemployment systems were compromised or proactively taken offline.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/government/virginia-governor-declares-state-emergency-response-escalating-cyber-threats-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · Model Dispute</div>
+    <h3>Musk Says SpaceX-Anthropic Dispute Resolved and Access Restored</h3>
+    <p>Elon Musk said SpaceX and Anthropic had resolved their differences over access to Anthropic’s AI models, taking issue with a New York Times report that his company had been cut off after using the technology improperly. The newspaper reported Wednesday that SpaceX shut off employees’ use after Anthropic complained its engineers were covertly using the technology to develop competing products, and Tesla staffers also lost access. Musk said on X on Wednesday that the dispute was resolved rapidly in a common-sense way and access was restored within a few days, adding Tesla signed a long-term usage agreement with Anthropic last week. He said Grok trains with about 130 trillion tokens and the Anthropic coding examples were “microscopic” and “irrelevant.” Anthropic is also SpaceX’s largest single customer.</p>
+    <p class="src">Source: Bloomberg (via The Hindu BusinessLine) · <a href="https://www.thehindubusinessline.com/info-tech/musk-says-spacexs-anthropic-access-restored-after-dispute/article71875074.ece" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 16 · Lakers Sale</div>
+    <h3>Kushner and Iger Sign $12.5 Billion Lakers Purchase Agreement</h3>
+    <p>Four months after Mark Walter reached a verbal agreement to sell the Los Angeles Lakers to investors Josh Kushner and Bob Iger, the team announced Thursday that purchase agreements have been finalized and signed, at the full $12.5 billion price agreed over the summer. The NBA’s advisory and finance subcommittee will review the ownership group to ensure it meets league requirements, and the Board of Governors is expected to vote early next year. Kushner will serve as the team’s governor, while Iger will oversee day-to-day operations and serve as alternate governor. The Buss family trust is expected to sell its remaining 17.8% stake, with Jeanie Buss expected to buy back shares and remain a minority owner and alternate governor.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/josh-kushner-bob-iger-sign-purchase-agreement-lakers--flm-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 17 · NBA</div>
+    <h3>Hawks Beat Bucks 128-111 for Milwaukee’s 12th Straight Loss</h3>
+    <p>Nickeil Alexander-Walker scored 32 points as the Atlanta Hawks handed the visiting Milwaukee Bucks their 12th straight loss, 128-111 on Thursday, with Milwaukee winless since Dec. 2. Atlanta has won both meetings this season and the last four against the Bucks, improved to 5-0 all-time in New Year’s Eve home games, and reached its 20th win in 33 games, earlier than last season. Alexander-Walker shot 10-for-18 from the field and 6-for-7 on 3-point attempts, and seven other Hawks scored in double figures, while Milwaukee’s Kel’el Ware had 29 points and 13 rebounds. Atlanta led 93-80 entering the fourth quarter and Milwaukee never got within single digits again.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/basketball/hawks-close-out-2026-with-win-extend-bucks-skid--flm-2026-12-31/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>17 stories in this edition, as of 07:30 Beijing time on January 1, 2027. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: whether Trump decides on strikes against Iran, moves on war powers before Democrats take control of Congress on January 3, and how metals and mining shares react after the copper tariff takes effect.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · January 1, 2027 · Friday</span>
+        <span>No. 056 · 17 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 056</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>17 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2027年1月1日</strong>　星期五</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 17 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500 · 周四收盘</div><div class="val">7,265.50</div><div class="chg down">跌0.90%</div></div><div class="cell"><div class="label">道琼斯指数 · 周四收盘</div><div class="val">49,517.98</div><div class="chg down">跌0.89%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 周四收盘</div><div class="val">24,493.16</div><div class="chg down">跌0.96%</div></div><div class="cell"><div class="label">布伦特原油 · 周四</div><div class="val">$90.33/桶</div><div class="chg up">涨3.79%</div></div><div class="cell"><div class="label">伦敦铜 · 周四</div><div class="val">$12,321/吨</div><div class="chg up">涨2.6%</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 美伊局势</div>
+      <h1>特朗普权衡再打伊朗，德黑兰警告将引发“痛苦”地区战争</h1>
+      <p class="deck">美国总统特朗普周三与内阁及国家安全团队高层开会，认真考虑恢复对伊朗的大规模打击，目标可能包括被疑藏有浓缩铀与先进离心机的“镐山”地下核设施。特朗普周四表示尚未作出决定，但伊朗外长阿拉格奇称伊朗军队已“上膛待发”，一名伊朗高级安全消息人士警告，任何新攻击都将招致更痛苦的反击并演变为全面地区战争。消息推高油价，布伦特原油周四攀升，霍尔木兹海峡近一周至少12起船只遇袭事件更令市场担心能源通道再度受阻。此时距民主党1月3日接管国会仅数日，是否动武也将直接冲击华盛顿的战争权力之争。</p>
+      <div class="byline"><span>来源 <b>CNN</b></span></div>
+      <div class="lead-cols"><p>这场10个月的战争始于2月美以联合打击，伊朗最高领袖在袭击中身亡，核计划严重受损；此后华盛顿一直犹豫是否对仍在建设、尚未投入运行的“镐山”设施动手。周三的会议包括国防部长赫格塞思与参谋长联席会议主席凯恩，以色列安全内阁周四也开会讨论，以色列官员称其安全部队处于戒备状态。特朗普对Axios表示：“我不能告诉你。我们还没有作出决定。还没有决定。”他此前暗示，下一步决定可能在1月作出。
+
+伊朗方面态度强硬。阿拉格奇说，新的美国攻击将破坏结束战争的努力并危及整个地区；那名安全消息人士称：“对我们来说不存在短期战争”，并称与敌人有关的基础设施与地点都将成为合法目标。过去一个月，伊朗扩大了霍尔木兹海峡及周边袭击的范围与强度，扰乱原油运输恢复。
+
+谈判至今未取得重大突破。恢复打击还可能在共和党内部引发分歧，并强化民主党1月3日接管国会后限制特朗普战争权力的努力；油价与汽油价格上涨，也使这场在美国日益不受欢迎的战争更具政治代价。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.cnn.com/2026/12/30/politics/iran-strikes-meeting-trump?cid=external-feeds_iluminar_meta" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">关税与铜</div>
+        <h2 class="mini-head">美国今日起对精炼铜进口征15%关税，铜矿股大涨</h2>
+        <p class="body-text">特朗普周三宣布，自2027年1月1日起对精炼铜进口征收15%关税，一年后升至30%，覆盖铜阴极、线材坯、坯料及黄铜、青铜等未锻轧合金，铜矿石、精矿与废铜不在其列。伦敦金属交易所基准铜周四一度飙升9%，格林尼治时间10时涨2.6%至每吨12,321美元，全年由跌转涨逾3%。自由港麦克莫兰盘前跳涨近13%，力拓与必和必拓分别涨2.6%和4.8%。萨克索银行的奥勒·汉森称，关税翻倍前景使把铜留在美国境内的动力依然可观。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/copper-miners-rise-trump-announces-tariffs-refined-copper-imports-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">古巴局势</div>
+        <h2 class="mini-head">古巴异见人士被拘57小时后转软禁，组织称指控任意</h2>
+        <p class="body-text">古巴活动人士曼努埃尔·奎斯塔·莫鲁阿在牢房中度过57小时后，周四由国家羁押转为软禁，他领导的古巴民主过渡委员会称，他周三下午获释时被告知涉嫌“煽动犯罪”，依据是一名警察称听见他鼓励民众抗议政府；软禁期限未明。奎斯塔是在美军周一凌晨打击哈瓦那港设施后不久被捕，引发外界担忧古巴再度打压异见人士。特朗普称行动旨在摧毁秘密无人机与导弹计划，古巴总统迪亚斯-卡内尔斥之为“荒谬”且“完全诽谤和虚假”。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/americas/cuba-releases-dissident-detained-shortly-after-us-attack-activist-group-says-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>特朗普权衡再打伊朗，德黑兰警告将以更痛苦的打击回应，油价应声上涨。</li><li>美国对精炼铜进口加征15%关税今日生效，铜矿股盘前大涨。</li><li>习近平称中国2026年经济增长预计约4.6%，落在目标区间内。</li><li>美股在2026年最后一个交易日收跌，交易员押注美联储上半年三次加息。</li><li>Anthropic挫败黑客入侵，与谷歌Gemini代码被盗同周发生，AI安全再成焦点。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">英国移民</div>
+        <h4>乘小船抵英人数降至六年低点，政府称打击蛇头见效</h4>
+        <p class="body-text">英国政府周四表示，2026年从欧洲大陆乘小船非法抵英的人数将降至六年最低；截至12月30日的数据显示，全年有25,636人乘小船抵达，低于2025年的41,472人，也远低于2022年45,774人的峰值。政府称降幅不能归因于恶劣天气，因为在条件有利的日子里抵达人数也少于往年，并把成果归于打击组织偷渡的团伙，包括与法国官员协调阻止船只出发。内政大臣沙巴娜·马哈茂德称已取得显著进展，但2027年仍需做得更多。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/small-boat-migrant-arrivals-uk-fall-six-year-low-government-says-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：美伊是否重燃战火成为新年第一悬念，铜关税与加拿大汽车关税则显示华盛顿的关税攻势仍在加码；古巴异见人士获释转软禁，折射美军打击后的岛内紧张。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 中国经济</div>
+    <h3>习近平称2026年增长约4.6%，中国完成主要目标</h3>
+    <p>习近平周四在新年茶话会上表示，中国已成功完成2026年经济社会发展主要目标任务，全年经济增长预计约4.6%，落在3月提出的4.5%至5%目标区间内，新华社报道。三季度GDP增长4.5%强于预期，使全年目标触手可及，但10月和11月动能减弱，国内消费疲软、房地产下行持续。全球AI基础设施投资竞赛带动的出口繁荣支撑了制造业大国的整体增长，不过AI市场不确定性及与欧盟、美国的贸易紧张可能拖累2027年出口。国家统计局预计1月18日公布年度GDP等指标。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/xi-says-china-attains-years-major-economic-goals-expects-growth-about-46-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中国政局</div>
+    <h3>陈吉宁被撤销全国人大代表资格，另有五人同遭罢免</h3>
+    <p>官方通报显示，全国人大常委会周四撤销了政治局委员、前上海市委书记陈吉宁的全国人大代表资格，此前上海方面作出相关决定。陈吉宁11月被纪检监察机关调查，这位一度被视为政坛新星的人物突然落马震动中国政界。另有五人同被撤销代表资格，包括同样受查的前湖北省委书记王忠林；最高立法机关会议还免去肖天亮、王晓明两名高级军官的全国人大职务，并任命巴特尔为自然资源部部长。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/china-strips-politburo-member-under-investigation-parliamentary-post-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 人民币汇率</div>
+    <h3>人民币篮子权重调整：欧元今日起超越美元居首</h3>
+    <p>中国外汇交易中心周四宣布调整2027年CFETS人民币汇率指数篮子权重，欧元将超越美元成为权重最高货币。自1月1日起，该中心下调包括美元在内的数种主要货币权重，上调欧元、日元、韩元与港元权重；美元权重由18.307%降至15.946%，欧元由17.862%升至18.375%。中心称这是基于贸易加权方法的例行年度调整，新旧版本篮子指数运行趋势大体一致。这一变化使欧元在人民币参考篮子中的地位首次高于美元。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china-raise-euro-weighting-above-us-dollar-2027-yuan-basket-adjustment-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 美股收官</div>
+    <h3>伊朗紧张推高油价，美股在2026年最后交易日收跌</h3>
+    <p>美股周四在全年最后一个交易日下滑，道指跌444.05点或0.89%至49,517.98点，标普500跌66.01点或0.90%至7,265.50点，纳指跌236.65点或0.96%至24,493.16点；三大指数全年仍收涨，但自12月23日以来回落，圣诞行情希望落空。布伦特原油涨3.79%至每桶90.33美元，全年累计上涨29.48美元或49%，为2009年以来最大涨幅。10年期美债收益率升0.141个百分点至5.197%，美元升至近两年高位；“七巨头”全年录得亏损，为史上第二次年度下跌。</p>
+    <p class="src">来源：华尔街日报 · <a href="https://www.wsj.com/finance/stocks/u-s-stocks-slide-as-rising-iran-tensions-end-year-on-dour-note-46cd863a" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">$90.33</div><div class="small">布伦特原油周四每桶价格</div><div class="note">伊朗打击传闻推高油价，美股三大指数同日收跌约0.9%，10年期美债收益率升至5.197%。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 美联储路径</div>
+    <h3>交易员押注美联储上半年三次加息，通胀风险再起</h3>
+    <p>交易员周四押注美联储将加速抗通胀，新年上半年可能三次各加息25个基点，时点为1月、3月，6月第三次的可能性上升。2026年最后一天油价飙升7%，源于特朗普高层安全顾问讨论伊朗下一步行动，利率期货随之下挫。剔除食品与能源的核心PCE物价指数截至11月的12个月上涨3.4%，12月失业率降至4%。美联储本月早些时候完成2026年第二次也是最后一次加息，目标区间升至4.00%至4.25%，多数官员预计2027年至少再加息两次。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/traders-expect-three-fed-rate-hikes-by-june-inflation-risks-rise-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 汽车关税</div>
+    <h3>美国把加拿大乘用车关税由25%提高到35%</h3>
+    <p>白宫称，特朗普周四签署公告，把加拿大乘用车关税由25%提高到35%，加拿大核心汽车零部件同样面临35%关税。对符合《美墨加协定》优惠待遇的加拿大乘用车与核心零部件，关税仅适用于车辆或零部件中非美国成分的价值。此举延续了华盛顿以关税施压贸易伙伴的做法，也使北美汽车供应链在新年伊始再添不确定性；加拿大是美国汽车产业高度一体化的伙伴，非美国成分的认定将直接影响实际税负。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us-raises-tariff-canadian-passenger-vehicles-35-25-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · AI安全</div>
+    <h3>Anthropic挫败黑客入侵，与谷歌代码被盗同周</h3>
+    <p>知情人士周三称，Anthropic侦测并挫败了与谷歌周二披露事件类似的入侵企图，显示窃取敏感AI数据的行动比此前所知更广泛；该公司没有迹象显示任何东西被盗，源代码、客户与员工数据、模型及模型权重均未受影响。谷歌称，攻击者12月24日和25日从其新近发布的Gemini 4 Hydrogen与Gemini 4 Carbon两款模型窃取了软件代码。Anthropic首席执行官达里奥·阿莫代伊警告安全必须大幅加强，并称公司数月来把部分最优秀技术人员转至安全工作，1月将再加大投入。</p>
+    <p class="src">来源：路透社（Euronext转载） · <a href="https://live.euronext.com/en/financial-news/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · 芯片管制</div>
+    <h3>美国新管制将至，中国芯片厂对外国设备依赖曝光</h3>
+    <p>路透社查阅50多份此前未报道的中国企业记录发现，中国芯片制造商高度依赖外国机器与技术专长，在美国全面新出口管制临近之际暴露半导体自给自足的脆弱性。预计1月1日成为法律的《出口管制现代化法》含MATCH条款，针对先进芯片设备对华出货及已在华机器的转售与维修，华盛顿有150天发布设备限制并评估盟友是否采取同等管制。业内人士称，技术支持受限可能减少中国工厂可用芯片产量、扰乱运营并推迟扩张；中芯国际一台ASML光刻机重置成本达8.21亿元。</p>
+    <p class="src">来源：路透社（WNCY转载） · <a href="https://wncy.com/2026/12/30/exclusive-china-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · 政府入股AI</div>
+    <h3>美联邦航空局敲定协议，或入股AI空管初创公司10%</h3>
+    <p>《华尔街日报》周四报道，美国联邦航空官员已敲定一项协议，允许政府收购初创公司Air Space Intelligence最高10%的股份，该公司开发了用于协助管理空中交通的人工智能工具。联邦航空管理局预计最快周四宣布该协议。政府直接入股AI供应商并不寻常，此举显示华盛顿正把AI视为关键基础设施的一部分，并试图以股权方式绑定其在航空安全与空管现代化中的角色；具体条款与估值尚待官方公布。</p>
+    <p class="src">来源：路透社 · 华尔街日报 · <a href="https://www.reuters.com/business/aerospace-defense/faa-finalizes-deal-potential-10-stake-ai-startup-air-space-intelligence-wsj-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · AI网络攻击</div>
+    <h3>弗吉尼亚州因AI辅助网攻宣布紧急状态，动员国民警卫队</h3>
+    <p>弗吉尼亚州州长阿比盖尔·斯潘伯格周四因针对州政府机构的网络威胁与攻击升级宣布紧急状态，并动员国民警卫队成员支持网络安全行动；弗吉尼亚成为本月第五个因此宣布紧急状态的州，此前有马里兰、密苏里、堪萨斯与怀俄明。近几周多个系统成为目标，包括四个机构的八个系统与一家外部供应商。州长办公室称，人工智能发展正显著提高攻击的速度、规模与优化程度；本月早些时候，十多个州的失业系统受损或被主动下线。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/government/virginia-governor-declares-state-emergency-response-escalating-cyber-threats-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · 模型之争</div>
+    <h3>马斯克称SpaceX与Anthropic纠纷已解决，访问已恢复</h3>
+    <p>马斯克称，SpaceX与Anthropic已解决模型访问纠纷，并对《纽约时报》关于其公司因不当使用技术被切断访问的报道提出异议；该报周三称，Anthropic投诉SpaceX工程师暗中用其技术开发竞品后，SpaceX员工被停用其模型，特斯拉员工也失去访问。马斯克周三在X发帖称纠纷迅速以常识方式解决、数日内恢复访问，特斯拉上周还与Anthropic签下长期使用协议。他称Grok以约130万亿个token训练，所用Anthropic编程示例数量“微乎其微”且“无关紧要”。Anthropic同时是SpaceX最大单一客户。</p>
+    <p class="src">来源：彭博社（印度商业线转载） · <a href="https://www.thehindubusinessline.com/info-tech/musk-says-spacexs-anthropic-access-restored-after-dispute/article71875074.ece" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 16 条 · 湖人出售</div>
+    <h3>库什纳与艾格签下湖人125亿美元收购协议</h3>
+    <p>洛杉矶湖人队周四宣布，在马克·沃尔特与投资者约什·库什纳、鲍勃·艾格达成口头出售协议四个月后，收购协议已最终敲定并签署，价格为夏季商定的全额125亿美元。NBA咨询与财务小组委员会将审查所有权集团是否符合联盟要求，董事会预计明年初投票。库什纳将任球队理事，艾格负责日常运营并任候补理事；巴斯家族信托预计出售其剩余17.8%股份，珍妮·巴斯拟回购股份以少数股东与候补理事身份继续参与。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/josh-kushner-bob-iger-sign-purchase-agreement-lakers--flm-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 17 条 · NBA赛场</div>
+    <h3>老鹰128比111送雄鹿12连败，亚历山大-沃克砍32分</h3>
+    <p>尼基尔·亚历山大-沃克砍下32分，亚特兰大老鹰周四主场128比111击败来访的密尔沃基雄鹿，送对手12连败；雄鹿自12月2日以来未尝胜绩。老鹰本赛季两胜雄鹿、近四次交锋全胜，主场跨年夜战绩提升至5胜0负，并取得33场比赛中的第20胜，比上赛季提前。亚历山大-沃克18投10中、三分7投6中，另有七名老鹰球员得分上双；雄鹿的凯莱尔·韦尔得到29分与13个篮板。老鹰第三节结束时以93比80领先，此后雄鹿再未把分差缩小到个位数。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/basketball/hawks-close-out-2026-with-win-extend-bucks-skid--flm-2026-12-31/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 17 条，截至北京时间2027年1月1日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注：特朗普是否就伊朗动武作出决定、民主党1月3日接管国会前的战争权力动向，以及铜关税生效后金属与矿业股的后续反应。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2027年1月1日 · 星期五</span>
+        <span>第 056 期 · 共 17 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
