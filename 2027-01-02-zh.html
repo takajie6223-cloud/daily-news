@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新闻日报 · 2027年1月2日 · 第 057 期</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --paper:#f7f2e7; --paper-2:#efe8d8; --sheet:#fdfaf3;
+    --ink:#1a1814; --ink-2:#3d3830; --ink-3:#6f675a;
+    --line:#1a1814; --line-light:#d8cfba;
+    --accent:#8c1d18; --accent-soft:#f3e6d3; --box:#f1ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121110; --paper-2:#1a1815; --sheet:#1e1b17;
+      --ink:#ece5d3; --ink-2:#cfc6b2; --ink-3:#9a8f7a;
+      --line:#ece5d3; --line-light:#3a352c;
+      --accent:#e08a84; --accent-soft:#2a2320; --box:#25211c;
+    }
+  }
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.03), transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.008) 3px, rgba(0,0,0,.008) 4px);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .sheet{
+    max-width:1120px; margin:0 auto; background:var(--sheet);
+    box-shadow:0 0 0 1px var(--line-light), 0 18px 50px rgba(0,0,0,.14), 12px 0 32px rgba(0,0,0,.06), -12px 0 32px rgba(0,0,0,.06);
+    padding:0 clamp(18px,4.5vw,52px) 48px;
+  }
+  @media(max-width:640px){ .sheet{box-shadow:none} body{background:var(--sheet)} }
+  /* CSS-only EN | 中文 toggle (no scripts: blob pages are script-sandboxed) */
+  .lang-radio{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .lang-switch{
+    position:sticky; top:0; z-index:30; display:flex; justify-content:flex-end;
+    max-width:1120px; margin:0 auto; padding:10px clamp(18px,4.5vw,52px) 0;
+    pointer-events:none;
+  }
+  .lang-switch .box{
+    display:inline-flex; align-items:stretch; border:1.5px solid var(--accent);
+    font-family:"Noto Sans SC",sans-serif; background:var(--sheet); pointer-events:auto;
+  }
+  .lang-switch label{
+    color:var(--accent); cursor:pointer; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; padding:6px 12px; line-height:1.2; user-select:none;
+  }
+  .lang-switch label + label{border-left:1.5px solid var(--accent)}
+  #snap-lang-en:checked ~ .lang-switch label[for="snap-lang-en"],
+  #snap-lang-zh:checked ~ .lang-switch label[for="snap-lang-zh"]{
+    background:var(--accent); color:var(--sheet);
+  }
+  #snap-lang-en:checked ~ .sheet .edition-zh{display:none}
+  #snap-lang-zh:checked ~ .sheet .edition-en{display:none}
+  .lang-radio:focus-visible ~ .lang-switch .box{outline:2px solid var(--ink); outline-offset:2px}
+  .topstrip{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:12px 0 10px;
+  }
+  .topstrip b{color:var(--ink); font-weight:700}
+  .masthead{ text-align:center; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 6px; position:relative}
+  .masthead::after{content:""; display:block; border-bottom:4px solid var(--line); margin-top:14px}
+  .mast-kicker{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.42em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px}
+  .mast-title{
+    font-family:"Playfair Display","Noto Serif SC",serif;
+    font-size:clamp(52px,10.5vw,108px); line-height:.92; font-weight:900; letter-spacing:.02em; margin:0;
+  }
+  .mast-title .cn{font-family:"Noto Serif SC",serif; letter-spacing:.08em}
+  .mast-sub{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap}
+  .mast-sub .rule{height:1px; width:72px; background:var(--line)}
+  .mast-sub p{margin:0; font-size:13.5px; letter-spacing:.28em; color:var(--ink-2)}
+  .seal{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:52px;height:52px; border:2px solid var(--accent); color:var(--accent);
+    font-weight:900; font-size:15px; line-height:1.05; text-align:center; letter-spacing:.06em;
+    transform:rotate(-4deg); flex:none;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding:9px 0;
+    font-family:"Noto Sans SC",sans-serif; font-size:12.5px;
+  }
+  .dateline .left,.dateline .right{display:flex; gap:16px; flex-wrap:wrap; align-items:center}
+  .dateline strong{font-weight:700}
+  .dateline .dot{width:3px;height:3px;background:var(--ink);border-radius:50%;display:inline-block}
+  .paper-nav{
+    border-bottom:3px double var(--line);
+    display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 2px;
+  }
+  .paper-nav::-webkit-scrollbar{display:none}
+  .paper-nav a{
+    font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em;
+    text-decoration:none; padding:11px 14px; white-space:nowrap; border-right:1px solid var(--line-light);
+  }
+  .paper-nav a:last-child{border-right:none}
+  .paper-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+  @media(max-width:640px){
+    .paper-nav{flex-wrap:wrap; overflow-x:visible}
+    .paper-nav a{flex:1 1 30%; text-align:center; padding:10px 6px; font-size:12.5px}
+  }
+  .ticker{
+    display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin:18px 0 0;
+  }
+  .ticker div.cell{padding:10px 12px 9px; border-right:1px solid var(--line-light)}
+  .ticker div.cell:last-child{border-right:none}
+  .ticker .label{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  .ticker .val{font-size:19px; font-weight:900; line-height:1.2; margin-top:2px}
+  .ticker .chg{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700}
+  .down{color:var(--accent)} .up{color:#1f6b3a} @media(prefers-color-scheme:dark){.up{color:#7fc98f}}
+  @media(max-width:760px){ .ticker{grid-template-columns:repeat(2,1fr)} .ticker div.cell{border-bottom:1px solid var(--line-light)} .ticker div.cell:last-child{grid-column:span 2} }
+  .lead{padding:26px 0 8px; border-bottom:1px solid var(--line)}
+  .lead-kicker{font-family:"Noto Sans SC",sans-serif; font-size:12px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; display:flex; align-items:center; gap:10px}
+  .lead-kicker::after{content:""; flex:1; height:1px; background:var(--line-light)}
+  .lead h1{
+    font-size:clamp(30px,5.2vw,52px); line-height:1.12; font-weight:900; letter-spacing:.01em; margin:12px 0 10px;
+  }
+  .lead .deck{font-size:clamp(16px,2.2vw,19px); line-height:1.65; color:var(--ink-2); margin:0 0 14px; max-width:820px}
+  .byline{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.06em; color:var(--ink-3); display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:8px 0; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light)}
+  .byline b{color:var(--ink)}
+  .lead-cols{columns:2; column-gap:36px; column-rule:1px solid var(--line-light); margin-top:16px}
+  @media(max-width:700px){.lead-cols{columns:1}}
+  .lead-cols p{margin:0 0 12px; font-size:15.5px; line-height:1.85; text-align:justify}
+  .lead-cols p:first-child::first-letter{
+    font-size:56px; line-height:.85; font-weight:900; float:left; padding:6px 10px 0 0;
+  }
+  .readmore{font-family:"Noto Sans SC",sans-serif; font-size:12.5px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .readmore:hover{color:var(--accent)}
+  .front-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:0; border-bottom:3px double var(--line)}
+  @media(max-width:820px){.front-grid{grid-template-columns:1fr}}
+  .front-main{padding:22px 28px 22px 0}
+  @media(max-width:820px){.front-main{padding-right:0}}
+  .front-side{border-left:1px solid var(--line); padding:22px 0 22px 24px}
+  @media(max-width:820px){.front-side{border-left:none; border-top:1px solid var(--line); padding-left:0}}
+  .mini-head{font-size:21px; font-weight:900; line-height:1.3; margin:0 0 8px}
+  .body-text{font-size:14.8px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .src{font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.04em}
+  .src a{font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  .side-box{background:var(--box); border:1px solid var(--line); padding:16px 18px}
+  .side-box h3{margin:0 0 10px; font-size:15px; letter-spacing:.18em; text-align:center; border-bottom:1px solid var(--line); padding-bottom:10px}
+  .side-box ol{margin:0; padding-left:20px; font-size:13.8px; line-height:1.7}
+  .side-box li{margin-bottom:7px}
+  .side-box li::marker{font-weight:900}
+  .side-note{margin-top:14px}
+  .side-note h4{margin:0 0 6px; font-size:16px; font-weight:900; line-height:1.35}
+  section.paper-sec{padding:28px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:3px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 9px; margin-bottom:20px}
+  .sec-head .no{font-family:"Playfair Display",serif; font-size:28px; font-weight:900; color:var(--accent); line-height:1}
+  .sec-head h2{margin:0; font-size:clamp(22px,3.4vw,30px); font-weight:900; letter-spacing:.06em}
+  .sec-head .en{font-family:"Noto Sans SC",sans-serif; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-3); margin-left:auto; text-align:right}
+  @media(max-width:560px){.sec-head .en{display:none}}
+  .cols-3{display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .cols-2{display:grid; grid-template-columns:repeat(2,1fr); gap:0}
+  @media(max-width:860px){.cols-3{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  article.story{padding:4px 22px 20px; border-left:1px solid var(--line-light)}
+  article.story:first-child{border-left:none; padding-left:0}
+  @media(max-width:860px){
+    .cols-3 article.story:nth-child(3){border-left:none; padding-left:0; grid-column:span 2}
+  }
+  @media(max-width:600px){
+    article.story{border-left:none !important; padding-left:0 !important; padding-right:0; border-top:1px solid var(--line-light); padding-top:16px}
+    article.story:first-child{border-top:none; padding-top:4px}
+    .cols-3 article.story:nth-child(3){grid-column:auto}
+  }
+  .story .num{font-family:"Noto Sans SC",sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; color:var(--ink-3)}
+  .story h3{font-size:19.5px; line-height:1.38; font-weight:900; margin:6px 0 8px}
+  .story.feature h3{font-size:24px}
+  .story p{font-size:14.6px; line-height:1.85; color:var(--ink-2); text-align:justify; margin:0 0 10px}
+  .wide-story{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-bottom:20px}
+  @media(max-width:700px){.wide-story{grid-template-columns:1fr}}
+  .pullquote{border-top:2px solid var(--line); border-bottom:2px solid var(--line); padding:16px 4px; text-align:center}
+  .pullquote .big{font-size:clamp(26px,4vw,38px); font-weight:900; line-height:1.25; white-space:pre-line}
+  .pullquote .small{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.14em; color:var(--ink-3); margin-top:8px; text-transform:uppercase}
+  .pullquote .note{font-size:14.8px; line-height:1.85; color:var(--ink-2); margin-top:14px; white-space:pre-line}
+  footer.paper-foot{border-top:3px solid var(--line); margin-top:30px; padding-top:6px}
+  footer.paper-foot::before{content:""; display:block; border-top:1px solid var(--line); margin-bottom:16px}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+  footer.paper-foot h4{font-family:"Noto Sans SC",sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px}
+  footer.paper-foot p, footer.paper-foot li{font-size:13px; line-height:1.75; color:var(--ink-2)}
+  footer.paper-foot ul{margin:0; padding-left:18px}
+  .colophon{border-top:1px solid var(--line-light); margin-top:20px; padding:12px 0 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:"Noto Sans SC",sans-serif; font-size:11.5px; color:var(--ink-3); letter-spacing:.06em}
+</style>
+</head>
+<body>
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-en">
+<input class="lang-radio" type="radio" name="snap-lang" id="snap-lang-zh" checked>
+<div class="lang-switch"><span class="box"><label for="snap-lang-en">EN</label><label for="snap-lang-zh">中文</label></span></div>
+<div class="sheet">
+<div class="edition edition-en">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 057</span>
+      <span><b>Core sources</b>&nbsp;Reuters · Bloomberg · WSJ · NYT · FT · SCMP · Nikkei Asia · Forbes</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · Daily Picks · Top Stories</div>
+      <h1 class="mast-title">Daily News</h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>Know the world · One page a day</p>
+        <span class="seal">Daily<br>News</span>
+        <p>17 stories · Five sections</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>January 2, 2027</strong> &nbsp;·&nbsp; Saturday</span>
+        <span class="dot"></span>
+        <span>Cutoff 07:30 Beijing time</span>
+        <span class="dot"></span>
+        <span>Beijing</span>
+      </div>
+      <div class="right"><span>17 stories today</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#en-lead">Front Page</a><a href="#en-world">International</a><a href="#en-asia">China &amp; Asia-Pacific</a><a href="#en-markets">Economy &amp; Markets</a><a href="#en-tech">Tech &amp; Companies</a><a href="#en-worth">Worth a Look</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">S&amp;P 500 · Dec 31 close</div><div class="val">7,265.61</div><div class="chg down">Down 0.90%, fourth straight loss</div></div><div class="cell"><div class="label">Dow Jones · Dec 31 close</div><div class="val">49,520.78</div><div class="chg down">Down 0.88%</div></div><div class="cell"><div class="label">Nasdaq Composite · Dec 31 close</div><div class="val">24,493.17</div><div class="chg down">Down 0.96%</div></div><div class="cell"><div class="label">Brent crude · Dec 31 settlement</div><div class="val">$90.33</div><div class="chg up">Up 7.13% per barrel</div></div><div class="cell"><div class="label">WTI crude · Dec 31 settlement</div><div class="val">$80.87</div><div class="chg up">Up 5.91% per barrel</div></div></div>
+    <div class="lead" id="en-lead">
+      <div class="lead-kicker">Front Page Lead · US and Israel Strike Iran Again</div>
+      <h1>US and Israel Launch Fresh Strikes on Iran as Tehran Warns of Global Economic Crisis</h1>
+      <p class="deck">The United States and Israel launched fresh strikes on Iran on Friday, an Axios reporter said in a post on X, citing a US and Israeli source, Reuters reported. The report came a day after US President Donald Trump said no action was imminent, even as he voiced frustration with Iran and his national security officials discussed options, according to two people familiar with those talks. Mohsen Rezaei, secretary of Iran's Supreme National Security Council, warned that any new aggression would be met with a new level of power and offensive capability, and said Iran's adversaries would bear responsibility for an unprecedented global crisis. On Friday, two tankers were hit by projectiles from an unknown origin off the coast of Oman, while Iran's military said four tankers suffered explosions and caught fire after hitting mines near the Strait of Hormuz. Tehran had been set to host the foreign ministers of Turkey, Pakistan, Saudi Arabia, Qatar and Egypt on Sunday for de-escalation talks, leaving diplomacy and escalation on a collision course in a conflict that has already lasted 10 months and squeezed global energy supply.</p>
+      <div class="byline"><span>Source <b>Reuters</b></span></div>
+      <div class="lead-cols"><p>The war began on February 28, when Israel launched it alongside the US in an attack that killed Iran's leader, and Iran's closure of the Strait of Hormuz at the start of the war prompted a global energy shock. The conflict has since ground into a stalemate over the 10 months since it began, with only sporadic bursts of military action since the summer and neither country showing signs of willingness to compromise on key positions. Iranian ports remain blocked, squeezing the Islamic Republic's shattered economy, while attacks by Iran and its allies on Middle East shipping have constricted global energy supply and pumped up inflation around the world. The war has also spilled over into an Israeli campaign against Hezbollah in Lebanon, where Israel now occupies swathes of the country's south, and has reignited a dormant civil war in Yemen, where the Iran-aligned Houthi group has repeatedly fired on Saudi Arabian ports, energy facilities, airports and cities.
+
+Before the strike report, Britain said it had temporarily withdrawn staff members from Iran because of the ongoing security situation, and Prime Minister Andy Burnham later held a meeting on Iran, Bloomberg News reported. Trump also spoke on Friday with new Israeli Prime Minister Gadi Eisenkot and they discussed Iran, Axios reported. Iran had already warned on Thursday that it was more ready than at any time before, while still signalling that the door to diplomacy was open through Sunday's foreign ministers' talks in Tehran. The scale of the fresh strikes and the form of any Iranian response remain to be confirmed, but shipping through Hormuz and energy prices are where the risk will be priced first.</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/middle-east/us-israel-launch-fresh-strikes-iran-axios-reporter-says-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original →</a> · <a class="readmore" href="https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">US Politics</div>
+        <h2 class="mini-head">New US Congress Convenes Sunday as Historic Firsts Reshape Power</h2>
+        <p class="body-text">The new US Congress convenes on Sunday, two months after Democrats flipped both the House of Representatives and the Senate in midterm elections that also produced historic firsts in governors' races and the Senate. House Democrats nominated Minority Leader Hakeem Jeffries on November 18 to become speaker of the House, a position that would make him the first Black American to hold the chamber's top leadership post if elected, and the House is scheduled to vote on Sunday. Deb Haaland of New Mexico, the first Native American woman elected governor, took office on Friday, while Abdul El-Sayed of Michigan, the first Muslim elected to the US Senate, and Chris Pappas of New Hampshire, the first openly gay man elected to the Senate, are sworn in on Sunday. Experts caution that electoral breakthroughs do not automatically translate into greater political influence or lasting policy changes.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/us/historic-election-gains-put-new-faces-power-congress-convenes-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">Yemen War</div>
+        <h2 class="mini-head">Houthi TV Says Saudi Airstrike on Cement Factory Housing Killed Eleven</h2>
+        <p class="body-text">Eleven people were killed and 17 wounded in what Yemen's Houthi-run Al Masirah TV said was a Saudi airstrike on housing at a cement factory north of the capital, Sanaa, on Friday. The Saudi government media office did not immediately respond to a request for comment. Video from Al Masirah verified by Reuters showed the aftermath of a strike in Amran, Yemen, with bodies visible and crowds gathered around heavily damaged structures and debris, as people searched the rubble for bodies and pulled survivors from the debris. Reuters verified the location from road layout, vegetation, factory structure, poles and the shape of mountains matched against satellite imagery, but the date the video was filmed could not be verified, though no older version was released before January 1.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>In This Issue</h3><ol><li>Fresh US-Israeli strikes on Iran and tanker incidents near Hormuz cloud Sunday's foreign ministers' talks in Tehran.</li><li>A new US Congress convenes on Sunday with Democrats controlling both chambers and Hakeem Jeffries poised to become the first Black House speaker.</li><li>The EU opposes any unilateral change across the Taiwan Strait as Lai Ching-te rejects Trump's characterisation of Taiwan's chip industry.</li><li>Saudi Arabia approves a 2027 borrowing plan of about $67.42 billion as Houthi attacks and lower oil output strain its finances.</li><li>Hakeem Jeffries urges a pause on advanced AI models, signalling tougher regulation as Democrats take control of Congress.</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">Ukraine</div>
+        <h4>Kyiv Missile Alerts Sound as New Year Ceasefire Expires, Then Largely Lift</h4>
+        <p class="body-text">Authorities in Ukraine declared missile alerts in the capital Kyiv and other areas early on Saturday within minutes of the 2100 GMT expiry of a 48-hour New Year ceasefire, but lifted many of the warnings within half an hour. Alerts remained in place for either drones or missiles in several parts of northern and eastern Ukraine. Each side has accused the other of infringements of the ceasefire, the second of three over the holiday period, but no long-range attacks were recorded. The rapid lifting of many warnings suggests tension remained high at the moment the ceasefire expired, without an immediate wave of long-range strikes.</p>
+        <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/authorities-issue-then-lift-missile-alerts-kyiv-after-new-year-ceasefire-expires-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="en-world">
+      <div class="sec-head"><span class="no">01</span><h2>International</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">In this section: fresh US-Israeli strikes on Iran put Hormuz shipping and Sunday's Tehran talks under simultaneous strain, as a new US Congress convenes on Sunday and Kyiv briefly sounded missile alerts after the New Year ceasefire expired.</p>
+      
+    </section>
+    <section class="paper-sec" id="en-asia">
+      <div class="sec-head"><span class="no">02</span><h2>China &amp; Asia-Pacific</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">No. 05 · Taiwan Strait</div>
+    <h3>EU Opposes Unilateral Change Across Taiwan Strait as Lai Rejects Trump Claim</h3>
+    <p>The European Union opposes any unilateral change to the status quo across the Taiwan Strait, EU foreign affairs spokesperson Christian Wigand said on Friday, stressing that peace and stability across the strait are key for global security and prosperity. He warned that China's recent activities in the waters east of Taiwan bear risks for regional stability and the safety of international shipping, and added that the EU is committed to its One China Policy and opposes any unilateral change to the status quo, in particular by force or coercion. Taiwan President Lai Ching-te on Friday also rejected US President Donald Trump's characterisation of the island and its semiconductor industry as being mainly China-based, saying it was "basically not factual".</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/eu-opposes-any-unilateral-change-across-taiwan-strait-spokesperson-says-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 06 · Chinese Automakers</div>
+    <h3>BYD Ends 2026 as Brazil's Fourth-Largest Automaker With 8.4% Share</h3>
+    <p>Chinese electric carmaker BYD said on Friday that it ended 2026 as Brazil's fourth-largest automaker by sales, nearly doubling its market share to 8.4%. The company, which operates a car plant in Camacari in the northeastern state of Bahia, recorded 243,972 vehicle registrations in Brazil last year, more than double the previous year, when it held a 4.6% market share. Company figures show BYD entered 2027 trailing only Fiat, Volkswagen and General Motors, and ahead of Hyundai, Toyota and Renault. Its Dolphin Mini led retail car sales in Brazil in 2026 with 66,985 units sold, the first time an electric model topped a retail segment traditionally dominated by combustion-engine vehicles.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/autos-transportation/byd-ends-2026-brazils-fourth-largest-automaker-nearly-doubling-market-share-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 07 · Drones</div>
+    <h3>US Intelligence Says Cuba and Nicaragua Depend on China for Drone Systems</h3>
+    <p>Cuba and Nicaragua are relying heavily on China to develop uncrewed drone systems, according to declassified US intelligence seen by Reuters on Friday, while also relying on other partners like Russia for specialized components, training and technical support. The assessment said Beijing probably views shipping UAV components to Cuba and Nicaragua as a low-risk means of supporting these partners. A memo outlining the intelligence assessment was being sent to lawmakers on Capitol Hill on Friday, and a White House official provided the memo to Reuters. The memo said intelligence indicates Cuba has likely been testing unmanned surface vessels and unmanned underwater vehicles for more than a year, and that North Korea has ordered the modernization of its drone program after severe losses to Ukrainian drones.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/china/cuba-nicaragua-depending-china-drone-systems-us-intelligence-says-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-markets">
+      <div class="sec-head"><span class="no">03</span><h2>Economy &amp; Markets</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">No. 08 · Saudi Finances</div>
+    <h3>Saudi Arabia Approves $67.42 Billion Borrowing Plan for 2027</h3>
+    <p>Saudi Arabia's finance minister has approved the kingdom's 2027 borrowing plan, with financing needs of about 253 billion riyals ($67.42 billion), the state news agency said on Friday. The financing is intended to cover a projected budget deficit of around 191 billion riyals and principal repayments on debt maturing in 2027 of about 62 billion riyals. Saudi Arabia plans to raise funds in domestic and international markets through bonds, sukuk and loans to diversify its funding sources, broaden its investor base and maintain debt sustainability. The finance ministry projected in November that real GDP would contract by 2.1% in 2026 on lower oil output before growing by 10.9% in 2027, while Houthi attacks add security pressure on the world's top oil exporter.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/middle-east/saudi-arabia-approves-67-billion-borrowing-plan-2027-economy-comes-under-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><div class="pullquote"><div class="big">$67.42 billion</div><div class="small">Saudi Arabia's 2027 financing needs, about 253 billion riyals</div><div class="note">About 191 billion riyals covers the projected budget deficit and about 62 billion riyals repays principal maturing in 2027.</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">No. 09 · Indian Rupee</div>
+    <h3>India's Central Bank Receives $166.88 Billion Under Forex Swap Schemes</h3>
+    <p>India's central bank said it received aggregate inflows of $166.88 billion under its concessional foreign-exchange swap facility, introduced to help banks and state-run companies hedge their overseas fundraising. The Reserve Bank of India received $132.98 billion in inflows under the foreign currency non-resident deposit scheme, which closed on August 31, plus a further $22.43 billion through the external commercial borrowing route and $11.48 billion through the overseas foreign currency borrowing route. The swap facility for state-run companies had remained open until December 31, and the central bank said the final cumulative position would be provided after January 15, 2027. The arrangements were introduced to encourage non-resident Indian deposits and lower state firms' overseas hedging costs, supporting a rupee that hit a record low in May.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/world/india/india-rbi-receives-16688-billion-under-concessional-forex-swap-schemes-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 10 · Crypto</div>
+    <h3>Binance Wallet Suspends Relay Cross-Chain Service After Security Incident</h3>
+    <p>Binance Wallet, the cryptocurrency wallet service of crypto exchange Binance, said on Friday it had suspended a service provided by third-party Relay Protocol following a security incident that prompted Relay to halt operations across all supported blockchains. Relay Protocol enables users to transfer and swap cryptocurrencies between different blockchain networks. Binance Wallet's cross-chain bridge service suspended the route provided by Relay and blacklisted the affected contracts, preventing users from granting new approvals to them. Binance said the funds lost in the incident were held in Relay's custodial contracts and that it had not found any losses among users of its cross-chain bridge service, while Relay had not confirmed a timeline for resuming services.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/finance/binance-wallet-suspends-crypto-relay-services-after-security-incident-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-tech">
+      <div class="sec-head"><span class="no">04</span><h2>Tech &amp; Companies</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 11 · AI Regulation</div>
+    <h3>Incoming House Speaker Jeffries Urges Pause on Advanced AI Models</h3>
+    <p>Incoming US House Speaker Hakeem Jeffries has called for a pause in developing advanced artificial intelligence models until their safety can be assured, the Financial Times reported on Friday, signaling a potentially tougher regulatory approach as his Democratic Party prepares to take control of Congress. "We need to slow down the development of these advanced models and pause them until we can centre the safety of the American people and humanity," Jeffries told the Financial Times in an interview, adding that he was closely following concerns about an AI bubble building in markets. Democrats take control of Congress from President Donald Trump's Republican Party on Sunday after winning November's midterm elections, and the party has put AI regulation at the centre of its agenda. Sam Altman, Dario Amodei, Elon Musk, Sundar Pichai and Mark Zuckerberg are due to testify before the House Energy and Commerce Committee next month.</p>
+    <p class="src">Source: Reuters · Financial Times · <a href="https://www.reuters.com/legal/litigation/incoming-us-house-speaker-jeffries-urges-ai-pause-ft-reports-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story feature">
+    <div class="num">No. 12 · AI Attacks</div>
+    <h3>Italian Utility A2A Says AI-Assisted Hackers Stole Customer Data</h3>
+    <p>Italian utility A2A said on Friday that hackers using artificial intelligence had stolen personal data belonging to some of its customers in a recent cyberattack, forcing it to suspend online services. The company said in a statement that the December 24 attack had compromised names, tax identification numbers and contact details, warning that the information could be used for fraudulent purposes. The attack hit several servers supporting the a2a.it website, the company's customer portal and its MyA2A app, and the firm did not say how many customers were affected or how AI was used in the attack. The disclosure comes amid a sharp increase in cyberattacks in Italy, with the government reporting 1,422 cyber incidents between October 1 and December 28, compared with 137 in the same period of 2025.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/legal/litigation/italian-utility-a2a-says-customer-data-stolen-ai-assisted-cyberattack-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">No. 13 · AI Privacy</div>
+    <h3>Anthropic Apologizes for Sending Claude Chat Titles to Sift, Pledges Vendor Audit</h3>
+    <p>Anthropic apologized late on New Year's Eve after admitting that Claude had been sending users' private chat titles to an outside fraud-prevention company, Sift, for two and a half years, days after backlash over an undisclosed device-scanning module in Claude Desktop. Chief Technology Officer and head of engineering Rahul Patil posted a personal apology on X covering both privacy incidents from the past week, acknowledging that users probably learned about them from outside sources first and that the company communicated too slowly. Patil pledged to publish user privacy principles, audit all vendor relationships and internal data collection, and increase staffing and infrastructure spending to prevent similar failures. Anthropic said full conversations were not shared, but noted automatically generated titles can repeat a user's prompt verbatim, and it did not say how many users were affected.</p>
+    <p class="src">Source: Gizmodo · <a href="https://gizmodo.com/anthropic-apologizes-for-another-privacy-mishap-while-everyones-celebrating-the-new-year-2000859371" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 14 · Bank Security</div>
+    <h3>Japan's Top Banks Rethink Customer Data Retention as AI Threats Grow</h3>
+    <p>Japan's three leading banks plan a fundamental overhaul of how they handle personal data, shifting to policies that minimize the customer information they retain, as artificial intelligence increases cybersecurity threats, Nikkei has learned. MUFG Bank, Sumitomo Mitsui Banking Corp. and Mizuho Bank hold a total of 80 million individual accounts and have invested heavily in security to safeguard customer data. The banks will consider deleting documents used for identity verification, transaction data for accounts that have been closed, documentation for mortgages and other loans already paid off, and information on inheritance proceedings for deceased customers. Since September, around 40% of roughly 100 major companies in Japan have suffered material harm due to cyberattacks, a Nikkei survey found, and Sumitomo Mitsui Trust Bank reportedly faces 100 million attacks a day. Mizuho is also assessing the need for outsourced operations.</p>
+    <p class="src">Source: Nikkei Asia via Horizon Brief · <a href="https://horizonbrief.it/api/read/799dd97a-8591-4b38-af33-44a49b82a530?lang=en" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 15 · Open-Source Models</div>
+    <h3>Rednote's Dots Open-Source Models Near 11 Million Downloads</h3>
+    <p>Rednote, known domestically as Xiaohongshu, is best known as a Chinese lifestyle app for travel itineraries, health tips and shopping inspiration, but its open-source AI models on Hugging Face have quietly amassed nearly 11 million downloads, making the Shanghai-based firm an unlikely participant in the global AI race, the South China Morning Post reported. The company is driving that push through Dots Studio, its artificial intelligence division, and its AI search platform Dots, a name it happens to share with US start-up OpenAI's product. The download count shows how a lifestyle platform can build substantial developer reach for its models, even as the report gives limited detail on monetization.</p>
+    <p class="src">Source: South China Morning Post via AnalystMarkets · <a href="https://www.analystmarkets.com/news/325920/chinas-lifestyle-app-rednote-quietly-makes-ai-push-with-dots-models/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="en-worth">
+      <div class="sec-head"><span class="no">05</span><h2>Worth a Look</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">No. 16 · College Football</div>
+    <h3>Rose Bowl Postponed for First Time in Its History as Flooding Hits Pasadena</h3>
+    <p>For the first time in its history, the Rose Bowl has been postponed. The game, scheduled to feature No. 4 seed Wake Forest against No. 5 seed Texas in the final College Football Playoff quarterfinal on Friday in Pasadena, California, has been moved to Saturday at 4 p.m. EST due to heavy rain that caused flooding in the area. The decision was made jointly by the College Football Playoff, the Tournament of Roses, the City of Pasadena, the Rose Bowl Stadium, the Southeastern Conference, the Atlantic Coast Conference, Wake Forest University and the University of Texas. Organizers said the safety of everyone involved is paramount and that another storm band was expected between 2 and 3 p.m. PT. The Rose Bowl was first played in 1902 and had previously been moved, but never postponed.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/sports/rose-bowl-postponed-saturday-due-heavy-rain-flooding--flm-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article><article class="story">
+    <div class="num">No. 17 · California Storm</div>
+    <h3>El Nino Storm Drenches California, Rose Parade Delayed 24 Hours for First Time</h3>
+    <p>An El Nino-fueled winter storm that has lashed California for days was forecast to peak on Friday, spawning heavy downpours, flash floods and mudslides across much of the state while leaving the high Sierra Nevada mountains buried under mounds of snow. Rainfall totals ranging from 3-10 inches were projected across Los Angeles County, with as much as 16 inches expected in the foothills, according to the National Weather Service, and Los Angeles Mayor Nithya Raman warned of potential life-threatening flooding, debris flows and damaging winds. Organizers of the 2027 Tournament of Roses Parade in Pasadena, an annual New Year's Day tradition since 1891, postponed the event by 24 hours to Saturday, January 2. The parade had been canceled outright four times, but never before postponed.</p>
+    <p class="src">Source: Reuters · <a href="https://www.reuters.com/business/environment/prolonged-winter-storm-drenches-california-new-years-day-2027-01-01/" target="_blank" rel="noopener noreferrer">Read original</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>About this paper</h4><p>17 stories in this edition, as of 07:30 Beijing time on January 2, 2027. Drawn mainly from eight core sources, supplemented by other outlets actually cited in this edition; deduplicated and ranked by importance, with one story per event — the fullest report kept — and sources and original links noted.</p></div>
+        <div><h4>Sources</h4><ul><li>Core: Reuters · Bloomberg</li><li>Core: The Wall Street Journal · The New York Times</li><li>Core: Financial Times · South China Morning Post</li><li>Core: Nikkei Asia · Forbes</li><li>Also cited: as noted on each story</li></ul></div>
+        <div><h4>Next issue</h4><p>Tomorrow: whether Sunday's foreign ministers' talks in Tehran can de-escalate the Iran crisis, the opening of the new US Congress and the House speaker vote, and the postponed Rose Bowl and Rose Parade in Pasadena.</p></div>
+      </div>
+      <div class="colophon">
+        <span>Daily News · January 2, 2027 · Saturday</span>
+        <span>No. 057 · 17 stories · End</span>
+      </div>
+    </footer>
+  </div>
+<div class="edition edition-zh">
+    <div class="topstrip">
+      <span>Vol. I &nbsp;·&nbsp; No. 057</span>
+      <span><b>核心来源</b>&nbsp;路透 · 彭博 · 华尔街日报 · 纽约时报 · 金融时报 · 南华早报 · Nikkei Asia · 福布斯</span>
+      <span>Beijing Edition</span>
+    </div>
+    <header class="masthead">
+      <div class="mast-kicker">The Daily Briefing · 每日精选 · 要闻汇总</div>
+      <h1 class="mast-title"><span class="cn">新闻日报</span></h1>
+      <div class="mast-sub">
+        <span class="rule"></span>
+        <p>知天下事 · 读一页纸</p>
+        <span class="seal">日报<br>特辑</span>
+        <p>17 条要闻 · 五大板块</p>
+        <span class="rule"></span>
+      </div>
+    </header>
+    <div class="dateline">
+      <div class="left">
+        <span><strong>2027年1月2日</strong>　星期六</span>
+        <span class="dot"></span>
+        <span>北京时间 07:30 截稿</span>
+        <span class="dot"></span>
+        <span>北京</span>
+      </div>
+      <div class="right"><span>今日 17 条</span></div>
+    </div>
+    <nav class="paper-nav"><a href="#zh-lead">头版</a><a href="#zh-world">国际要闻</a><a href="#zh-asia">中国与亚太</a><a href="#zh-markets">经济与市场</a><a href="#zh-tech">科技与公司</a><a href="#zh-worth">值得一看</a></nav>
+    <div class="ticker"><div class="cell"><div class="label">标普500指数 · 12月31日收盘</div><div class="val">7,265.61</div><div class="chg down">跌0.90%，连跌四日</div></div><div class="cell"><div class="label">道琼斯指数 · 12月31日收盘</div><div class="val">49,520.78</div><div class="chg down">跌0.88%</div></div><div class="cell"><div class="label">纳斯达克综合指数 · 12月31日收盘</div><div class="val">24,493.17</div><div class="chg down">跌0.96%</div></div><div class="cell"><div class="label">布伦特原油 · 12月31日结算</div><div class="val">$90.33</div><div class="chg up">涨7.13%，每桶</div></div><div class="cell"><div class="label">WTI原油 · 12月31日结算</div><div class="val">$80.87</div><div class="chg up">涨5.91%，每桶</div></div></div>
+    <div class="lead" id="zh-lead">
+      <div class="lead-kicker">头版头条 · 美以再袭伊朗</div>
+      <h1>美以对伊朗发动新一轮打击，德黑兰警告全球经济危机</h1>
+      <p class="deck">路透社援引Axios记者周五在X上的消息称，美国与以色列已对伊朗发动新一轮打击，消息来自美以两国消息人士。此前一天，美国总统特朗普还称没有迫在眉睫的行动，但同时表达了对伊朗的不满，其国家安全官员已讨论相关选项。伊朗最高国家安全委员会秘书穆赫辛·礼萨伊警告，任何新的侵略都将遭到更强力量的回击，并称对方将为前所未有的全球危机负责。周五，阿曼沿海两艘油轮遭不明来源投射物击中，伊朗军方还称四艘油轮在霍尔木兹海峡附近触雷爆炸起火。德黑兰原定周日接待土耳其、巴基斯坦、沙特阿拉伯、卡塔尔和埃及外长讨论降级，新打击使这场持续10个月的冲突再度面临升级，并直接威胁全球能源供应与通胀。</p>
+      <div class="byline"><span>来源 <b>路透社</b></span></div>
+      <div class="lead-cols"><p>这场战争始于2月28日，美国与以色列联手发动攻击并打死伊朗领导人；伊朗随后关闭霍尔木兹海峡，引发全球能源冲击。此后冲突陷入僵局，夏季以来只有零星军事行动，双方都不愿在关键立场上妥协。伊朗港口仍被封锁，其已受重创的经济进一步承压；伊朗及其盟友对中东航运的攻击则限制全球能源供应，推高各国通胀。战争还蔓延为以色列在黎巴嫩南部对真主党的大片占领，并重新点燃也门内战，胡塞武装多次袭击沙特港口、能源设施、机场和城市。
+
+打击消息传出前，英国已因安全局势暂时撤走驻伊朗人员，首相安迪·伯纳姆随后召开伊朗问题会议；特朗普周五也与以色列新总理加迪·艾森科特通话讨论伊朗。伊朗一面称自己比以往任何时候都更准备好迎战，一面为周日的外长会谈保留外交大门。新一轮打击的规模与伊朗回击方式尚待确认，但霍尔木兹航运与油价将是市场最先定价的风险。</p></div>
+      <p style="margin-top:14px"><a class="readmore" href="https://www.reuters.com/world/middle-east/us-israel-launch-fresh-strikes-iran-axios-reporter-says-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文 →</a> · <a class="readmore" href="https://www.reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文 →</a></p>
+    </div>
+    <div class="front-grid">
+      <div class="front-main"><div>
+        <div class="lead-kicker" style="margin-bottom:10px">美国政治</div>
+        <h2 class="mini-head">美国新国会周日开幕，多项历史性首次改写权力面孔</h2>
+        <p class="body-text">美国新国会周日开幕，两个月前民主党在中期选举中翻转众议院与参议院。众议院民主党人提名哈基姆·杰弗里斯出任议长，若当选将成为首位担任该职的非裔美国人，众议院周日投票。德布·哈兰德周五就任首位原住民女性州长，阿卜杜勒·埃尔-赛义德与克里斯·帕帕斯周日宣誓，分别成为首位穆斯林参议员与首位公开同性恋参议员。专家提醒，代表性突破不自动转化为政策影响。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/us/historic-election-gains-put-new-faces-power-congress-convenes-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div><div style="margin-top:22px">
+        <div class="lead-kicker" style="margin-bottom:10px">也门战事</div>
+        <h2 class="mini-head">胡塞电视台称沙特空袭水泥厂宿舍，11死17伤</h2>
+        <p class="body-text">也门胡塞武装控制的Al Masirah电视台称，周五沙特空袭萨那以北一座水泥厂宿舍，造成11死17伤。沙特政府媒体办公室未立即回应。路透社核实视频显示阿姆兰现场有遗体、受损建筑与瓦砾，民众搜寻废墟并拉出幸存者；地点经道路、植被与山形比对卫星影像确认，拍摄日期无法核实，只知1月1日前无旧版本。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/yemens-houthi-run-al-masirah-tv-says-11-killed-saudi-airstrike-north-sanaa-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div></div>
+      <aside class="front-side">
+        <div class="side-box"><h3>本 期 导 读</h3><ol><li>美以对伊朗发动新一轮打击，霍尔木兹附近油轮接连出事，周日德黑兰外长会谈前景蒙阴。</li><li>美国新国会周日开幕，民主党夺回两院，杰弗里斯有望成为首位非裔众议院议长。</li><li>欧盟反对单方面改变台海现状，赖清德驳斥特朗普对台湾半导体产业的说法。</li><li>沙特批准2027年约674.2亿美元借款计划，胡塞袭击与油产下滑令财政承压。</li><li>杰弗里斯呼吁暂停先进AI模型开发，民主党接管国会后监管料显著收紧。</li></ol></div>
+        <div class="side-note">
+        <div class="lead-kicker" style="margin:18px 0 8px">乌克兰</div>
+        <h4>新年停火到期，基辅导弹警报拉响后半小时内多处解除</h4>
+        <p class="body-text">乌克兰当局周六凌晨在48小时新年停火于格林尼治时间21时到期后数分钟内，对基辅及其他地区发布导弹警报，许多警告半小时内解除。北部与东部多地仍维持无人机或导弹警报。双方互指违反停火；这是假期三轮停火中的第二轮，期间未记录到远程攻击。警报迅速解除显示紧张仍在，但停火到期之初未出现大规模远程打击。</p>
+        <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/authorities-issue-then-lift-missile-alerts-kyiv-after-new-year-ceasefire-expires-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+      </div>
+      </aside>
+    </div>
+    <section class="paper-sec" id="zh-world">
+      <div class="sec-head"><span class="no">01</span><h2>国际要闻</h2><span class="en">World · Politics &amp; Security</span></div>
+      <p class="body-text" style="max-width:760px">本版看点：美以再袭伊朗令霍尔木兹航运与周日德黑兰外长会谈同时承压；美国新国会周日开幕，乌克兰新年停火到期后基辅一度拉响导弹警报。</p>
+      
+    </section>
+    <section class="paper-sec" id="zh-asia">
+      <div class="sec-head"><span class="no">02</span><h2>中国与亚太</h2><span class="en">China &amp; Asia-Pacific</span></div>
+      <div class="cols-3"><article class="story feature">
+    <div class="num">第 05 条 · 台海</div>
+    <h3>欧盟反对单方面改变台海现状，赖清德驳斥特朗普说法</h3>
+    <p>欧盟外交事务发言人克里斯蒂安·维甘德周五表示，欧盟反对任何单方面改变台海现状，台海和平稳定对全球安全与繁荣至关重要。他警告中国近期在台湾以东水域活动危及地区稳定与国际航运安全，并重申坚持一个中国政策，尤其反对武力或胁迫。同日，赖清德驳斥特朗普把台湾及半导体产业形容为主要以中国为基地，称基本上不符合事实。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/eu-opposes-any-unilateral-change-across-taiwan-strait-spokesperson-says-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 06 条 · 中国车企</div>
+    <h3>比亚迪成巴西第四大车企，市场份额近乎翻倍至8.4%</h3>
+    <p>比亚迪周五表示，2026年其在巴西按销量成为第四大车企，份额近乎翻倍至8.4%。公司在巴伊亚州卡马萨里设厂，去年登记243,972辆，超过前一年两倍，前一年份额4.6%。比亚迪进入2027年仅落后菲亚特、大众与通用，领先现代、丰田与雷诺；海豚Mini以66,985辆居巴西零售首位，电动车首次登顶该市场。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/autos-transportation/byd-ends-2026-brazils-fourth-largest-automaker-nearly-doubling-market-share-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 07 条 · 无人机</div>
+    <h3>美情报称古巴与尼加拉瓜依赖中国发展无人机系统</h3>
+    <p>解密美国情报评估称，古巴与尼加拉瓜高度依赖中国发展无人机系统，并依赖俄罗斯等伙伴提供专用部件、培训与技术支持。评估认为北京可能视运送无人机部件为低风险支持。备忘录周五送交国会山议员，由白宫官员提供给路透社。情报还显示古巴可能测试无人水面艇与无人潜航器超过一年，朝鲜则下令现代化其无人机计划。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/china/cuba-nicaragua-depending-china-drone-systems-us-intelligence-says-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-markets">
+      <div class="sec-head"><span class="no">03</span><h2>经济与市场</h2><span class="en">Economy &amp; Markets</span></div>
+      <div class="wide-story"><article class="story feature" style="border:none;padding:0">
+    <div class="num">第 08 条 · 沙特财政</div>
+    <h3>沙特批准2027年674.2亿美元借款计划，经济承压</h3>
+    <p>沙特财政大臣批准2027年借款计划，融资需求约2530亿里亚尔（674.2亿美元）。融资覆盖约1910亿里亚尔预计预算赤字与2027年到期债务约620亿里亚尔本金。沙特将通过国内外债券、伊斯兰债券与贷款筹资，分散来源并维持债务可持续性。财政部预计实际GDP在2026年收缩2.1%、2027年增长10.9%，胡塞袭击正增添安全压力。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/middle-east/saudi-arabia-approves-67-billion-borrowing-plan-2027-economy-comes-under-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><div class="pullquote"><div class="big">674.2亿美元</div><div class="small">沙特2027年融资需求，约2530亿里亚尔</div><div class="note">其中约1910亿里亚尔覆盖预计预算赤字，约620亿里亚尔偿还2027年到期债务本金。</div></div></div><div class="cols-2"><article class="story">
+    <div class="num">第 09 条 · 印度卢比</div>
+    <h3>印度央行优惠外汇互换累计流入1668.8亿美元</h3>
+    <p>印度央行称优惠外汇互换累计流入1668.8亿美元，旨在帮助银行与国有企业对冲海外融资。外币非居民存款流入1329.8亿美元，8月31日关闭；外部商业借款流入224.3亿美元，海外外币借款流入114.8亿美元。国有企业互换开放至12月31日，最终数据2027年1月15日后公布。该安排支撑曾在5月创纪录低点的卢比。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/world/india/india-rbi-receives-16688-billion-under-concessional-forex-swap-schemes-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 10 条 · 加密资产</div>
+    <h3>币安钱包因安全事件暂停Relay跨链服务</h3>
+    <p>Binance Wallet周五暂停Relay Protocol服务，安全事件已促使Relay在各区块链上停运。Relay让用户跨链转移与兑换加密货币。Binance Wallet跨链桥已暂停Relay路线并拉黑受影响合约，阻止新授权。币安称损失资金在Relay托管合约中，其用户未发现损失，恢复时间未定。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/finance/binance-wallet-suspends-crypto-relay-services-after-security-incident-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-tech">
+      <div class="sec-head"><span class="no">04</span><h2>科技与公司</h2><span class="en">Technology &amp; Companies</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 11 条 · AI监管</div>
+    <h3>候任众议院议长杰弗里斯呼吁暂停先进AI模型开发</h3>
+    <p>候任众议院议长哈基姆·杰弗里斯呼吁暂停先进AI模型开发直至安全性得到保证，《金融时报》周五报道，预示民主党接管国会后监管更强硬。杰弗里斯称需放慢并暂停先进模型，让美国民众与人类安全居中，并关注AI泡沫。民主党周日接管国会并把AI监管置于议程中心，奥特曼、阿莫代、马斯克、皮查伊与扎克伯格下月将作证。</p>
+    <p class="src">来源：路透社 · 金融时报 · <a href="https://www.reuters.com/legal/litigation/incoming-us-house-speaker-jeffries-urges-ai-pause-ft-reports-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story feature">
+    <div class="num">第 12 条 · AI攻击</div>
+    <h3>意大利公用事业公司A2A称AI辅助黑客窃取客户数据</h3>
+    <p>意大利A2A周五称，使用AI的黑客窃取部分客户个人数据，迫使其暂停在线服务。12月24日攻击泄露姓名、税务识别号与联系方式，可能被用于欺诈。攻击波及a2a.it网站、客户门户与MyA2A应用服务器；公司未说明受影响人数及AI用法。意大利10月1日至12月28日发生1,422起网络事件，远高于2025年同期的137起。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/legal/litigation/italian-utility-a2a-says-customer-data-stolen-ai-assisted-cyberattack-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+      <div class="cols-3" style="margin-top:6px"><article class="story">
+    <div class="num">第 13 条 · AI隐私</div>
+    <h3>Anthropic为Claude聊天标题外送Sift道歉，承诺审计供应商</h3>
+    <p>Anthropic除夕深夜道歉，承认Claude两年半来把用户私人聊天标题发送给外部防欺诈公司Sift；此前桌面端未披露设备扫描模块已引发反弹。首席技术官拉胡尔·帕蒂尔承认沟通太慢，承诺公布隐私原则、审计供应商与内部数据收集，并增加投入。公司称完整对话未分享，但标题可能逐字重复提示；受影响人数未公布。</p>
+    <p class="src">来源：Gizmodo · <a href="https://gizmodo.com/anthropic-apologizes-for-another-privacy-mishap-while-everyones-celebrating-the-new-year-2000859371" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 14 条 · 银行安全</div>
+    <h3>AI威胁上升，日本三大银行拟删减客户数据留存</h3>
+    <p>日本三大银行计划改革个人数据处理，尽量减少留存客户信息，因AI加剧网络威胁，Nikkei Asia报道。三菱UFJ、三井住友与瑞穗合计持有8000万个个人账户。银行考虑删除身份验证文件、已关闭账户交易数据、已还清贷款文件与已故客户继承信息。自9月以来日本约100家大企业约40%遭网络攻击实质损害。</p>
+    <p class="src">来源：Nikkei Asia（Horizon Brief转载） · <a href="https://horizonbrief.it/api/read/799dd97a-8591-4b38-af33-44a49b82a530?lang=en" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 15 条 · 开源模型</div>
+    <h3>小红书Dots开源模型下载近1100万次，悄然布局AI</h3>
+    <p>小红书以旅行、健康与购物内容著称，但其Hugging Face开源AI模型已累计近1100万次下载，成为全球AI竞赛的意外参与者，《南华早报》报道。公司通过AI部门Dots Studio与搜索平台Dots推进布局，Dots之名恰与OpenAI产品同名。下载量显示生活方式平台也能形成可观开发者触达。</p>
+    <p class="src">来源：南华早报（AnalystMarkets转载） · <a href="https://www.analystmarkets.com/news/325920/chinas-lifestyle-app-rednote-quietly-makes-ai-push-with-dots-models/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <section class="paper-sec" id="zh-worth">
+      <div class="sec-head"><span class="no">05</span><h2>值得一看</h2><span class="en">Also Noted</span></div>
+      <div class="cols-2"><article class="story feature">
+    <div class="num">第 16 条 · 橄榄球</div>
+    <h3>玫瑰碗史上首次延期，暴雨洪水迫使比赛改至周六</h3>
+    <p>玫瑰碗史上首次延期。原定周五在帕萨迪纳举行的大学橄榄球季后赛四分之一决赛，由4号种子维克森林对阵5号种子得克萨斯，改至周六下午4时（美东）举行，因暴雨洪水。决定由季后赛、玫瑰锦标赛、帕萨迪纳市、体育场、两大联盟及两校共同作出。玫瑰碗1902年首办，此前曾迁地但从未延期。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/sports/rose-bowl-postponed-saturday-due-heavy-rain-flooding--flm-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article><article class="story">
+    <div class="num">第 17 条 · 加州风暴</div>
+    <h3>厄尔尼诺风暴席卷加州，玫瑰花车游行首次延期24小时</h3>
+    <p>厄尔尼诺助推的冬季风暴肆虐加州数日，预计周五达峰，引发暴雨、山洪与泥石流，内华达山脉高处积雪深厚。洛杉矶县预计降雨3至10英寸，山麓最高16英寸，市长警告可能出现危及生命的洪水与泥石流。帕萨迪纳自1891年以来的玫瑰花车游行延期24小时至1月2日，史上首次延期，此前曾四次取消。</p>
+    <p class="src">来源：路透社 · <a href="https://www.reuters.com/business/environment/prolonged-winter-storm-drenches-california-new-years-day-2027-01-01/" target="_blank" rel="noopener noreferrer">阅读原文</a></p>
+  </article></div>
+    </section>
+    <footer class="paper-foot">
+      <div class="foot-grid">
+        <div><h4>关于本报</h4><p>本期共 17 条，截至北京时间2027年1月2日07:30。以八家核心来源为主、辅以本期实际引用的其他来源，去重精选，按重要性编排，同一事件只保留报道最全的一条，并标注来源与原文链接。</p></div>
+        <div><h4>来源一览</h4><ul><li>核心：路透社 · 彭博社</li><li>核心：华尔街日报 · 纽约时报</li><li>核心：金融时报 · 南华早报</li><li>核心：Nikkei Asia · 福布斯</li><li>本期另引：以各条标注为准</li></ul></div>
+        <div><h4>下期预告</h4><p>明日关注：德黑兰周日外长会谈能否为伊朗局势降级、美国新国会开幕与众议院议长选举，以及玫瑰碗与玫瑰花车游行在帕萨迪纳的延期举行。</p></div>
+      </div>
+      <div class="colophon">
+        <span>新闻日报 · 2027年1月2日 · 星期六</span>
+        <span>第 057 期 · 共 17 条 · 完</span>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
